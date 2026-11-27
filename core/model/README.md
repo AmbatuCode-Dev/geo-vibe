@@ -9,9 +9,10 @@ dan tidak memuat kode Android, sehingga semua modul lain bisa memakainya.
 | `AspectClassifier` | `core:ml` |
 | `RiskPredictor` | `core:data` (aturan) dan `core:ml` (MLP) |
 | `LocationSource` | `app` |
+| `WeatherSource` | `core:data` |
 
-`SearchQuery`, `SearchOutcome`, `AspectPrediction`, dan `TripInput` masih kosong sampai tim
-mengunci field dan kondisi gagalnya. Interface sumber cuaca juga belum didefinisikan.
+Field dan kondisi gagal setiap kontrak sudah dikunci. Alasan bentuknya ada di
+[ADR 0003](../../docs/adr/0003-cross-team-contracts.md).
 
 Tokenizer akan ditempatkan di sini, karena `core:data` (TF-IDF) dan `core:ml` (input model)
 sama-sama membutuhkannya.
