@@ -9,6 +9,6 @@ interface WeatherCacheDao {
     @Upsert
     suspend fun upsert(entry: WeatherCacheEntity)
 
-    @Query("SELECT * FROM weather_cache WHERE area = :area")
-    suspend fun get(area: String): WeatherCacheEntity?
+    @Query("SELECT * FROM weather_cache WHERE location_key = :locationKey")
+    suspend fun get(locationKey: String): WeatherCacheEntity?
 }

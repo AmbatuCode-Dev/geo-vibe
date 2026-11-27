@@ -6,7 +6,10 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "weather_cache")
 data class WeatherCacheEntity(
-    @PrimaryKey val area: String,
+    /** Coordinates rounded to two decimal places. */
+    @PrimaryKey
+    @ColumnInfo(name = "location_key")
+    val locationKey: String,
     @ColumnInfo(name = "rain_mm") val rainMm: Double,
     @ColumnInfo(name = "temp_c") val tempC: Double,
     /** Epoch milliseconds. */
