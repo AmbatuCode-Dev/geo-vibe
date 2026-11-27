@@ -19,7 +19,7 @@ enum class Aspect(val key: String) {
  * Per-aspect label predicted for one sentence.
  *
  * The declaration order is the label axis of the classifier output (PRD 9.4). For [Aspect.CROWD],
- * [POSITIVE] means quiet (PRD 5.4).
+ * [POSITIVE] means quiet.
  */
 enum class SentimentLabel(val key: String) {
     NONE("none"),

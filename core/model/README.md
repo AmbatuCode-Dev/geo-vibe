@@ -1,19 +1,19 @@
 # core:model
 
-Pure Kotlin module with the domain types and the contracts between team functions (PRD 12.2). It
-has no dependencies and no Android code, so every other module can use it.
+Modul Kotlin murni berisi tipe domain dan kontrak antarfungsi tim. Modul ini tidak punya dependency
+dan tidak memuat kode Android, sehingga semua modul lain bisa memakainya.
 
-| Contract | Implemented in |
+| Kontrak | Diimplementasikan di |
 |---|---|
 | `SearchPlaces` | `core:data` |
 | `AspectClassifier` | `core:ml` |
-| `RiskPredictor` | `core:data` (rules, PRD 10) and `core:ml` (MLP) |
+| `RiskPredictor` | `core:data` (aturan) dan `core:ml` (MLP) |
 | `LocationSource` | `app` |
 
-`SearchQuery`, `SearchOutcome`, `AspectPrediction` and `TripInput` are empty until the team locks
-their fields and failure cases. The weather source interface is not defined yet either.
+`SearchQuery`, `SearchOutcome`, `AspectPrediction`, dan `TripInput` masih kosong sampai tim
+mengunci field dan kondisi gagalnya. Interface sumber cuaca juga belum didefinisikan.
 
-The tokenizer from PRD 9.3 will live here, because both `core:data` (TF-IDF) and `core:ml` (model
-input) need it.
+Tokenizer akan ditempatkan di sini, karena `core:data` (TF-IDF) dan `core:ml` (input model)
+sama-sama membutuhkannya.
 
-Changes to this module go through the tech lead.
+Perubahan pada modul ini harus lewat tech lead.

@@ -31,5 +31,5 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# Raw data must never be committed (PRD 9.2)
+# Raw data must never be committed
 ml/data/raw/

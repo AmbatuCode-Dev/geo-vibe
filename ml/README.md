@@ -1,35 +1,42 @@
 # ml
 
-Training and evaluation for the two on-device models: the aspect sentiment classifier (PRD 9)
-and the trip risk model (PRD 10).
+Pelatihan dan evaluasi untuk dua model di perangkat: classifier sentimen aspek dan model risiko
+perjalanan.
 
-## Layout
+## Susunan folder
 
-| Path | Contents |
+| Path | Isi |
 |---|---|
-| `data/` | Licensed CSV files and labelling rules. `data/raw/` is ignored by git; raw survey data never goes into the repository (PRD 9.2). |
-| `notebooks/` | Training and evaluation notebooks, run in Google Colab |
-| `src/geovibe_ml/` | Python code imported by the notebooks |
-| `reports/` | F1 scores and confusion matrices |
+| `data/` | File CSV berizin dan aturan pelabelan. `data/raw/` diabaikan oleh git, untuk data yang tidak boleh masuk ke repositori, misalnya dataset publik yang izin redistribusinya belum jelas. |
+| `notebooks/` | Notebook pelatihan dan evaluasi, dijalankan di Google Colab |
+| `src/geovibe_ml/` | Kode Python yang di-import oleh notebook |
+| `reports/` | Skor F1 dan confusion matrix |
 
-## Environment
+## Format data
 
-Python 3.13, the version of the Google Colab runtime. The versions in `pyproject.toml` are pinned
-to what Colab ships, so installing the package does not replace them. Update the pins when Colab
-upgrades.
+Kolom CSV mengikuti aturan label di PRD: `id`, `place_id`, `text`, `source`, `colokan`, `wifi`,
+`harga`, `keramaian`, `parkir`, `annotator`, `license`, dan `synthetic`. Nilai label adalah `pos`,
+`neg`, atau `none`; nilai `synthetic` adalah `true` atau `false`. Nama pengulas tidak disimpan.
 
-In a Colab notebook, clone the repository and install this folder as a package:
+## Lingkungan
+
+Python 3.13, sesuai versi runtime Google Colab. Versi di `pyproject.toml` dikunci sama dengan versi
+bawaan Colab, sehingga memasang paket ini tidak menggantinya. Perbarui versi yang dikunci saat Colab
+melakukan upgrade.
+
+Di notebook Colab, clone repositori lalu pasang folder ini sebagai paket:
 
 ```python
 %pip install -e geo-vibe/ml
 ```
 
-After that, notebooks import shared code with `import geovibe_ml`.
+Setelah itu, notebook mengimpor kode bersama dengan `import geovibe_ml`.
 
-## Handover to the app
+## Serah terima ke aplikasi
 
-The tokenizer must follow PRD 9.3 exactly, because the app reimplements it in Kotlin.
+Tokenizer harus mengikuti aturan di PRD persis, karena aplikasi mengimplementasikannya ulang di
+Kotlin.
 
-A model update ships in one pull request with `aspect_classifier.tflite`, `vocab.txt`,
-`model_meta.json` and `parity_samples.json` in `core/ml/src/main/assets/`, together with the
-notebook and the evaluation report (PRD 9.6, 12.3).
+Pembaruan model dikirim dalam satu pull request berisi `aspect_classifier.tflite`, `vocab.txt`,
+`model_meta.json`, dan `parity_samples.json` di `core/ml/src/main/assets/`, bersama notebook dan
+laporan evaluasinya.

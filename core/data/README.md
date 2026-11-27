@@ -1,10 +1,10 @@
 # core:data
 
-Local backend: Room, Retrofit (Open-Meteo), repositories, search, TF-IDF, ranking, reasons and
-the rule-based trip risk. Depends only on `core:model`.
+Backend lokal: Room, Retrofit (Open-Meteo), repository, pencarian, TF-IDF, peringkat, alasan, dan
+risiko perjalanan berbasis aturan. Hanya bergantung pada `core:model`.
 
-- Room exports the schema of every database version to `schemas/`. Commit those files; they are
-  needed to test migrations.
-- DAO tests run on a device or emulator: `.\gradlew.bat :core:data:connectedDebugAndroidTest`.
-- Unit tests use the fakes from `core:testing`.
-- The bundled place and review data goes in `src/main/assets/`.
+- Room mengekspor schema setiap versi database ke `schemas/`. Commit file-file tersebut; file itu
+  dibutuhkan untuk menguji migrasi.
+- Test DAO berjalan di perangkat atau emulator: `.\gradlew.bat :core:data:connectedDebugAndroidTest`.
+- Unit test memakai fake dari `core:testing`.
+- Data tempat dan ulasan yang dibundel ditaruh di `src/main/assets/`.
