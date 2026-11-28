@@ -6,7 +6,7 @@
 ## Konteks
 
 Empat fungsi tim bekerja paralel pada satu aplikasi Android: frontend, backend lokal, ML
-engineering, serta integrasi dan rilis. Versi awal PRD hanya menggambarkan satu modul `app/`.
+engineering, serta integrasi dan rilis. Versi awal [PRD](../prd.md) hanya menggambarkan satu modul `app/`.
 Dengan satu modul, tidak ada yang mencegah backend bergantung pada implementasi LiteRT, dan setiap
 perubahan membuat semuanya dikompilasi ulang.
 

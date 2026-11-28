@@ -12,7 +12,7 @@ Kerangka proyek. Modul, kontrak, dan tooling sudah tersedia; fitur belum diimple
 
 ## Kebutuhan
 
-- JDK 17, dengan `JAVA_HOME` sudah diatur
+- JDK 17 atau lebih baru, dengan `JAVA_HOME` sudah diatur
 - Android SDK dengan platform `android-36` dan build-tools `36.0.0`, dengan `ANDROID_HOME` sudah
   diatur
 - Gradle dan Kotlin sudah disertakan lewat Gradle wrapper. Android Studio tidak wajib.
@@ -49,6 +49,7 @@ request dan setiap push ke `main`.
 | `core/testing/` | Fake untuk kerja paralel dan test | Bersama |
 | `ml/` | Dataset, notebook, kode pelatihan, laporan evaluasi (Python) | ML Engineering |
 | `docs/adr/` | Catatan keputusan arsitektur | Tech lead |
+| `docs/prd.md` | Dokumen kebutuhan produk (PRD) | Tech lead |
 | `gradle/libs.versions.toml` | Versi semua dependency dan plugin | Tech lead |
 | `.github/` | Workflow CI dan template pull request | Integrasi dan rilis |
 
