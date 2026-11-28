@@ -12,7 +12,7 @@ Kerangka proyek. Modul, kontrak, dan tooling sudah tersedia; fitur belum diimple
 
 ## Kebutuhan
 
-- JDK 17, dengan `JAVA_HOME` sudah diatur
+- JDK 17 atau lebih baru, dengan `JAVA_HOME` sudah diatur
 - Android SDK dengan platform `android-36` dan build-tools `36.0.0`, dengan `ANDROID_HOME` sudah
   diatur
 - Gradle dan Kotlin sudah disertakan lewat Gradle wrapper. Android Studio tidak wajib.
