@@ -15,7 +15,7 @@ compileSdk dan targetSdk tetap 36. Versi library di `gradle/libs.versions.toml` 
 terbaru yang `minCompileSdk`-nya 36 atau lebih rendah: Compose BOM 2026.06.01, lifecycle 2.10.0,
 core-ktx 1.18.0, dan OkHttp 5.4.0.
 
-Sesuai PRD, versi dikunci setelah LiteRT diuji di APK release pada HP acuan.
+Sesuai [PRD](../prd.md#12-arsitektur), versi dikunci setelah LiteRT diuji di APK release pada HP acuan.
 
 ## Konsekuensi
 

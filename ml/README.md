@@ -14,7 +14,7 @@ perjalanan.
 
 ## Format data
 
-Kolom CSV mengikuti aturan label di PRD: `id`, `place_id`, `text`, `source`, `colokan`, `wifi`,
+Kolom CSV mengikuti aturan label di [PRD](../docs/prd.md#91-aturan-label): `id`, `place_id`, `text`, `source`, `colokan`, `wifi`,
 `harga`, `keramaian`, `parkir`, `annotator`, `license`, dan `synthetic`. Nilai label adalah `pos`,
 `neg`, atau `none`; nilai `synthetic` adalah `true` atau `false`. Nama pengulas tidak disimpan.
 
@@ -34,7 +34,7 @@ Setelah itu, notebook mengimpor kode bersama dengan `import geovibe_ml`.
 
 ## Serah terima ke aplikasi
 
-Tokenizer harus mengikuti aturan di PRD persis, karena aplikasi mengimplementasikannya ulang di
+Tokenizer harus mengikuti aturan di [PRD](../docs/prd.md#93-tokenizer) persis, karena aplikasi mengimplementasikannya ulang di
 Kotlin.
 
 Pembaruan model dikirim dalam satu pull request berisi `aspect_classifier.tflite`, `vocab.txt`,
