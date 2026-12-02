@@ -33,3 +33,11 @@ venv/
 
 # Raw data must never be committed
 ml/data/raw/
+
+# Graphify (local, per-developer: not shared with the team)
+graphify-out/
+.graphifyrc
+/CLAUDE.md
+.claude/CLAUDE.md
+.claude/settings.json
+.claude/skills/graphify/
