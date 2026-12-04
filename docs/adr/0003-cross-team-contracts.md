@@ -1,6 +1,6 @@
 # 3. Kontrak antarfungsi
 
-- Status: diterima
+- Status: diterima, diubah oleh [ADR 0004](0004-contract-revision.md)
 - Tanggal: 2026-11-27
 
 ## Konteks
