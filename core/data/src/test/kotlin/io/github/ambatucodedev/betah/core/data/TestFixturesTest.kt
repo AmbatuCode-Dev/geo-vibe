@@ -1,8 +1,10 @@
 package io.github.ambatucodedev.betah.core.data
 
+import io.github.ambatucodedev.betah.core.model.Aspect
 import io.github.ambatucodedev.betah.core.model.AspectClassifier
 import io.github.ambatucodedev.betah.core.model.GeoPoint
 import io.github.ambatucodedev.betah.core.model.RiskPredictor
+import io.github.ambatucodedev.betah.core.model.SentimentLabel
 import io.github.ambatucodedev.betah.core.model.TripInput
 import io.github.ambatucodedev.betah.core.model.WeatherSource
 import io.github.ambatucodedev.betah.core.testing.FakeAspectClassifier
@@ -28,7 +30,10 @@ class TestFixturesTest {
             temperatureC = 30.0
         )
 
-        assertTrue(classifier.predict("sepi, banyak colokan").isEmpty())
+        val predictions = classifier.predict("sepi, banyak colokan")
+
+        assertEquals(Aspect.entries.toSet(), predictions.keys)
+        assertTrue(predictions.values.all { it.label == SentimentLabel.NONE })
         assertEquals(0.5f, riskPredictor.predict(trip), 0f)
         assertNull(weatherSource.current(GeoPoint(-6.2, 106.85)))
     }
