@@ -6,31 +6,39 @@ import io.github.ambatucodedev.betah.core.data.bundle.CatalogRepository
 import io.github.ambatucodedev.betah.core.data.risk.RuleRiskPredictor
 import io.github.ambatucodedev.betah.core.data.search.BundleGetPlaceDetail
 import io.github.ambatucodedev.betah.core.data.search.BundleSearchPlaces
-import io.github.ambatucodedev.betah.core.data.weather.UnavailableWeatherSource
 import io.github.ambatucodedev.betah.core.model.AreaSource
 import io.github.ambatucodedev.betah.core.model.AspectClassifier
 import io.github.ambatucodedev.betah.core.model.GetPlaceDetail
 import io.github.ambatucodedev.betah.core.model.RiskPredictor
 import io.github.ambatucodedev.betah.core.model.SearchPlaces
+import io.github.ambatucodedev.betah.core.model.UserReviews
 import io.github.ambatucodedev.betah.core.model.WeatherSource
-import io.github.ambatucodedev.betah.core.testing.KeywordAspectClassifier
 
-/** Creates and holds the app's dependencies. ViewModels receive them through their constructors. */
-class AppContainer(bundleReader: BundleReader) {
+/**
+ * Creates and holds the app's dependencies. ViewModels receive them through their constructors.
+ * Everything that needs Android (assets, Room, the network) comes in from [BetahApplication], so
+ * tests can build the container on the JVM.
+ */
+class AppContainer(
+    bundleReader: BundleReader,
+    aspectClassifier: AspectClassifier,
+    weatherSource: WeatherSource,
+    val userReviews: UserReviews,
+    // Model 2 (MLP) replaces this when core:ml has it; TripRisk falls back to the rules anyway.
+    riskPredictor: RiskPredictor = RuleRiskPredictor()
+) {
     val catalogRepository = CatalogRepository(bundleReader)
-
-    // Temporary: a keyword stand-in until the LiteRT classifier lands in core:ml. See docs/adr/0001.
-    private val aspectClassifier: AspectClassifier = KeywordAspectClassifier()
-
-    // MVP: weather comes from Simulation only, and risk from the rules (PRD 7).
-    private val weatherSource: WeatherSource = UnavailableWeatherSource()
-    private val riskPredictor: RiskPredictor = RuleRiskPredictor()
 
     val searchPlaces: SearchPlaces =
         BundleSearchPlaces(catalogRepository, aspectClassifier, weatherSource, riskPredictor)
 
-    val getPlaceDetail: GetPlaceDetail =
-        BundleGetPlaceDetail(catalogRepository, aspectClassifier, weatherSource, riskPredictor)
+    val getPlaceDetail: GetPlaceDetail = BundleGetPlaceDetail(
+        catalogRepository,
+        aspectClassifier,
+        weatherSource,
+        riskPredictor,
+        userReviews
+    )
 
     val areaSource: AreaSource = BundleAreaSource(catalogRepository)
 }
