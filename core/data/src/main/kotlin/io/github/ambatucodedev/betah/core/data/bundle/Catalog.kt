@@ -1,5 +1,6 @@
 package io.github.ambatucodedev.betah.core.data.bundle
 
+import io.github.ambatucodedev.betah.core.data.search.TfIdfIndex
 import io.github.ambatucodedev.betah.core.model.Area
 import io.github.ambatucodedev.betah.core.model.Aspect
 import io.github.ambatucodedev.betah.core.model.AspectCount
@@ -16,6 +17,9 @@ internal class Catalog(
     val holidays: Set<LocalDate>
 ) {
     private val placesById = places.associateBy { it.id }
+
+    /** Built on first use from every bundled sentence. */
+    val tfIdf: TfIdfIndex by lazy { TfIdfIndex(places.flatMap { it.sentences }) }
 
     fun place(id: String): CatalogPlace? = placesById[id]
 }

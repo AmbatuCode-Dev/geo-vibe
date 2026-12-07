@@ -17,7 +17,8 @@ import kotlinx.coroutines.withContext
 /**
  * Loads one bundled place for the detail screen, seen from the search that led to it.
  *
- * @param userReviews `null` until writing reviews is available (v1.0).
+ * @param userReviews `null` when writing reviews is cut from the release.
+ * @param hybridRetrieval Must match [BundleSearchPlaces], so the detail shows the same score.
  */
 class BundleGetPlaceDetail(
     private val catalogRepository: CatalogRepository,
@@ -25,11 +26,12 @@ class BundleGetPlaceDetail(
     weatherSource: WeatherSource,
     riskPredictor: RiskPredictor,
     private val userReviews: UserReviews? = null,
+    hybridRetrieval: Boolean = true,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : GetPlaceDetail {
     private val aspectReader = QueryAspectReader(classifier)
     private val tripRisk = TripRisk(weatherSource, riskPredictor)
-    private val placeResults = PlaceResults(tripRisk)
+    private val placeResults = PlaceResults(tripRisk, hybridRetrieval)
 
     override suspend fun invoke(placeId: String, query: SearchQuery): PlaceDetail? =
         withContext(dispatcher) {

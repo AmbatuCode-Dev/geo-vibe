@@ -30,6 +30,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/** The MVP rules (PRD 5.1 and 11), with TF-IDF switched off. See [HybridRetrievalTest]. */
 class BundleSearchPlacesTest {
     private val weatherSource = FakeWeatherSource()
 
@@ -44,6 +45,7 @@ class BundleSearchPlacesTest {
             classifier = classifier,
             weatherSource = weatherSource,
             riskPredictor = RuleRiskPredictor(),
+            hybridRetrieval = false,
             dispatcher = Dispatchers.Unconfined
         )
 

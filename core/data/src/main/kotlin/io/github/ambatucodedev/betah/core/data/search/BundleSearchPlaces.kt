@@ -16,19 +16,22 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Searches the bundled places (PRD 11, MVP): filter by radius and price, read the aspects, score,
- * add the trip risk, and return the best three with a quote.
+ * Searches the bundled places (PRD 11): filter by radius and price, read the aspects, score, add
+ * the trip risk, and return the best three with a quote.
+ *
+ * @param hybridRetrieval Adds TF-IDF similarity (v1.0). `false` keeps the MVP score.
  */
 class BundleSearchPlaces(
     private val catalogRepository: CatalogRepository,
     classifier: AspectClassifier,
     weatherSource: WeatherSource,
     riskPredictor: RiskPredictor,
+    hybridRetrieval: Boolean = true,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : SearchPlaces {
     private val aspectReader = QueryAspectReader(classifier)
     private val tripRisk = TripRisk(weatherSource, riskPredictor)
-    private val placeResults = PlaceResults(tripRisk)
+    private val placeResults = PlaceResults(tripRisk, hybridRetrieval)
 
     override suspend fun invoke(query: SearchQuery): SearchOutcome =
         withContext(dispatcher) { search(query) }
