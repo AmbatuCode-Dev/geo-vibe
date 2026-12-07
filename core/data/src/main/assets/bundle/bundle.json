@@ -1,0 +1,343 @@
+{
+  "data_version": "2026.12.04-sample",
+  "areas": [
+    { "id": "tebet", "name": "Tebet", "lat": -6.2262, "lon": 106.8583 },
+    { "id": "rawamangun", "name": "Rawamangun", "lat": -6.1937, "lon": 106.8885 }
+  ],
+  "holidays": [
+    "2026-01-01",
+    "2026-01-16",
+    "2026-02-17",
+    "2026-03-19",
+    "2026-03-21",
+    "2026-03-22",
+    "2026-04-03",
+    "2026-04-05",
+    "2026-05-01",
+    "2026-05-14",
+    "2026-05-27",
+    "2026-05-31",
+    "2026-06-01",
+    "2026-06-16",
+    "2026-08-17",
+    "2026-08-25",
+    "2026-12-25",
+    "2027-01-01"
+  ],
+  "places": [
+    {
+      "id": "sample-kopi-senja",
+      "name": "Kopi Senja Tebet",
+      "area": "tebet",
+      "lat": -6.2291,
+      "lon": 106.8551,
+      "price_min": 25000,
+      "price_max": 40000,
+      "price_checked_at": "2026-11-20",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "is_sample": true,
+      "source": "synthetic",
+      "reviews": [
+        { "id": "senja-1", "created_at": "2026-11-18", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Colokan ada di tiap meja, jadi aman buat nugas lama.", "labels": { "colokan": "pos" } },
+          { "text": "Suasananya sepi, enak buat fokus.", "labels": { "keramaian": "pos" } }
+        ] },
+        { "id": "senja-2", "created_at": "2026-11-10", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Wifi kenceng, meeting online lancar.", "labels": { "wifi": "pos" } }
+        ] },
+        { "id": "senja-3", "created_at": "2026-11-02", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Harganya agak mahal buat ukuran mahasiswa.", "labels": { "harga": "neg" } },
+          { "text": "Parkir motor cuma muat sedikit.", "labels": { "parkir": "neg" } }
+        ] },
+        { "id": "senja-4", "created_at": "2026-10-28", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Tenang banget kalau pagi, colokannya juga banyak.", "labels": { "keramaian": "pos", "colokan": "pos" } }
+        ] },
+        { "id": "senja-5", "created_at": "2026-10-20", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Sore agak rame sama yang nongkrong.", "labels": { "keramaian": "neg" } },
+          { "text": "Wifi stabil walau rame.", "labels": { "wifi": "pos" } }
+        ] },
+        { "id": "senja-6", "created_at": "2026-10-12", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Colokan di pojok dekat jendela suka rebutan.", "labels": { "colokan": "neg" } },
+          { "text": "Kopi susunya harga pas.", "labels": { "harga": "pos" } }
+        ] }
+      ]
+    },
+    {
+      "id": "sample-ruang-lapan",
+      "name": "Ruang Kerja Lapan",
+      "area": "tebet",
+      "lat": -6.2210,
+      "lon": 106.8622,
+      "price_min": 35000,
+      "price_max": 60000,
+      "price_checked_at": "2026-11-18",
+      "opening_hours": "Mo-Fr 07:00-21:00; Sa 09:00-17:00; Su off",
+      "is_sample": true,
+      "source": "synthetic",
+      "reviews": [
+        { "id": "lapan-1", "created_at": "2026-11-21", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Wifi paling kenceng di Tebet, upload file gede nggak masalah.", "labels": { "wifi": "pos" } }
+        ] },
+        { "id": "lapan-2", "created_at": "2026-11-15", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Colokan banyak dan ada di bawah meja.", "labels": { "colokan": "pos" } },
+          { "text": "Kemahalan sih untuk segelas es kopi.", "labels": { "harga": "neg" } }
+        ] },
+        { "id": "lapan-3", "created_at": "2026-11-08", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Parkir mobil luas, ada satpam juga.", "labels": { "parkir": "pos" } },
+          { "text": "Ruangannya kondusif, orang-orang pada kerja.", "labels": { "keramaian": "pos" } }
+        ] },
+        { "id": "lapan-4", "created_at": "2026-10-30", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Wifi stabil buat meeting seharian.", "labels": { "wifi": "pos" } },
+          { "text": "Harga menu lumayan mahal.", "labels": { "harga": "neg" } }
+        ] },
+        { "id": "lapan-5", "created_at": "2026-10-22", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Pas jam makan siang jadi berisik karena banyak yang telepon.", "labels": { "keramaian": "neg" } },
+          { "text": "Parkir motor gampang.", "labels": { "parkir": "pos" } }
+        ] },
+        { "id": "lapan-6", "created_at": "2026-10-14", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Colokannya lumayan, cuma kadang rebutan pas sore.", "labels": { "colokan": "neg" } }
+        ] }
+      ]
+    },
+    {
+      "id": "sample-warung-ramean",
+      "name": "Warung Kopi Ramean",
+      "area": "tebet",
+      "lat": -6.2335,
+      "lon": 106.8507,
+      "price_min": 10000,
+      "price_max": 25000,
+      "price_checked_at": "2026-11-20",
+      "opening_hours": "Mo-Su 16:00-02:00",
+      "is_sample": true,
+      "source": "synthetic",
+      "reviews": [
+        { "id": "ramean-1", "created_at": "2026-11-22", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Rame banget kalau malam minggu, seru buat nongkrong.", "labels": { "keramaian": "neg" } },
+          { "text": "Harganya murah meriah.", "labels": { "harga": "pos" } }
+        ] },
+        { "id": "ramean-2", "created_at": "2026-11-14", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Parkir motor luas, gampang keluar masuk.", "labels": { "parkir": "pos" } }
+        ] },
+        { "id": "ramean-3", "created_at": "2026-11-06", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Colokan cuma dua, harus bawa powerbank.", "labels": { "colokan": "neg" } },
+          { "text": "Musiknya kenceng dan rame, bukan buat nugas.", "labels": { "keramaian": "neg" } }
+        ] },
+        { "id": "ramean-4", "created_at": "2026-10-29", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Wifi sering putus kalau lagi penuh.", "labels": { "wifi": "neg", "keramaian": "neg" } }
+        ] },
+        { "id": "ramean-5", "created_at": "2026-10-18", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Harga ramah kantong, porsinya banyak.", "labels": { "harga": "pos" } },
+          { "text": "Parkiran luas jadi nggak bingung.", "labels": { "parkir": "pos" } }
+        ] }
+      ]
+    },
+    {
+      "id": "sample-teras-hijau",
+      "name": "Teras Hijau",
+      "area": "tebet",
+      "lat": -6.2238,
+      "lon": 106.8540,
+      "price_min": 20000,
+      "price_max": 35000,
+      "price_checked_at": "2026-10-30",
+      "is_sample": true,
+      "source": "synthetic",
+      "reviews": [
+        { "id": "teras-1", "created_at": "2026-11-12", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Banyak tanaman dan sepi, cocok buat baca.", "labels": { "keramaian": "pos" } }
+        ] },
+        { "id": "teras-2", "created_at": "2026-11-01", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Colokan jarang, cuma di dalam ruangan.", "labels": { "colokan": "neg" } },
+          { "text": "Wifi lumayan buat browsing.", "labels": { "wifi": "pos" } }
+        ] },
+        { "id": "teras-3", "created_at": "2026-10-19", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Parkir di pinggir jalan, agak susah.", "labels": { "parkir": "neg" } },
+          { "text": "Harga standar, nggak mahal.", "labels": { "harga": "pos" } }
+        ] }
+      ]
+    },
+    {
+      "id": "sample-kedai-pojok",
+      "name": "Kedai Pojok 24",
+      "area": "tebet",
+      "lat": -6.2305,
+      "lon": 106.8640,
+      "price_min": 15000,
+      "price_max": 30000,
+      "price_checked_at": "2026-11-16",
+      "opening_hours": "24/7",
+      "is_sample": true,
+      "source": "synthetic",
+      "reviews": [
+        { "id": "pojok-1", "created_at": "2026-11-19", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Buka 24 jam dan colokannya banyak, penyelamat deadline.", "labels": { "colokan": "pos" } }
+        ] },
+        { "id": "pojok-2", "created_at": "2026-11-09", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Wifi putus-putus lewat tengah malam.", "labels": { "wifi": "neg" } },
+          { "text": "Jam dua pagi masih sepi dan tenang.", "labels": { "keramaian": "pos" } }
+        ] },
+        { "id": "pojok-3", "created_at": "2026-10-31", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Indomie-nya murah, harga mahasiswa.", "labels": { "harga": "pos" } },
+          { "text": "Colokan tiap meja ada.", "labels": { "colokan": "pos" } }
+        ] },
+        { "id": "pojok-4", "created_at": "2026-10-21", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Malam minggu rame anak motor.", "labels": { "keramaian": "neg" } },
+          { "text": "Parkir motor gratis dan luas.", "labels": { "parkir": "pos" } }
+        ] },
+        { "id": "pojok-5", "created_at": "2026-10-10", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Wifi lemot kalau pengunjung banyak.", "labels": { "wifi": "neg" } }
+        ] }
+      ]
+    },
+    {
+      "id": "sample-baca-kopi",
+      "name": "Baca Kopi Rawamangun",
+      "area": "rawamangun",
+      "lat": -6.1950,
+      "lon": 106.8870,
+      "price_min": 18000,
+      "price_max": 30000,
+      "price_checked_at": "2026-11-25",
+      "opening_hours": "Mo-Su 09:00-23:00",
+      "is_sample": true,
+      "source": "synthetic",
+      "reviews": [
+        { "id": "baca-1", "created_at": "2026-11-24", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Sepi dan banyak rak buku, betah berjam-jam.", "labels": { "keramaian": "pos" } },
+          { "text": "Harga mahasiswa banget.", "labels": { "harga": "pos" } }
+        ] },
+        { "id": "baca-2", "created_at": "2026-11-17", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Colokan ada di setiap meja panjang.", "labels": { "colokan": "pos" } }
+        ] },
+        { "id": "baca-3", "created_at": "2026-11-05", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Parkirnya sempit, motor harus antre.", "labels": { "parkir": "neg" } },
+          { "text": "Wifi cukup buat zoom.", "labels": { "wifi": "pos" } }
+        ] },
+        { "id": "baca-4", "created_at": "2026-10-27", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Tenang, cocok buat skripsian.", "labels": { "keramaian": "pos" } },
+          { "text": "Colokannya banyak.", "labels": { "colokan": "pos" } }
+        ] },
+        { "id": "baca-5", "created_at": "2026-10-16", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Parkir mahal untuk ukuran kafe kecil.", "labels": { "parkir": "neg" } }
+        ] },
+        { "id": "baca-6", "created_at": "2026-10-08", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Kopinya enak dan harganya pas.", "labels": { "harga": "pos" } },
+          { "text": "Hening, cuma suara mesin kopi.", "labels": { "keramaian": "pos" } }
+        ] }
+      ]
+    },
+    {
+      "id": "sample-loteng-nugas",
+      "name": "Loteng Nugas",
+      "area": "rawamangun",
+      "lat": -6.1925,
+      "lon": 106.8905,
+      "price_min": 22000,
+      "price_max": 35000,
+      "price_checked_at": "2026-11-12",
+      "opening_hours": "Mo-Sa 10:00-22:00; Su off",
+      "is_sample": true,
+      "source": "synthetic",
+      "reviews": [
+        { "id": "loteng-1", "created_at": "2026-11-23", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Wifi kenceng banget, download cepat.", "labels": { "wifi": "pos" } },
+          { "text": "Colokan di tiap meja.", "labels": { "colokan": "pos" } }
+        ] },
+        { "id": "loteng-2", "created_at": "2026-11-13", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Weekend rame mahasiswa kerja kelompok.", "labels": { "keramaian": "neg" } }
+        ] },
+        { "id": "loteng-3", "created_at": "2026-11-03", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Harga minumannya masih wajar.", "labels": { "harga": "pos" } },
+          { "text": "Parkir motor muat banyak.", "labels": { "parkir": "pos" } }
+        ] },
+        { "id": "loteng-4", "created_at": "2026-10-24", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Hari kerja sepi, enak buat fokus.", "labels": { "keramaian": "pos" } },
+          { "text": "Wifi stabil seharian.", "labels": { "wifi": "pos" } }
+        ] },
+        { "id": "loteng-5", "created_at": "2026-10-11", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Colokannya banyak, nggak perlu rebutan.", "labels": { "colokan": "pos" } }
+        ] }
+      ]
+    },
+    {
+      "id": "sample-angkringan-pemuda",
+      "name": "Angkringan Pemuda",
+      "area": "rawamangun",
+      "lat": -6.1968,
+      "lon": 106.8862,
+      "price_min": 8000,
+      "price_max": 20000,
+      "price_checked_at": "2026-11-20",
+      "opening_hours": "Mo-Su 17:00-01:00",
+      "is_sample": true,
+      "source": "synthetic",
+      "reviews": [
+        { "id": "angkringan-1", "created_at": "2026-11-21", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Rame dan seru, cocok buat ngobrol sampai malam.", "labels": { "keramaian": "neg" } },
+          { "text": "Murah banget, sepuluh ribu udah kenyang.", "labels": { "harga": "pos" } }
+        ] },
+        { "id": "angkringan-2", "created_at": "2026-11-11", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Nggak ada wifi sama sekali.", "labels": { "wifi": "neg" } },
+          { "text": "Parkir luas di lapangan sebelah.", "labels": { "parkir": "pos" } }
+        ] },
+        { "id": "angkringan-3", "created_at": "2026-10-30", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Rame banget pas ada nobar bola.", "labels": { "keramaian": "neg" } }
+        ] },
+        { "id": "angkringan-4", "created_at": "2026-10-15", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Colokan nggak ada, jangan bawa laptop.", "labels": { "colokan": "neg" } },
+          { "text": "Harga pas buat nongkrong rame-rame.", "labels": { "harga": "pos" } }
+        ] }
+      ]
+    },
+    {
+      "id": "sample-kopi-kampus",
+      "name": "Kopi Kampus",
+      "area": "rawamangun",
+      "lat": -6.1912,
+      "lon": 106.8860,
+      "price_min": 15000,
+      "price_max": 28000,
+      "price_checked_at": "2026-09-30",
+      "opening_hours": "Mo-Fr 07:00-20:00; Sa,Su 09:00-18:00",
+      "is_sample": true,
+      "source": "synthetic",
+      "reviews": [
+        { "id": "kampus-1", "created_at": "2026-11-06", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Dekat kampus, harga mahasiswa.", "labels": { "harga": "pos" } }
+        ] },
+        { "id": "kampus-2", "created_at": "2026-10-25", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
+          { "text": "Siang rame banget, susah dapat kursi.", "labels": { "keramaian": "neg" } },
+          { "text": "Colokan sedikit.", "labels": { "colokan": "neg" } }
+        ] }
+      ]
+    },
+    {
+      "id": "sample-menteng-tanpa-ulasan",
+      "name": "Kafe Taman Menteng",
+      "lat": -6.1960,
+      "lon": 106.8320,
+      "opening_hours": "Mo-Su 10:00-22:00",
+      "is_sample": true,
+      "source": "synthetic"
+    },
+    {
+      "id": "sample-cikini-tanpa-ulasan",
+      "name": "Kedai Cikini",
+      "lat": -6.1905,
+      "lon": 106.8395,
+      "is_sample": true,
+      "source": "synthetic"
+    },
+    {
+      "id": "sample-tutup-permanen",
+      "name": "Kopi Lama Tebet",
+      "area": "tebet",
+      "lat": -6.2270,
+      "lon": 106.8570,
+      "status": "closed_permanently",
+      "is_sample": true,
+      "source": "synthetic"
+    }
+  ]
+}
