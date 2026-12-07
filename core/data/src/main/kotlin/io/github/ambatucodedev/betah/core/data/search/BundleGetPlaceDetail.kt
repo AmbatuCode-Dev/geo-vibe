@@ -37,10 +37,13 @@ class BundleGetPlaceDetail(
         withContext(dispatcher) {
             val catalog = catalogRepository.catalog()
             val place = catalog.place(placeId) ?: return@withContext null
-            val searched = (aspectReader.read(query) as? AspectReading.Read)?.aspects
-                ?: query.requestedAspects
+            val reading = aspectReader.read(query)
+            val searched = (reading as? AspectReading.Read)?.aspects ?: query.requestedAspects
             val weather = tripRisk.weatherFor(query)
-            val notices = buildSet { if (weather == null) add(SearchNotice.WEATHER_UNAVAILABLE) }
+            val notices = buildSet {
+                if (reading !is AspectReading.Read) add(SearchNotice.CLASSIFIER_UNAVAILABLE)
+                if (weather == null) add(SearchNotice.WEATHER_UNAVAILABLE)
+            }
             PlaceDetail(
                 place = placeResults.build(catalog, place, query, searched, weather),
                 quotes = Quotes.perAspect(place),

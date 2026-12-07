@@ -25,13 +25,20 @@ internal object OpeningHours {
 
     private class Week(val days: List<List<Interval>>, val holiday: List<Interval>?)
 
-    fun stateAt(spec: String?, time: LocalDateTime, isHoliday: Boolean = false): OpenState {
+    fun stateAt(
+        spec: String?,
+        time: LocalDateTime,
+        isHoliday: Boolean = false,
+        isYesterdayHoliday: Boolean = false
+    ): OpenState {
         if (spec.isNullOrBlank()) return OpenState.UNKNOWN
         val week = parse(spec.trim()) ?: return OpenState.UNKNOWN
         val minute = time.hour * 60 + time.minute
         val today = time.dayOfWeek.value - 1
+        val yesterday = (today + 6) % 7
         val todayHours = if (isHoliday && week.holiday != null) week.holiday else week.days[today]
-        val yesterdayHours = week.days[(today + 6) % 7]
+        val yesterdayHours =
+            if (isYesterdayHoliday && week.holiday != null) week.holiday else week.days[yesterday]
         val open = todayHours.any { minute >= it.start && minute < it.end } ||
             yesterdayHours.any { minute + DAY_MINUTES < it.end }
         return if (open) OpenState.OPEN else OpenState.CLOSED_NOW

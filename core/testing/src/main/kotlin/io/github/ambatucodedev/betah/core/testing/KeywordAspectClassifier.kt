@@ -67,33 +67,97 @@ class KeywordAspectClassifier : AspectClassifier {
         "nggak", "ngga", "gak", "ga", "enggak", "engga", "tidak", "tak", "bukan", "kurang", "no"
     )
 
+    private val clauseBreakers = setOf(
+        "tapi",
+        "tetapi",
+        "namun",
+        "sedangkan",
+        "walau",
+        "walaupun",
+        "meski",
+        "meskipun"
+    )
+
     override suspend fun predict(text: String): Map<Aspect, AspectPrediction> {
         val words = Tokenizer.words(text)
+        val triggerAspects = words.indices.map { i ->
+            Aspect.entries.firstOrNull { isTrigger(words, i, it) }
+        }
         return Aspect.entries.associateWith { aspect ->
-            AspectPrediction(label(words, aspect), confidence = CONFIDENCE)
+            AspectPrediction(label(words, triggerAspects, aspect), confidence = CONFIDENCE)
         }
     }
 
-    private fun label(words: List<String>, aspect: Aspect): SentimentLabel {
+    private fun isTrigger(words: List<String>, index: Int, aspect: Aspect): Boolean {
         val rule = rules.getValue(aspect)
+        if (words[index] !in rule.triggers) return false
         val parkingTriggers = rules.getValue(Aspect.PARKING).triggers
-        val trigger = words.indices.firstOrNull { i ->
-            // "parkir mahal" is about parking, not food prices (PRD 9.1).
-            val afterParking = aspect == Aspect.PRICE && words.getOrNull(i - 1) in parkingTriggers
-            words[i] in rule.triggers && !afterParking
-        } ?: return SentimentLabel.NONE
+        val prevIsParking = words.getOrNull(index - 1) in parkingTriggers
+        // "parkir mahal" and "parkiran penuh" are about parking, not food prices or crowd (PRD 9.1).
+        val afterParking = prevIsParking &&
+            (aspect == Aspect.PRICE || (aspect == Aspect.CROWD && words[index] == "penuh"))
+        return !afterParking
+    }
 
-        val window = maxOf(trigger - WINDOW, 0)..minOf(trigger + WINDOW, words.lastIndex)
-        val cue = window.firstOrNull { words[it] in rule.positive || words[it] in rule.negative }
+    private fun Rule.isCue(word: String): Boolean = word in positive || word in negative
+
+    private fun label(
+        words: List<String>,
+        triggerAspects: List<Aspect?>,
+        aspect: Aspect
+    ): SentimentLabel {
+        val rule = rules.getValue(aspect)
+        val trigger = words.indices.firstOrNull { isTrigger(words, it, aspect) }
+            ?: return SentimentLabel.NONE
+
+        val cue = findCue(words, triggerAspects, trigger, rule)
         val position = cue ?: trigger
         val base = when {
             cue == null -> rule.default
             words[cue] in rule.negative -> SentimentLabel.NEGATIVE
             else -> SentimentLabel.POSITIVE
         }
-        val negated = words.getOrNull(position - 1) in negations ||
-            words.getOrNull(position - 2) in negations
-        return if (negated) base.flipped() else base
+        return if (isNegated(words, triggerAspects, position)) base.flipped() else base
+    }
+
+    private fun findCue(
+        words: List<String>,
+        triggerAspects: List<Aspect?>,
+        trigger: Int,
+        rule: Rule
+    ): Int? {
+        if (rule.isCue(words[trigger])) return trigger
+
+        val rightEnd = minOf(trigger + WINDOW, words.lastIndex)
+        for (i in (trigger + 1)..rightEnd) {
+            if (words[i] in clauseBreakers || triggerAspects[i] != null) break
+            if (rule.isCue(words[i])) return i
+        }
+
+        val leftEnd = maxOf(trigger - WINDOW, 0)
+        for (i in (trigger - 1) downTo leftEnd) {
+            if (words[i] in clauseBreakers || triggerAspects[i] != null) break
+            if (!rule.isCue(words[i])) continue
+            val prevAspect = triggerAspects.getOrNull(i - 1)
+            if (prevAspect != null && rules.getValue(prevAspect).isCue(words[i])) continue
+            return i
+        }
+
+        return null
+    }
+
+    private fun isNegated(
+        words: List<String>,
+        triggerAspects: List<Aspect?>,
+        position: Int
+    ): Boolean {
+        for (offset in 1..2) {
+            val idx = position - offset
+            if (idx < 0) break
+            if (words[idx] in clauseBreakers || triggerAspects[idx] != null) break
+            if (words[idx] in negations) return true
+        }
+        return false
     }
 
     private fun SentimentLabel.flipped() = when (this) {
