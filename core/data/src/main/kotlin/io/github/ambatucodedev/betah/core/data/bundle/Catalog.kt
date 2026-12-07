@@ -37,15 +37,21 @@ internal class CatalogPlace(
 
     val hasReviews: Boolean get() = sentences.isNotEmpty()
 
-    /** Counts of labelled sentences for all five aspects; empty for a place without reviews. */
+    /** Counts of labelled reviews for all five aspects; empty for a place without reviews. */
     val aspectCounts: Map<Aspect, AspectCount> =
         if (sentences.isEmpty()) {
             emptyMap()
         } else {
             Aspect.entries.associateWith { aspect ->
                 AspectCount(
-                    positive = sentences.count { it.label(aspect) == SentimentLabel.POSITIVE },
-                    negative = sentences.count { it.label(aspect) == SentimentLabel.NEGATIVE }
+                    positive = sentences
+                        .filter { it.label(aspect) == SentimentLabel.POSITIVE }
+                        .mapTo(mutableSetOf()) { it.reviewId }
+                        .size,
+                    negative = sentences
+                        .filter { it.label(aspect) == SentimentLabel.NEGATIVE }
+                        .mapTo(mutableSetOf()) { it.reviewId }
+                        .size
                 )
             }
         }

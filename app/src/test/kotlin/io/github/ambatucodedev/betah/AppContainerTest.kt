@@ -12,9 +12,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AppContainerTest {
-    private val container = AppContainer {
+    private val container = AppContainer({
         File("../core/data/src/main/assets/bundle/bundle.json").readText()
-    }
+    })
 
     @Test
     fun searchesTheShippedSampleData() = runTest {

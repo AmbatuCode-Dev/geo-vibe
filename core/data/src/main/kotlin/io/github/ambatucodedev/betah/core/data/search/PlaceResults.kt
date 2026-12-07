@@ -17,7 +17,9 @@ internal class PlaceResults(private val tripRisk: TripRisk) {
         weather: Weather?
     ): PlaceResult {
         val distanceKm = haversineKm(query.location, place.location)
-        val isHoliday = query.time.toLocalDate() in catalog.holidays
+        val today = query.time.toLocalDate()
+        val isHoliday = today in catalog.holidays
+        val isYesterdayHoliday = today.minusDays(1) in catalog.holidays
         val risk = tripRisk.risk(distanceKm, weather, query.time.hour, isHoliday)
         val scored = place.hasReviews && searched.isNotEmpty()
         val aspectScore = if (scored) Scoring.aspectScore(place, searched) else null
@@ -32,7 +34,12 @@ internal class PlaceResults(private val tripRisk: TripRisk) {
             quote = if (scored) Quotes.forSearch(place, searched) else null,
             priceRange = place.priceRange,
             priceCheckedAt = place.priceCheckedAt,
-            openState = OpeningHours.stateAt(place.openingHours, query.time, isHoliday),
+            openState = OpeningHours.stateAt(
+                place.openingHours,
+                query.time,
+                isHoliday,
+                isYesterdayHoliday
+            ),
             isSample = place.isSample,
             risk = risk,
             travelAdvice = TripRisk.advice(risk, distanceKm, weatherKnown = weather != null)
