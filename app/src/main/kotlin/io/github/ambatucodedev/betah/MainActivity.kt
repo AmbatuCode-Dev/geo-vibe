@@ -15,13 +15,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MaterialTheme {
+            BetahTheme {
                 Scaffold { innerPadding ->
                     PlaceholderScreen(Modifier.padding(innerPadding))
                 }
@@ -43,7 +44,7 @@ private fun PlaceholderScreen(modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 private fun PlaceholderScreenPreview() {
-    MaterialTheme {
+    BetahTheme {
         PlaceholderScreen()
     }
 }
