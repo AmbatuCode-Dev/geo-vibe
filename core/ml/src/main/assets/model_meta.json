@@ -1,0 +1,25 @@
+{
+  "model_version": "aspect-cnn-2026-12-08",
+  "max_tokens": 32,
+  "vocab_size": 752,
+  "aspects": [
+    "colokan",
+    "wifi",
+    "harga",
+    "keramaian",
+    "parkir"
+  ],
+  "labels": [
+    "none",
+    "neg",
+    "pos"
+  ],
+  "thresholds": {
+    "colokan": 0.5,
+    "wifi": 0.5,
+    "harga": 0.5,
+    "keramaian": 0.5,
+    "parkir": 0.5
+  },
+  "max_keras_tflite_diff": 1.8e-07
+}
