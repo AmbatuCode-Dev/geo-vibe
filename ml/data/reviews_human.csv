@@ -1,0 +1,194 @@
+id,place_id,text,source,colokan,wifi,harga,keramaian,parkir,annotator,license,synthetic
+gf_0001,prompt-space-cibubur,di setiap meja ada 1 colokan,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0002,prompt-space-cibubur,"kurang bagus wifi nya buat nugas, bagus kalo lagi sepi doang",friend_form,none,neg,none,none,none,hamim,friend-consented,false
+gf_0003,prompt-space-cibubur,lumayan rame tapi ga se crowded itu,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0004,prompt-space-cibubur,Harga lumayan pricy tapi rasa nya sebanding,friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0005,prompt-space-cibubur,Parkir nya lumayan kecil,friend_form,none,none,none,none,neg,hamim,friend-consented,false
+gf_0006,kopi-nako-rawamangun,cukup banyak,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0007,kopi-nako-rawamangun,stabil buat nugas,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0008,kopi-nako-rawamangun,siang lumayan sepi,friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0009,kopi-nako-rawamangun,malem suasana ramai pengunjung cuman tetep chill,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0010,kopi-nako-rawamangun,ramah kantong mahasiswa,friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0011,kopi-nako-rawamangun,luas untuk parkir biasa,friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0012,kopi-kenangan-rawamangun,colokan hampir di setiap meja,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0013,kopi-kenangan-rawamangun,okelah,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0014,kopi-kenangan-rawamangun,rame banget klo udah sore,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0015,kopi-kenangan-rawamangun,masih ramah,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0016,kopi-kenangan-rawamangun,luas bisa banyak kalo motor,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0017,kopi-kenangan-rawamangun,24 jam,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0018,kopi-kenangan-rawamangun,"Banyak, tiap meja ada.",friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0019,kopi-kenangan-rawamangun,Cuman krna itu 1 tmpt kebagi 3 f&b jd bangkunya dikit,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0020,kopi-kenangan-rawamangun,Biasa aj si ga bisa tau kencengnya sbrp krna dipake buat buka sosmed aja,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0021,kopi-kenangan-rawamangun,Rame si jujur apalagi bangkunya dikit ga kayak kopken pd umumnya,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0022,kopi-kenangan-rawamangun,"Se normalnya kopken si, ramah di kantong mahasiswa kok",friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0023,kopi-kenangan-rawamangun,Oke si ad tukang parkirnya klo g salah..,friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0024,kopi-kenangan-rawamangun,lumayan sepi wktu itu siang²,friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0025,kopi-kenangan-rawamangun,Jujur ini cenderung sempit dan kecil dibanding kopken pd umumnya...,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0026,kopi-kenangan-rawamangun,cmn selantai,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0027,fm-rawamangun,"Gak tau, karena abis beli langsung pulang gak nongkrong dulu tapi keanya lumayan rame",friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0028,fm-rawamangun,Aman harganya gak terlalu mahal,friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0029,fm-rawamangun,Ada lahan parkir nya jadi ya bisa,friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0030,unsocial-ape-coffee-gading-serpong,Colokan tersedia cukup memadai di area meja dan bilik kerja (cubicle) sehingga aman dipakai nugas atau WFC berjam-jam.,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0031,unsocial-ape-coffee-gading-serpong,Koneksi Wi-Fi tergolong stabil dan lancar untuk kerja maupun belajar di area dalam ruangan ber-AC.,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0032,unsocial-ape-coffee-gading-serpong,Suasananya sangat tenang dan kondusif buat fokus karena mengusung konsep kafe kerja yang minim distraksi.,friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0033,unsocial-ape-coffee-gading-serpong,"Saat jam makan siang pengunjungnya agak lebih ramai, tetapi tetap tenang dan tidak cocok untuk meeting yang perlu bicara keras.",friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0034,unsocial-ape-coffee-gading-serpong,"Harga kopi dan minumannya masih ramah di kantong untuk ukuran kafe WFC, meski pilihan makanannya lebih terbatas ke pastry atau camilan ringan.",friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0035,unsocial-ape-coffee-gading-serpong,"Area parkir di kawasan ruko cukup luas dan gratis, sehingga parkir motor maupun mobil terbilang gampang.",friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0036,unsocial-ape-coffee-gading-serpong,"Buka setiap hari pukul 07.00–22.00 WIB, punya meja bilik individu untuk kerja fokus, dan area lantai 2 lebih tenang.",friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0037,unsocial-ape-coffee-gading-serpong,Saran ke sana weekday terutama di pagi hari,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0038,bento-kopi-jagakarsa,Indoornya yg duduk di alas banyak tiap meja (bento kopi),friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0039,bento-kopi-jagakarsa,Siang rame & aman buat nugas (bento),friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0040,108-biji-kopi-jagakarsa,siang sepi & aman buat nugas (108),friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0041,bento-and-108-jagakarsa,Lumayan pricey kalo buat dateng harian,friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0042,bento-and-108-jagakarsa,Luas,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0043,bento-and-108-jagakarsa,2²nya deket dari polimedia,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0044,cerita-coffee-abnormal-tebet,"Setelah saya melihat sekilas dari dua kafe yang pernah saya kunjungi di daerah itu, jarang ada stopkontak kosong di sana.",friend_form,neg,none,none,none,none,hamim,friend-consented,false
+gf_0045,cerita-coffee-abnormal-tebet,Kemungkinan karena tidak mau menambah beban daya dan biaya listrik.,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0046,cerita-coffee-abnormal-tebet,Saya tidak pakai Wifi kafe di kedua tempat itu.,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0047,cerita-coffee-abnormal-tebet,"Saat sore hari, masih sepi sehingga masih fokus untuk melakukan apapun.",friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0048,cerita-coffee-abnormal-tebet,"Saat menjelang malam (karena saya ke sana saat bulan puasa), sudah mulai ada peningkatan pengunjung, namun belum seramai restoran atau rumah makan yang biasa saya kunjungi.",friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0049,cerita-coffee-abnormal-tebet,"Setelah saya perhatikan dan alami, saya memberikan kesimpulan bahwa harga minuman di kedua kafe itu hampir setara bahkan lebih mahal daripada harga makanannya sehingga tidak ramah atau kurang worth it di kantong (terutama minumannya).",friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0050,cerita-coffee-abnormal-tebet,"Mengenai lokasi, kedua kafe memiliki jarak yang cukup berdekatan dari stasiun dan halte Tebet, namun kalau jalan kaki sepertinya akan penat karena hampir 1 km.",friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0051,cerita-coffee-abnormal-tebet,Mengenai rasa makanan dan minuman.,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0052,warung-abnormal-tebet,"Untuk Abnormal, menurut saya biasa saja bahkan terkesan overprice untuk makanannya.",friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0053,cerita-coffee-tebet,"Sedangkan untuk Cerita Coffee, kopi yang saya pesan rasanya seperti kopi restoran pada umumnya (kopi agak lebih berasa dari gula), namun terlalu mahal untuk harga yang lebih mahal dari makanannya seperti nasi goreng yang menurut saya standar restoran/rumah makan bintang 2 - 3.",friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0054,atasnama-kopi-rawamangun,colokannya lbh banyak di indoor drpd outdoornya,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0055,atasnama-kopi-rawamangun,"wifi sedeng, kalo buat nugas masi aman",friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0056,atasnama-kopi-rawamangun,ga yg rame bgt,friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0057,atasnama-kopi-rawamangun,tp suka penuh apalagi indoornya,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0058,atasnama-kopi-rawamangun,masi lumayan terjangkau untuk kalangan mahasiswa,friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0059,atasnama-kopi-rawamangun,parkir ga yg terlalu luas tp ga sempit juga,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0060,atasnama-kopi-rawamangun,"jarak dr kampus lumayan deket kalo jalan kaki, minumannya jg enak² banget apalagi yg fresh milk with brown sugar",friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0061,starbucks-general,hampir setiap meja ada,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0062,starbucks-general,kenceng banget,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0063,starbucks-general,rame tapi tentram,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0064,starbucks-general,mahal tapi banyak promo,friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0065,starbucks-general,biasa aja depan toko,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0066,starbucks-general,ruangannya kedap suara jadi ga brisik,friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0067,fm-kopi-nako-rawamangun,ada colokan tapi terbatas,friend_form,neg,none,none,none,none,hamim,friend-consented,false
+gf_0068,fm-kopi-nako-rawamangun,lumayan agak lemot,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0069,fm-kopi-nako-rawamangun,kadang rame kadang sepi,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0070,fm-kopi-nako-rawamangun,standar,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0071,fm-kopi-nako-rawamangun,masih terbilang luas,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0072,fm-kopi-nako-rawamangun,jarak oke harga oke cocok buat nongkrong,friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0073,atasnama-kopi-rawamangun,banyak,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0074,atasnama-kopi-rawamangun,mantap,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0075,atasnama-kopi-rawamangun,lumayan rame,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0076,atasnama-kopi-rawamangun,lumayan ramah,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0077,atasnama-kopi-rawamangun,oke bgt,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0078,atasnama-kopi-rawamangun,Mayan Deket dari kampus,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0079,fm-kopi-nako-rawamangun,stop kontak ada di beberapa tempat dan sudah cukup untuk nongkrong dan nugas,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0080,fm-rawamangun,di FM pada siang dan malam selalu rame,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0081,fm-rawamangun,untuk FM sudah sangat terjangkau.,friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0082,kopi-nako-rawamangun,untuk Kopi Nako tidak bisa tiap hari,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0083,fm-kopi-nako-rawamangun,akses parkir mudah,friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0084,fm-kopi-nako-rawamangun,hebat,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0085,fore-gps-cempaka-putih,colokan lumayan banyak namun ga per meja,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0086,fore-gps-cempaka-putih,wifi lumayan kenceng,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0087,fore-gps-cempaka-putih,sore ga terlalu rame,friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0088,fore-gps-cempaka-putih,agak mahal buat nugas rutin,friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0089,fore-gps-cempaka-putih,deket dari kampus,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0090,skypasta-tebet,colokan di dalam ada tapi di pinggir pinggir bukan di tengah,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0091,skypasta-tebet,wifi stabil,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0092,skypasta-tebet,pas siang cukup rame,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0093,skypasta-tebet,kalau udah sore biasanya penuh terus,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0094,skypasta-tebet,harga minuman masih ramah di kantong tapi lebih cocok untuk hang out seperti makan,friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0095,skypasta-tebet,"parkirnya kecil di depan resto nya, terbatas untuk mobil",friend_form,none,none,none,none,neg,hamim,friend-consented,false
+gf_0096,skypasta-tebet,disarankan reservasi karena kalo ga reservasi sudah dapetnya,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0097,dua-coffee-tebet,colokan banyak,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0098,dua-coffee-tebet,wi fi nya kenceng dan stabil buat nugas,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0099,dua-coffee-tebet,kalau sore lumayan rame,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0100,dua-coffee-tebet,harganya ngga ramah di kantong mahasiswa,friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0101,dua-coffee-tebet,"parkirnya luas, punya parkiran sendiri yang cukup luas",friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0102,jora-coffee-tebet,colokannya banyak,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0103,jora-coffee-tebet,wi fi kenceng dan stabil buat nugas,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0104,jora-coffee-tebet,tempat nya sore ke malem udah mulai rame,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0105,jora-coffee-tebet,"siang masih sepi, lumayan comfy untuk wfc / nugas",friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0106,jora-coffee-tebet,Harganya cukup ramah di kantong,friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0107,jora-coffee-tebet,tapi lama lama terasa mahal,friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0108,jora-coffee-tebet,parkirnya ada di tempatnya tapi lumayan padet,friend_form,none,none,none,none,neg,hamim,friend-consented,false
+gf_0109,lima-detik-kemang,colokannya banyak,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0110,lima-detik-kemang,Wi fi kenceng dan stabil buat nugas,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0111,lima-detik-kemang,kalau sore ke malem udah mulai rame,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0112,lima-detik-kemang,harga nya sedikit ramah di kantong mahasiswa,friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0113,lima-detik-kemang,"area parkirnya luas, punya basement sendiri",friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0114,lima-detik-kemang,rekomen buat wfc / nugas lama disini,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0115,kopi-noha-kemanggisan,colokan banyak,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0116,kopi-noha-kemanggisan,wi fi kenceng dan stabil buat nugas,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0117,kopi-noha-kemanggisan,Pas siang masih sepi dan enak buat fokus.,friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0118,kopi-noha-kemanggisan,Kalau sore ke malem mulai rame banget,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0119,kopi-noha-kemanggisan,harga nya ngga ramah buat mahasiswa,friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0120,kopi-noha-kemanggisan,Parkirnya luas punya tempat parkir sendiri di dalamnya,friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0121,kopi-noha-kemanggisan,"Karena kemanggisan lagi banyak galian, siap siap aja macet parah",friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0122,maju-mapan-condet,colokan lumayan sulit,friend_form,neg,none,none,none,none,hamim,friend-consented,false
+gf_0123,maju-mapan-condet,wi fi kenceng dan stabil buat nugas,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0124,maju-mapan-condet,Pas siang masih sepi dan enak buat fokus.,friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0125,maju-mapan-condet,Kalau sore mulai rame banget,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0126,maju-mapan-condet,harga nya ramah untuk mahasiswa,friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0127,maju-mapan-condet,"parkirnya sempit, ga bisa buat mobil",friend_form,none,none,none,none,neg,hamim,friend-consented,false
+gf_0128,fm-rawamangun,colokan ada tetapi tidak per meja.,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0129,fm-rawamangun,stabil buat nugas.,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0130,fm-rawamangun,malam ramai.,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0131,fm-rawamangun,minuman ramah dikantong.,friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0132,fm-rawamangun,parkir tersedia untuk motor maupun mobil.,friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0133,fm-rawamangun,"sangat dekat dari kampus, bisa jalan kaki.",friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0134,hause-rooftop-setiabudi,Bagus ko,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0135,hause-rooftop-setiabudi,Rame tapi ga yang ganggu or overcrowded aih,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0136,hause-rooftop-setiabudi,Pricey sih buat nugas rutin,friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0137,hause-rooftop-setiabudi,Aman parkir,friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0138,dua-coffee-tebet,"Colokan banyak di tiap meja, tapi hanya 1 jika datang beramai-ramai akan rebutan",friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0139,dua-coffee-tebet,"Lumayan, tapi tidak terlalu stabil dan rebutan/suka ke kick dari koneksi Wi-Fi nya",friend_form,none,neg,none,none,none,hamim,friend-consented,false
+gf_0140,dua-coffee-tebet,Ramai dari awal jam buka sampai tutup,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0141,dua-coffee-tebet,Harganya lumayan mahal untuk sekedar nongkrong biasa/tugas,friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0142,dua-coffee-tebet,Parkirnya lumayan luas dan bisa cukup untuk menampung motor dan mobil yang banyak,friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0143,fm-rawamangun,ada beberapa,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0144,fm-rawamangun,wifinya lumayan oke,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0145,fm-rawamangun,ramenya mulai pas malam,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0146,fm-rawamangun,siangnya masih longgar paling anak sekolah doang,friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0147,fm-rawamangun,masih ramah di kantong,friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0148,fm-rawamangun,parkirnya lumayan,friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0149,dua-coffee-tebet,Ada dan cukup banyak,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0150,dua-coffee-tebet,Kencang,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0151,dua-coffee-tebet,Rame,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0152,dua-coffee-tebet,Cukup mahal tapi worth it,friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0153,dua-coffee-tebet,Luas,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0154,fm-rawamangun,ada beberapa,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0155,fm-rawamangun,"wifinya lumayan lah, not bad",friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0156,fm-rawamangun,"selalu ramai, saya jarang lihat sepi soalnya mungkin karna areanya sangat strategis",friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0157,fm-rawamangun,"Masih ramah di kantong pelajar, makanan paling murah kisaran 15k+ an, kalau minum untuk mineral kayaknya 2-3k dan minuma seperti kopi dll itu start from 16k an",friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0158,fm-rawamangun,"Parkirnya di area FMnya, dan gampang aja kok karna ada tukang parkirnya yang ngebenerin kalo misal kepenuhan",friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0159,fm-rawamangun,Dekat dari kampus UNJ jadi cukup strategis juga tempatnya,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0160,skypasta-tebet,colokan ada di pinggiran sih,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0161,skypasta-tebet,wifi stabil,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0162,skypasta-tebet,cukup ramai kadang sampe penuh,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0163,skypasta-tebet,"Jujurly ga affordable buat kantong mahasiswa tpi worth it lah, buat minumnya aja misal kopi gitu harganya start from 30k sedangkan pastanya sendiri start from 40k an",friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0164,skypasta-tebet,"di luar sih dan sangat ramai (kan ada outdoor tuh, masih kesanaan dari outdoor kayaknya biar ga ganggu estetika), tapi harga parkirnya di patok 3k jadi cukup mahal sih",friend_form,none,none,none,none,neg,hamim,friend-consented,false
+gf_0165,skypasta-tebet,Estetik dan Saya suka carbonara nya,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0166,atasnama-kopi-rawamangun,di atasnama kopi sendiri colokannya gampang ga rebutan karena per mejanya udah ada colokannya masing2,friend_form,pos,none,none,none,none,hamim,friend-consented,false
+gf_0167,atasnama-kopi-rawamangun,tapi kalo yang outdoornya emang masih terbatas buat colokan,friend_form,neg,none,none,none,none,hamim,friend-consented,false
+gf_0168,atasnama-kopi-rawamangun,untuk wifinya lumayan stabil lah kalo kebutuhan nugas doang,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0169,atasnama-kopi-rawamangun,Suasananya kebetulan waktu itu kesana jam 8 malem dan masih tergolong tenang ga yang rame banget tapi ada aja orang yang dateng gitu,friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0170,atasnama-kopi-rawamangun,"Buat harganya yaa standard cafe lah, tapi kalo mau kopi yang under 20k itu dia gada di menu, waktu itu dari mulut ke mulut tapi gatau ya sekarang masih ada atau ngga",friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0171,atasnama-kopi-rawamangun,"buat parkiran dibilang luas sih ngga ya, kayanya kalo bawa mobil bakal susah nyari parkirnya",friend_form,none,none,none,none,neg,hamim,friend-consented,false
+gf_0172,atasnama-kopi-rawamangun,tapi kalo motor gampang kok buat parkir,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0173,jdx-kopi-utan-kayu,di JDX Kopi untuk colokan menurut gw masih nyusahin sih karna bukan yang di tiap meja ada,friend_form,neg,none,none,none,none,hamim,friend-consented,false
+gf_0174,jdx-kopi-utan-kayu,colokannya di area tertentu dan agak jauh dari meja,friend_form,neg,none,none,none,none,hamim,friend-consented,false
+gf_0175,jdx-kopi-utan-kayu,buat wifi tergolong normal lah,friend_form,none,pos,none,none,none,hamim,friend-consented,false
+gf_0176,jdx-kopi-utan-kayu,buat suasana pas siang si tiap lewat sepi ya,friend_form,none,none,none,pos,none,hamim,friend-consented,false
+gf_0177,jdx-kopi-utan-kayu,kalo malem kadang rame bgt orang orang nongki,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0178,jdx-kopi-utan-kayu,"buat harganya masih enak bgt di kantong pelajar karna dia kebanyakan under 25k harganya, apalagi minumannya juga masih range 10-20k aja",friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0179,jdx-kopi-utan-kayu,parkirannya buat motor aman banget dia masih lega,friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0180,skypasta-tebet,"di SkyPasta colokannya masih belom kesebar rata, paling yang dapet cuma yang meja pinggiran deket tembok aja",friend_form,neg,none,none,none,none,hamim,friend-consented,false
+gf_0181,skypasta-tebet,untuk wifi sendiri gw belom coba jadi gabisa ngomong banyak,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0182,skypasta-tebet,untuk suasana di malem pasti rame banget sampe harus reservasi,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0183,skypasta-tebet,tempat masuk tiktok kan jadinya ya banyak manusia fomo lah,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0184,skypasta-tebet,"buat harganya cukup pricey tapi mengingat tempat yang seperti itu, menurut gw masih masuk akal untuk harganya ya meskipun masih mahal ya apalagi buat kantong mahasiswa",friend_form,none,none,neg,none,none,hamim,friend-consented,false
+gf_0185,skypasta-tebet,buat parkiran cukup banget untuk motor kok,friend_form,none,none,none,none,pos,hamim,friend-consented,false
+gf_0186,pndar-depok,"banyak, di setiap meja ada",friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0187,pndar-depok,kenceng banget buat nugas,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0188,pndar-depok,rame karena cafe baru dan sering dipake untuk belajar.,friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0189,pndar-depok,"terlebih suka waiting list kalo pekan kuis, uts dan uas",friend_form,none,none,none,neg,none,hamim,friend-consented,false
+gf_0190,pndar-depok,"kopi ramah, makanan besar jg aman krn enak",friend_form,none,none,pos,none,none,hamim,friend-consented,false
+gf_0191,pndar-depok,ga yang luas bgt tapi cukup,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0192,pndar-depok,jam buka flexibel 24 jam jadi nyaman bgt buat nugas.,friend_form,none,none,none,none,none,hamim,friend-consented,false
+gf_0193,pndar-depok,"jarak dari gerbang kampus gaada 300m, makanannya enak enak, enak buat nginep dan fokus belajar krn isinya cuma orang belajar.",friend_form,none,none,none,pos,none,hamim,friend-consented,false
