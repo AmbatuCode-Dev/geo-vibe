@@ -18,7 +18,7 @@ import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 annotation class BetahPreviews
 
 /** Previews a component at 200% font scale, to check that nothing is clipped. */
-@Preview(name = "Huruf 200%", group = "Aksesibilitas", fontScale = 2f)
+@Preview(name = "Huruf 200%", group = "Aksesibilitas", fontScale = 2f, widthDp = 360)
 annotation class BetahFontScalePreview
 
 /** The theme and page background a preview sits on. */
