@@ -27,10 +27,11 @@ object BetahSize {
 }
 
 /**
- * Corner radii: 8 small, 12 input, 16 card, 24 sheet. Buttons and chips are pills
+ * Corner radii: 6 tag, 8 small, 12 input, 16 card, 24 sheet. Buttons and chips are pills
  * ([androidx.compose.foundation.shape.CircleShape]).
  */
 internal val BetahShapes = Shapes(
+    extraSmall = RoundedCornerShape(6.dp),
     small = RoundedCornerShape(8.dp),
     medium = RoundedCornerShape(12.dp),
     large = RoundedCornerShape(16.dp),
