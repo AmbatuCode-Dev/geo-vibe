@@ -52,22 +52,74 @@ fun AreaPickerSheet(
     areas: List<Area>,
     selectedId: String?,
     onSelect: (String) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    onOpenSimulasi: (() -> Unit)? = null
 ) {
     BetahSheet(onDismiss = onDismiss) {
-        AreaPickerContent(areas, selectedId, onSelect = {
-            onSelect(it)
-            onDismiss()
-        })
+        AreaPickerContent(
+            areas = areas,
+            selectedId = selectedId,
+            onSelect = {
+                onSelect(it)
+                onDismiss()
+            },
+            onOpenSimulasi = onOpenSimulasi?.let { open ->
+                {
+                    onDismiss()
+                    open()
+                }
+            }
+        )
+    }
+}
+
+/** @param onOpenSimulasi Adds an "Atur Simulasi" row under the areas (PRD 8: Cari → Simulasi). */
+@Composable
+internal fun AreaPickerContent(
+    areas: List<Area>,
+    selectedId: String?,
+    onSelect: (String) -> Unit,
+    onOpenSimulasi: (() -> Unit)? = null
+) {
+    PickerList(
+        title = "Pilih area",
+        footer = { if (onOpenSimulasi != null) SimulasiLinkRow(onOpenSimulasi) }
+    ) {
+        areas.forEach { area ->
+            PickerRow(label = area.name, selected = area.id == selectedId) { onSelect(area.id) }
+        }
     }
 }
 
 @Composable
-internal fun AreaPickerContent(areas: List<Area>, selectedId: String?, onSelect: (String) -> Unit) {
-    PickerList(title = "Pilih area") {
-        areas.forEach { area ->
-            PickerRow(label = area.name, selected = area.id == selectedId) { onSelect(area.id) }
-        }
+private fun SimulasiLinkRow(onClick: () -> Unit) {
+    val colors = BetahTheme.colors
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val focused by interactionSource.collectIsFocusedAsState()
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = PickerRowHeight)
+            .clickableNoRipple(interactionSource, Role.Button, onClick)
+            .focusRing(focused, colors.amber, RectangleShape)
+            .pressedLayer(pressed, colors.ink, RectangleShape)
+            .padding(horizontal = BetahSpacing.pageMargin, vertical = BetahSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(BetahSpacing.md)
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_science),
+            contentDescription = null,
+            tint = colors.amberInk,
+            modifier = Modifier.size(20.dp)
+        )
+        Text(
+            text = "Atur Simulasi",
+            style = BetahTheme.typography.label,
+            color = colors.amberInk,
+            modifier = Modifier.weight(1f)
+        )
     }
 }
 
@@ -85,7 +137,11 @@ internal fun BetahSheet(onDismiss: () -> Unit, content: @Composable () -> Unit) 
 }
 
 @Composable
-internal fun PickerList(title: String, rows: @Composable () -> Unit) {
+internal fun PickerList(
+    title: String,
+    footer: @Composable () -> Unit = {},
+    rows: @Composable () -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -102,6 +158,7 @@ internal fun PickerList(title: String, rows: @Composable () -> Unit) {
                 .semantics { heading() }
         )
         Column(Modifier.selectableGroup()) { rows() }
+        footer()
     }
 }
 
@@ -155,7 +212,8 @@ private val PickerRowHeight = BetahSize.minTouchTarget + BetahSpacing.sm
 @Composable
 private fun AreaPickerPreview() {
     PreviewSurface {
-        AreaPickerContent(SampleData.areas, selectedId = "tebet", onSelect = {})
+        AreaPickerContent(SampleData.areas, selectedId = "tebet", onSelect = {
+        }, onOpenSimulasi = {})
     }
 }
 

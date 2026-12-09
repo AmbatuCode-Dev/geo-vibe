@@ -1,9 +1,17 @@
 package io.github.ambatucodedev.betah.ui.navigation
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -12,16 +20,30 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import io.github.ambatucodedev.betah.core.model.SearchOutcome
-import io.github.ambatucodedev.betah.ui.detail.DetailPlaceholderScreen
+import io.github.ambatucodedev.betah.BetahApplication
+import io.github.ambatucodedev.betah.ui.component.SimulationRibbon
+import io.github.ambatucodedev.betah.ui.detail.DetailScreen
+import io.github.ambatucodedev.betah.ui.detail.DetailUiState
+import io.github.ambatucodedev.betah.ui.detail.DetailViewModel
+import io.github.ambatucodedev.betah.ui.detail.openRoute
+import io.github.ambatucodedev.betah.ui.format.simulationSummary
 import io.github.ambatucodedev.betah.ui.search.CariScreen
 import io.github.ambatucodedev.betah.ui.search.HasilScreen
-import io.github.ambatucodedev.betah.ui.search.ResultState
 import io.github.ambatucodedev.betah.ui.search.SearchViewModel
+import io.github.ambatucodedev.betah.ui.simulation.SimulasiScreen
+import io.github.ambatucodedev.betah.ui.simulation.SimulasiViewModel
+import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 
-/** Cari → Hasil → Detail. One [SearchViewModel] serves both search screens. */
+/**
+ * Cari → Hasil → Detail, with Simulasi reachable from Cari and Detail. One [SearchViewModel]
+ * serves both search screens. While Simulation is on, its ribbon sits above every screen
+ * (PRD P0-8).
+ */
 @Composable
 fun BetahNavHost(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val store = (context.applicationContext as BetahApplication).container.simulationStore
+    val simulation by store.state.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     val viewModel: SearchViewModel = viewModel(factory = SearchViewModel.Factory)
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -32,48 +54,118 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
         }
     }
 
-    NavHost(navController = navController, startDestination = CariRoute, modifier = modifier) {
-        composable<CariRoute> {
-            CariScreen(
-                state = state,
-                onTextChange = viewModel::onTextChange,
-                onToggleAspect = viewModel::onToggleAspect,
-                onCrowdChange = viewModel::onCrowdChange,
-                onRadiusChange = viewModel::onRadiusChange,
-                onAreaSelect = viewModel::onAreaSelect,
-                onPriceChange = viewModel::onPriceChange,
-                onRetryAreas = viewModel::onRetryAreas,
-                onSearch = viewModel::onSearch
-            )
+    // Paper behind the NavHost: screens cross-fade, and the window behind them is ink.
+    Column(modifier.background(BetahTheme.colors.paper)) {
+        if (simulation.isActive) {
+            Box(
+                Modifier
+                    .background(BetahTheme.colors.amberSoft)
+                    .statusBarsPadding()
+            ) {
+                SimulationRibbon(simulationSummary(simulation), onReset = store::reset)
+            }
         }
-        composable<HasilRoute> { entry ->
-            LaunchedEffect(Unit) { viewModel.onHasilShown() }
-            HasilScreen(
-                form = state.form,
-                result = state.result,
-                areas = state.areas,
-                selectedAreaId = state.form.areaId,
-                onBack = { entry.ifResumed { navController.popBackStack() } },
-                onOpenPlace = { placeId ->
-                    entry.ifResumed { navController.navigate(DetailRoute(placeId)) }
-                },
-                onSearchWithoutPrice = viewModel::onSearchWithoutPrice,
-                onRetrySearch = viewModel::onRetrySearch,
-                onSwitchArea = { areaId ->
-                    entry.ifResumed {
-                        viewModel.onAreaSelect(areaId)
-                        navController.popBackStack(CariRoute, inclusive = false)
+        NavHost(
+            navController = navController,
+            startDestination = CariRoute,
+            // The ribbon already sits below the status bar.
+            modifier = Modifier
+                .weight(1f)
+                .then(
+                    if (simulation.isActive) {
+                        Modifier.consumeWindowInsets(WindowInsets.statusBars)
+                    } else {
+                        Modifier
+                    }
+                )
+        ) {
+            composable<CariRoute> { entry ->
+                CariScreen(
+                    state = state,
+                    onTextChange = viewModel::onTextChange,
+                    onToggleAspect = viewModel::onToggleAspect,
+                    onCrowdChange = viewModel::onCrowdChange,
+                    onRadiusChange = viewModel::onRadiusChange,
+                    onAreaSelect = viewModel::onAreaSelect,
+                    onPriceChange = viewModel::onPriceChange,
+                    onRetryAreas = viewModel::onRetryAreas,
+                    onSearch = viewModel::onSearch,
+                    simulatedArea = simulation.area,
+                    onOpenSimulasi = {
+                        entry.ifResumed { navController.navigate(SimulasiRoute) }
+                    }
+                )
+            }
+            composable<HasilRoute> { entry ->
+                LaunchedEffect(Unit) { viewModel.onHasilShown() }
+                HasilScreen(
+                    form = state.form,
+                    result = state.result,
+                    areas = state.areas,
+                    selectedAreaId = state.form.areaId,
+                    onBack = { entry.ifResumed { navController.popBackStack() } },
+                    onOpenPlace = { placeId ->
+                        entry.ifResumed { navController.navigate(DetailRoute(placeId)) }
+                    },
+                    onSearchWithoutPrice = viewModel::onSearchWithoutPrice,
+                    onRetrySearch = viewModel::onRetrySearch,
+                    onSwitchArea = { areaId ->
+                        entry.ifResumed {
+                            viewModel.onAreaSelect(areaId)
+                            navController.popBackStack(CariRoute, inclusive = false)
+                        }
+                    },
+                    offline = simulation.offline
+                )
+            }
+            composable<DetailRoute> { entry ->
+                val placeId = entry.toRoute<DetailRoute>().placeId
+                val detailViewModel: DetailViewModel = viewModel(
+                    factory = DetailViewModel.factory(placeId, viewModel::detailQuery)
+                )
+                val detailState by detailViewModel.uiState.collectAsStateWithLifecycle()
+                if (detailState == DetailUiState.NoQuery) {
+                    LaunchedEffect(Unit) {
+                        entry.ifResumed { navController.popBackStack(CariRoute, inclusive = false) }
                     }
                 }
-            )
-        }
-        composable<DetailRoute> { entry ->
-            val placeId = entry.toRoute<DetailRoute>().placeId
-            val outcome = (state.result as? ResultState.Done)?.outcome as? SearchOutcome.Results
-            DetailPlaceholderScreen(
-                placeName = outcome?.places?.firstOrNull { it.id == placeId }?.name,
-                onBack = { entry.ifResumed { navController.popBackStack() } }
-            )
+                DetailScreen(
+                    state = detailState,
+                    onBack = { entry.ifResumed { navController.popBackStack() } },
+                    onRetry = detailViewModel::onRetry,
+                    onOpenSimulasi = {
+                        entry.ifResumed { navController.navigate(SimulasiRoute) }
+                    },
+                    onOpenRoute = { place -> openRoute(context, place) }
+                )
+            }
+            composable<SimulasiRoute> { entry ->
+                val simulasiViewModel: SimulasiViewModel =
+                    viewModel(factory = SimulasiViewModel.Factory)
+                val simulasiState by simulasiViewModel.uiState.collectAsStateWithLifecycle()
+                SimulasiScreen(
+                    state = simulasiState,
+                    onBack = { entry.ifResumed { navController.popBackStack() } },
+                    onArea = simulasiViewModel::onArea,
+                    onTime = simulasiViewModel::onTime,
+                    onWeather = simulasiViewModel::onWeather,
+                    onRain = simulasiViewModel::onRain,
+                    onOffline = simulasiViewModel::onOffline,
+                    onRetryAreas = simulasiViewModel::onRetryAreas,
+                    onApply = {
+                        entry.ifResumed {
+                            simulasiViewModel.onApply()
+                            navController.popBackStack()
+                        }
+                    },
+                    onReset = {
+                        entry.ifResumed {
+                            simulasiViewModel.onReset()
+                            navController.popBackStack()
+                        }
+                    }
+                )
+            }
         }
     }
 }

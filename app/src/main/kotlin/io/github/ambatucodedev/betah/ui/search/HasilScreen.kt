@@ -65,7 +65,8 @@ fun HasilScreen(
     onSearchWithoutPrice: () -> Unit,
     onRetrySearch: () -> Unit,
     onSwitchArea: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    offline: Boolean = false
 ) {
     var showAreas by rememberSaveable { mutableStateOf(false) }
 
@@ -86,6 +87,7 @@ fun HasilScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(BetahSpacing.md)
         ) {
+            if (offline) item { OfflineBanner() }
             when (result) {
                 ResultState.Idle, ResultState.Loading -> loadingContent(form, onBack)
 
@@ -281,7 +283,7 @@ private val noReviewResults = SearchOutcome.Results(
 )
 
 @Composable
-private fun HasilPreview(result: ResultState) {
+private fun HasilPreview(result: ResultState, offline: Boolean = false) {
     BetahTheme {
         HasilScreen(
             form = previewForm,
@@ -292,7 +294,8 @@ private fun HasilPreview(result: ResultState) {
             onOpenPlace = {},
             onSearchWithoutPrice = {},
             onRetrySearch = {},
-            onSwitchArea = {}
+            onSwitchArea = {},
+            offline = offline
         )
     }
 }
@@ -364,4 +367,10 @@ private fun HasilResultsFontScalePreview() {
 @Composable
 private fun HasilNoResultsFontScalePreview() {
     HasilNoResultsPricePreview()
+}
+
+@BetahPreviews
+@Composable
+private fun HasilOfflinePreview() {
+    HasilPreview(ResultState.Done(mixedResults, previewForm), offline = true)
 }

@@ -52,6 +52,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.ambatucodedev.betah.R
+import io.github.ambatucodedev.betah.core.model.Area
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
 import io.github.ambatucodedev.betah.core.model.SearchQuery
 import io.github.ambatucodedev.betah.core.testing.SampleData
@@ -63,6 +64,7 @@ import io.github.ambatucodedev.betah.ui.component.BetahSegmented
 import io.github.ambatucodedev.betah.ui.component.focusRing
 import io.github.ambatucodedev.betah.ui.component.iconRes
 import io.github.ambatucodedev.betah.ui.component.pressedLayer
+import io.github.ambatucodedev.betah.ui.format.cariLocationTitle
 import io.github.ambatucodedev.betah.ui.format.chipLabel
 import io.github.ambatucodedev.betah.ui.format.crowdLabel
 import io.github.ambatucodedev.betah.ui.format.formatRadius
@@ -83,7 +85,9 @@ fun CariScreen(
     onPriceChange: (PricePreset) -> Unit,
     onRetryAreas: () -> Unit,
     onSearch: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    simulatedArea: Area? = null,
+    onOpenSimulasi: () -> Unit = {}
 ) {
     var showAreas by rememberSaveable { mutableStateOf(false) }
     var showPrices by rememberSaveable { mutableStateOf(false) }
@@ -101,7 +105,9 @@ fun CariScreen(
         Greeting()
         LocationCard(
             state = state,
-            onChangeArea = { showAreas = true },
+            simulatedArea = simulatedArea,
+            // While Simulasi picks the location, the area list would only be overridden.
+            onChangeArea = { if (simulatedArea != null) onOpenSimulasi() else showAreas = true },
             onRetryAreas = onRetryAreas,
             onRadiusChange = onRadiusChange
         )
@@ -133,7 +139,8 @@ fun CariScreen(
             areas = areas.areas,
             selectedId = form.areaId,
             onSelect = onAreaSelect,
-            onDismiss = { showAreas = false }
+            onDismiss = { showAreas = false },
+            onOpenSimulasi = onOpenSimulasi
         )
     }
     if (showPrices) {
@@ -166,6 +173,7 @@ private fun Greeting() {
 @Composable
 private fun LocationCard(
     state: SearchUiState,
+    simulatedArea: Area?,
     onChangeArea: () -> Unit,
     onRetryAreas: () -> Unit,
     onRadiusChange: (Double) -> Unit
@@ -199,18 +207,23 @@ private fun LocationCard(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                Text(text = "Lokasi", style = typography.caption, color = colors.onInkMuted)
-                val areaText = when (state.areas) {
-                    AreasState.Loading -> "Memuat area…"
-                    AreasState.Failed -> "Daftar area gagal dimuat."
-                    is AreasState.Ready -> state.selectedArea?.name ?: "Belum ada area"
+                Text(
+                    text = cariLocationTitle(simulatedArea),
+                    style = typography.caption,
+                    color = colors.onInkMuted
+                )
+                val areaText = when {
+                    simulatedArea != null -> simulatedArea.name
+                    state.areas is AreasState.Loading -> "Memuat area…"
+                    state.areas is AreasState.Failed -> "Daftar area gagal dimuat."
+                    else -> state.selectedArea?.name ?: "Belum ada area"
                 }
                 Text(text = areaText, style = typography.label, color = colors.card)
             }
-            when (state.areas) {
-                AreasState.Failed -> DarkTextButton("Coba lagi", onRetryAreas)
-                is AreasState.Ready -> DarkTextButton("Ubah", onChangeArea)
-                AreasState.Loading -> Unit
+            when {
+                simulatedArea != null -> DarkTextButton("Ubah", onChangeArea)
+                state.areas is AreasState.Failed -> DarkTextButton("Coba lagi", onRetryAreas)
+                state.areas is AreasState.Ready -> DarkTextButton("Ubah", onChangeArea)
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -503,7 +516,7 @@ private val longText = "Aku mau cari tempat yang tenang buat ngerjain skripsi se
     "parkir motor luas, dan nggak terlalu mahal ya"
 
 @Composable
-private fun CariPreview(state: SearchUiState) {
+private fun CariPreview(state: SearchUiState, simulatedArea: Area? = null) {
     BetahTheme {
         CariScreen(
             state = state,
@@ -514,7 +527,8 @@ private fun CariPreview(state: SearchUiState) {
             onAreaSelect = {},
             onPriceChange = {},
             onRetryAreas = {},
-            onSearch = {}
+            onSearch = {},
+            simulatedArea = simulatedArea
         )
     }
 }
@@ -608,4 +622,10 @@ private fun CariTooLongFontScalePreview() {
 @Composable
 private fun CariFullHeightPreview() {
     CariNormalPreview()
+}
+
+@BetahPreviews
+@Composable
+private fun CariSimulatedPreview() {
+    CariPreview(readyState, simulatedArea = SampleData.rawamangun)
 }

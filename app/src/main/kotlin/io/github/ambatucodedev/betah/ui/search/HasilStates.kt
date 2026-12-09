@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -49,6 +50,7 @@ import io.github.ambatucodedev.betah.ui.component.pressedLayer
 import io.github.ambatucodedev.betah.ui.format.noResultsBody
 import io.github.ambatucodedev.betah.ui.format.querySummaryLine
 import io.github.ambatucodedev.betah.ui.format.requestedAspectLabel
+import io.github.ambatucodedev.betah.ui.theme.BetahColors
 import io.github.ambatucodedev.betah.ui.theme.BetahSize
 import io.github.ambatucodedev.betah.ui.theme.BetahSpacing
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
@@ -89,14 +91,21 @@ internal fun QuerySummaryCard(form: SearchForm, aspects: Set<RequestedAspect>, o
     }
 }
 
+/** Container and content colors of an [AspectPill]. */
+internal data class PillColors(val container: Color, val content: Color)
+
+/** Primary pair, like a selected need chip (Figma 98:182 "Filter"). */
+internal fun aspectPillColors(colors: BetahColors): PillColors =
+    PillColors(container = colors.amber, content = colors.onAmber)
+
 /** The searched aspects as read-only pills: what the app understood (PRD P0-2). */
 @Composable
 internal fun AspectPill(aspect: RequestedAspect) {
-    val colors = BetahTheme.colors
+    val pill = aspectPillColors(BetahTheme.colors)
     Row(
         modifier = Modifier
             .heightIn(min = 40.dp)
-            .background(colors.ink, CircleShape)
+            .background(pill.container, CircleShape)
             .padding(start = BetahSpacing.md, end = BetahSpacing.lg),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -104,13 +113,13 @@ internal fun AspectPill(aspect: RequestedAspect) {
         Icon(
             painter = painterResource(R.drawable.ic_check),
             contentDescription = null,
-            tint = colors.card,
+            tint = pill.content,
             modifier = Modifier.size(16.dp)
         )
         Text(
             text = requestedAspectLabel(aspect),
             style = BetahTheme.typography.label,
-            color = colors.card
+            color = pill.content
         )
     }
 }
@@ -169,6 +178,39 @@ internal fun NoticeBanner(notice: SearchNotice) {
             modifier = Modifier.size(20.dp)
         )
         Text(text = text, style = BetahTheme.typography.body, color = colors.ink)
+    }
+}
+
+/** Simulasi's offline mode is on (Figma "Keadaan · offline"). */
+@Composable
+internal fun OfflineBanner() {
+    val colors = BetahTheme.colors
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.inkRaised, MaterialTheme.shapes.large)
+            .padding(BetahSpacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(BetahSpacing.md),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_cloud_off),
+            contentDescription = null,
+            tint = colors.card,
+            modifier = Modifier.size(24.dp)
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = "Kamu sedang offline",
+                style = BetahTheme.typography.label,
+                color = colors.card
+            )
+            Text(
+                text = "Pencarian tetap jalan dari data di HP.",
+                style = BetahTheme.typography.caption,
+                color = colors.onInkMuted
+            )
+        }
     }
 }
 
@@ -302,7 +344,7 @@ private fun SkeletonBar(width: androidx.compose.ui.unit.Dp, height: androidx.com
 }
 
 @Composable
-private fun StateMessage(
+internal fun StateMessage(
     title: String,
     body: String,
     eyebrow: String? = null,
@@ -338,7 +380,7 @@ private fun StateMessage(
 }
 
 @Composable
-private fun SecondaryButton(text: String, onClick: () -> Unit) {
+internal fun SecondaryButton(text: String, onClick: () -> Unit) {
     val colors = BetahTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
@@ -360,7 +402,11 @@ private fun SecondaryButton(text: String, onClick: () -> Unit) {
 
 /** A text action with a 48dp tap area, such as "Ubah". */
 @Composable
-internal fun HasilTextButton(text: String, onClick: () -> Unit) {
+internal fun HasilTextButton(
+    text: String,
+    onClick: () -> Unit,
+    description: String = "$text pencarian"
+) {
     val colors = BetahTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
@@ -374,7 +420,7 @@ internal fun HasilTextButton(text: String, onClick: () -> Unit) {
             .focusRing(focused, colors.amber, MaterialTheme.shapes.small)
             .pressedLayer(pressed, colors.ink, MaterialTheme.shapes.small)
             .padding(horizontal = BetahSpacing.md)
-            .semantics { contentDescription = "$text pencarian" }
+            .semantics { contentDescription = description }
     ) {
         Text(text = text, style = BetahTheme.typography.label, color = colors.amberInk)
     }

@@ -8,6 +8,8 @@ import io.github.ambatucodedev.betah.core.model.SearchQuery
 import io.github.ambatucodedev.betah.core.testing.FakeAreaSource
 import io.github.ambatucodedev.betah.core.testing.FakeSearchPlaces
 import io.github.ambatucodedev.betah.core.testing.SampleData
+import io.github.ambatucodedev.betah.ui.simulation.Simulation
+import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDateTime
@@ -44,8 +46,10 @@ class SearchViewModelTest {
     private fun savedWith(form: SearchForm) =
         SavedStateHandle(mapOf(SearchViewModel.FORM_KEY to Json.encodeToString(form)))
 
+    private val store = SimulationStore()
+
     private fun viewModel(saved: SavedStateHandle = SavedStateHandle()) =
-        SearchViewModel(saved, searchPlaces, areaSource, clock)
+        SearchViewModel(saved, searchPlaces, areaSource, clock, store)
 
     /** Collects navigation events for the rest of the test. */
     private fun TestScope.events(vm: SearchViewModel): List<Unit> {
@@ -341,7 +345,8 @@ class SearchViewModelTest {
     fun newSearchFromCariCancelsSlowerHasilSearch() = runTest(mainRule.dispatcher) {
         val slow = SearchOutcome.NoResults(withoutPriceFilter = false)
         val delayed = DelayedSearchPlaces(listOf(1_000L to slow, 100L to SampleData.results))
-        val vm = SearchViewModel(savedWith(SearchForm(text = "sepi")), delayed, areaSource, clock)
+        val vm =
+            SearchViewModel(savedWith(SearchForm(text = "sepi")), delayed, areaSource, clock, store)
         advanceUntilIdle()
 
         vm.onHasilShown()
@@ -351,6 +356,76 @@ class SearchViewModelTest {
 
         assertEquals(SampleData.results, (vm.state.result as ResultState.Done).outcome)
         assertFalse(vm.state.isSearchingFromCari)
+    }
+
+    @Test
+    fun queryUsesSimulation() = runTest(mainRule.dispatcher) {
+        store.apply(Simulation(area = SampleData.rawamangun, offline = true))
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onTextChange("sepi")
+        vm.onSearch()
+        advanceUntilIdle()
+
+        val query = searchPlaces.queries.last()
+        assertEquals(SampleData.rawamangun.center, query.location)
+        assertTrue(query.offline)
+    }
+
+    @Test
+    fun simulationChangeResearchesShownForm() = runTest(mainRule.dispatcher) {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onTextChange("sepi")
+        vm.onSearch()
+        advanceUntilIdle()
+        vm.onTextChange("rame")
+
+        store.apply(Simulation(offline = true))
+        advanceUntilIdle()
+
+        assertEquals(2, searchPlaces.queries.size)
+        assertEquals("sepi", searchPlaces.queries.last().text)
+        assertTrue(searchPlaces.queries.last().offline)
+        assertTrue(vm.state.result is ResultState.Done)
+    }
+
+    @Test
+    fun simulationChangeWithoutResultsDoesNotSearch() = runTest(mainRule.dispatcher) {
+        viewModel()
+        advanceUntilIdle()
+        store.apply(Simulation(offline = true))
+        advanceUntilIdle()
+        assertTrue(searchPlaces.queries.isEmpty())
+    }
+
+    @Test
+    fun detailQueryUsesShownFormAndSimulation() = runTest(mainRule.dispatcher) {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onTextChange("sepi")
+        vm.onSearch()
+        advanceUntilIdle()
+        store.apply(Simulation(area = SampleData.rawamangun))
+        advanceUntilIdle()
+
+        val query = vm.detailQuery()!!
+        assertEquals("sepi", query.text)
+        assertEquals(SampleData.rawamangun.center, query.location)
+    }
+
+    @Test
+    fun detailQueryWaitsForAreas() = runTest(mainRule.dispatcher) {
+        val vm = viewModel(savedWith(SearchForm(text = "sepi", areaId = "tebet")))
+        val query = vm.detailQuery()
+        assertEquals(SampleData.tebet.center, query?.location)
+    }
+
+    @Test
+    fun detailQueryNullWhenFormCannotSubmit() = runTest(mainRule.dispatcher) {
+        val vm = viewModel()
+        advanceUntilIdle()
+        assertNull(vm.detailQuery())
     }
 
     /** Answers each call in order after its own delay, to make two searches overlap. */
