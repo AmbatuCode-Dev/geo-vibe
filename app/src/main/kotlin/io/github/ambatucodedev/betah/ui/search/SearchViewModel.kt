@@ -15,6 +15,8 @@ import io.github.ambatucodedev.betah.core.model.DataUnavailableException
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
 import io.github.ambatucodedev.betah.core.model.SearchOutcome
 import io.github.ambatucodedev.betah.core.model.SearchPlaces
+import io.github.ambatucodedev.betah.core.model.SearchQuery
+import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
 import java.time.Clock
 import java.time.LocalDateTime
 import kotlin.math.roundToInt
@@ -24,6 +26,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -34,7 +37,8 @@ class SearchViewModel(
     private val savedState: SavedStateHandle,
     private val searchPlaces: SearchPlaces,
     private val areaSource: AreaSource,
-    private val clock: Clock
+    private val clock: Clock,
+    private val simulation: SimulationStore
 ) : ViewModel() {
 
     private val state = MutableStateFlow(SearchUiState(form = restoreForm()))
@@ -50,6 +54,12 @@ class SearchViewModel(
 
     init {
         loadAreas()
+        // Results on screen were computed for the old conditions; search them again.
+        viewModelScope.launch {
+            simulation.state.drop(1).collect {
+                if (state.value.result is ResultState.Done) searchFromHasil(shownForm())
+            }
+        }
     }
 
     fun onTextChange(text: String) = updateForm(clearError = { true }) { copy(text = text) }
@@ -91,7 +101,7 @@ class SearchViewModel(
         state.update { it.copy(isSearchingFromCari = true, cariError = null) }
         searchJob?.cancel()
         searchJob = viewModelScope.launch {
-            val outcome = searchPlaces(form.toQuery(area, LocalDateTime.now(clock)))
+            val outcome = searchPlaces(buildQuery(form, area))
             val error = outcome.toCariError()
             state.update {
                 if (error != null) {
@@ -117,6 +127,21 @@ class SearchViewModel(
 
     fun onRetrySearch() = searchFromHasil(shownForm())
 
+    /**
+     * The query for Detail: the form behind the results on screen, under the current Simulation.
+     * Waits for the area list, so it also works right after process death. `null` when that form
+     * cannot be searched or no area is available.
+     */
+    suspend fun detailQuery(): SearchQuery? {
+        val form = shownForm()
+        if (!form.canSubmit) return null
+        val area = awaitArea(form.areaId) ?: return null
+        return buildQuery(form, area)
+    }
+
+    private fun buildQuery(form: SearchForm, area: Area): SearchQuery =
+        simulation.state.value.applyTo(form.toQuery(area, LocalDateTime.now(clock)))
+
     /** The form behind the results on screen; the live form may have been edited since. */
     private fun shownForm(): SearchForm =
         (state.value.result as? ResultState.Done)?.form ?: state.value.form
@@ -133,7 +158,7 @@ class SearchViewModel(
                 if (area == null) {
                     SearchOutcome.DataUnavailable
                 } else {
-                    searchPlaces(form.toQuery(area, LocalDateTime.now(clock)))
+                    searchPlaces(buildQuery(form, area))
                 }
             }
             state.update { it.copy(result = ResultState.Done(outcome, form)) }
@@ -196,7 +221,8 @@ class SearchViewModel(
                     savedState = createSavedStateHandle(),
                     searchPlaces = container.searchPlaces,
                     areaSource = container.areaSource,
-                    clock = Clock.systemDefaultZone()
+                    clock = Clock.systemDefaultZone(),
+                    simulation = container.simulationStore
                 )
             }
         }
