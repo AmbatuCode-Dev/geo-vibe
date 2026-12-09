@@ -369,7 +369,11 @@ internal fun SecondaryButton(text: String, onClick: () -> Unit) {
 
 /** A text action with a 48dp tap area, such as "Ubah". */
 @Composable
-internal fun HasilTextButton(text: String, onClick: () -> Unit) {
+internal fun HasilTextButton(
+    text: String,
+    onClick: () -> Unit,
+    description: String = "$text pencarian"
+) {
     val colors = BetahTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
@@ -383,7 +387,7 @@ internal fun HasilTextButton(text: String, onClick: () -> Unit) {
             .focusRing(focused, colors.amber, MaterialTheme.shapes.small)
             .pressedLayer(pressed, colors.ink, MaterialTheme.shapes.small)
             .padding(horizontal = BetahSpacing.md)
-            .semantics { contentDescription = "$text pencarian" }
+            .semantics { contentDescription = description }
     ) {
         Text(text = text, style = BetahTheme.typography.label, color = colors.amberInk)
     }
