@@ -311,7 +311,7 @@ private fun SkeletonBar(width: androidx.compose.ui.unit.Dp, height: androidx.com
 }
 
 @Composable
-private fun StateMessage(
+internal fun StateMessage(
     title: String,
     body: String,
     eyebrow: String? = null,
@@ -347,7 +347,7 @@ private fun StateMessage(
 }
 
 @Composable
-private fun SecondaryButton(text: String, onClick: () -> Unit) {
+internal fun SecondaryButton(text: String, onClick: () -> Unit) {
     val colors = BetahTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
