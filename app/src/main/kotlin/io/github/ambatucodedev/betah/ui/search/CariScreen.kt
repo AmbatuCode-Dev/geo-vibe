@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -160,6 +162,7 @@ private fun Greeting() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LocationCard(
     state: SearchUiState,
@@ -223,21 +226,38 @@ private fun LocationCard(
                 color = colors.accentOnDark
             )
         }
+        val sliderColors = SliderDefaults.colors(
+            thumbColor = colors.accentOnDark,
+            activeTrackColor = colors.accentOnDark,
+            inactiveTrackColor = colors.ink
+        )
         Column {
             Slider(
                 value = state.form.radiusKm.toFloat(),
                 onValueChange = { onRadiusChange(it.toDouble()) },
                 valueRange = SearchForm.MIN_RADIUS_KM.toFloat()..SearchForm.MAX_RADIUS_KM.toFloat(),
                 steps = RADIUS_STEPS,
-                colors = SliderDefaults.colors(
-                    thumbColor = colors.accentOnDark,
-                    activeTrackColor = colors.accentOnDark,
-                    inactiveTrackColor = colors.ink,
-                    activeTickColor = colors.accentOnDark,
-                    inactiveTickColor = colors.onInkMuted
-                ),
+                colors = sliderColors,
                 modifier = Modifier.semantics {
                     stateDescription = formatRadius(state.form.radiusKm)
+                },
+                // Figma 98:147: a 24dp round thumb on a 4dp track, without step dots.
+                thumb = {
+                    Box(
+                        Modifier
+                            .size(SliderThumbSize)
+                            .background(colors.accentOnDark, CircleShape)
+                    )
+                },
+                track = { sliderState ->
+                    SliderDefaults.Track(
+                        sliderState = sliderState,
+                        modifier = Modifier.height(SliderTrackHeight),
+                        colors = sliderColors,
+                        drawStopIndicator = null,
+                        drawTick = { _, _ -> },
+                        thumbTrackGapSize = 0.dp
+                    )
                 }
             )
             Row {
@@ -362,26 +382,28 @@ private fun NeedsField(form: SearchForm, error: CariError?, onTextChange: (Strin
                 focusedPlaceholderColor = colors.muted,
                 unfocusedPlaceholderColor = colors.muted,
                 cursorColor = colors.amber
-            ),
-            supportingText = {
-                Row(horizontalArrangement = Arrangement.spacedBy(BetahSpacing.sm)) {
-                    Text(
-                        text = message.orEmpty(),
-                        style = BetahTheme.typography.caption,
-                        color = if (isError) colors.negative else colors.muted,
-                        modifier = Modifier
-                            .weight(1f)
-                            .semantics { liveRegion = LiveRegionMode.Polite }
-                    )
-                    Text(
-                        text = "${form.text.length}/${SearchQuery.MAX_TEXT_LENGTH}",
-                        style = BetahTheme.typography.caption,
-                        color = if (form.isTextTooLong) colors.negative else colors.muted,
-                        textAlign = TextAlign.End
-                    )
-                }
-            }
+            )
         )
+        // Outside the text field, so the 112dp minimum applies to the box alone (Figma 98:156).
+        Row(
+            modifier = Modifier.padding(horizontal = BetahSpacing.lg),
+            horizontalArrangement = Arrangement.spacedBy(BetahSpacing.sm)
+        ) {
+            Text(
+                text = message.orEmpty(),
+                style = BetahTheme.typography.caption,
+                color = if (isError) colors.negative else colors.muted,
+                modifier = Modifier
+                    .weight(1f)
+                    .semantics { liveRegion = LiveRegionMode.Polite }
+            )
+            Text(
+                text = "${form.text.length}/${SearchQuery.MAX_TEXT_LENGTH}",
+                style = BetahTheme.typography.caption,
+                color = if (form.isTextTooLong) colors.negative else colors.muted,
+                textAlign = TextAlign.End
+            )
+        }
     }
 }
 
@@ -463,6 +485,8 @@ internal fun Section(
 private val SectionGap = 20.dp
 private val ChipSectionGap = 10.dp
 private val InputMinHeight = 112.dp
+private val SliderThumbSize = 24.dp
+private val SliderTrackHeight = 4.dp
 
 /** 0,5 to 5 km in 0,5 km steps: 10 values, so 8 steps between the ends. */
 private const val RADIUS_STEPS = 8

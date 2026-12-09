@@ -64,7 +64,7 @@ internal fun QuerySummaryCard(form: SearchForm, aspects: Set<RequestedAspect>, o
             .fillMaxWidth()
             .background(colors.card, MaterialTheme.shapes.large)
             .padding(start = BetahSpacing.lg, top = BetahSpacing.md, bottom = BetahSpacing.md),
-        verticalAlignment = Alignment.Bottom
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Column(
             modifier = Modifier.weight(1f),
