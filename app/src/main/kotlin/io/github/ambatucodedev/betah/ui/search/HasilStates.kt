@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -49,6 +50,7 @@ import io.github.ambatucodedev.betah.ui.component.pressedLayer
 import io.github.ambatucodedev.betah.ui.format.noResultsBody
 import io.github.ambatucodedev.betah.ui.format.querySummaryLine
 import io.github.ambatucodedev.betah.ui.format.requestedAspectLabel
+import io.github.ambatucodedev.betah.ui.theme.BetahColors
 import io.github.ambatucodedev.betah.ui.theme.BetahSize
 import io.github.ambatucodedev.betah.ui.theme.BetahSpacing
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
@@ -89,14 +91,21 @@ internal fun QuerySummaryCard(form: SearchForm, aspects: Set<RequestedAspect>, o
     }
 }
 
+/** Container and content colors of an [AspectPill]. */
+internal data class PillColors(val container: Color, val content: Color)
+
+/** Primary pair, like a selected need chip (Figma 98:182 "Filter"). */
+internal fun aspectPillColors(colors: BetahColors): PillColors =
+    PillColors(container = colors.amber, content = colors.onAmber)
+
 /** The searched aspects as read-only pills: what the app understood (PRD P0-2). */
 @Composable
 internal fun AspectPill(aspect: RequestedAspect) {
-    val colors = BetahTheme.colors
+    val pill = aspectPillColors(BetahTheme.colors)
     Row(
         modifier = Modifier
             .heightIn(min = 40.dp)
-            .background(colors.ink, CircleShape)
+            .background(pill.container, CircleShape)
             .padding(start = BetahSpacing.md, end = BetahSpacing.lg),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -104,13 +113,13 @@ internal fun AspectPill(aspect: RequestedAspect) {
         Icon(
             painter = painterResource(R.drawable.ic_check),
             contentDescription = null,
-            tint = colors.card,
+            tint = pill.content,
             modifier = Modifier.size(16.dp)
         )
         Text(
             text = requestedAspectLabel(aspect),
             style = BetahTheme.typography.label,
-            color = colors.card
+            color = pill.content
         )
     }
 }
