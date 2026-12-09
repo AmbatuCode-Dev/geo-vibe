@@ -2,22 +2,33 @@ package io.github.ambatucodedev.betah.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import io.github.ambatucodedev.betah.R
 
 /*
  * Plus Jakarta Sans, bundled as one variable font (OFL, license in assets/licenses).
- * Font(resId, weight) sets the "wght" axis from the weight, so one file covers all four weights.
+ * Each Font below sets the "wght" axis from its weight, so one file covers all four weights.
  */
 val PlusJakartaSans: FontFamily = FontFamily(
-    Font(R.font.plus_jakarta_sans, FontWeight.Medium),
-    Font(R.font.plus_jakarta_sans, FontWeight.SemiBold),
-    Font(R.font.plus_jakarta_sans, FontWeight.Bold),
-    Font(R.font.plus_jakarta_sans, FontWeight.ExtraBold)
+    jakartaFont(FontWeight.Medium),
+    jakartaFont(FontWeight.SemiBold),
+    jakartaFont(FontWeight.Bold),
+    jakartaFont(FontWeight.ExtraBold)
+)
+
+// The plain Font(resId, weight) overload sends no variation settings, so the file's default
+// instance would draw at every weight. Pass "wght" explicitly.
+@OptIn(ExperimentalTextApi::class)
+private fun jakartaFont(weight: FontWeight) = Font(
+    resId = R.font.plus_jakarta_sans,
+    weight = weight,
+    variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight))
 )
 
 private fun jakarta(
