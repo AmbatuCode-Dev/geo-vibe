@@ -1,0 +1,257 @@
+id,place_id,text,source,colokan,wifi,harga,keramaian,parkir,annotator,license,synthetic
+syn_0001,sample-01,"Colokan ada di tiap meja, enak buat ngecas laptop.",llm_synthetic,pos,none,none,none,none,hamim,synthetic-llm,true
+syn_0002,sample-01,Wifi sering putus kalau pengunjung lagi penuh.,llm_synthetic,none,neg,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0003,sample-01,Parkir motornya sempit dan susah keluar masuk.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0004,sample-01,Harga kopinya murah meriah buat mahasiswa.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0005,sample-01,"Suasananya sepi pas pagi hari, bikin betah fokus.",llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0006,sample-01,Colokannya cuma sedikit jadi sering rebutan.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0007,sample-01,"Wifi kenceng banget, dipake Zoom nggak patah-patah.",llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0008,sample-01,Parkir mobilnya hampir nggak ada lahan.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0009,sample-01,Harganya kemahalan buat porsi sekecil itu.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0010,sample-01,Pelayanannya ramah dan cepat menyajikan pesanan.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0011,sample-02,Stopkontak cuma ada di satu sudut tembok aja.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0012,sample-02,Koneksi internet di sini lemot parah pas sore.,llm_synthetic,none,neg,none,none,none,hamim,synthetic-llm,true
+syn_0013,sample-02,"Rame bgt sampai berisik, susah buat konsen nugas.",llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0014,sample-02,Parkiran motor dan mobil luas banget di halaman belakang.,llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0015,sample-02,"Menu makanannya mahal-mahal, kurang ramah kantong.",llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0016,sample-02,Colokan banyak tersebar di area indoor ber-AC.,llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0017,sample-02,Wifinya stabil dan nggak perlu login ulang tiap jam.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0018,sample-02,"Suasana tenang, cocok buat baca buku atau kerja.",llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0019,sample-02,Harga es kopi susunya pas di dompet pelajar.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0020,sample-02,Interiornya pakai tema kayu yang hangat.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0021,sample-03,Di meja tengah nggak ada colokan sama sekali.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0022,sample-03,Sinyal wifi putus nyambung terus dari tadi.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0023,sample-03,Parkirannya sempit banget dan bayar parkir mahal.,llm_synthetic,none,none,none,none,neg,hamim,synthetic-llm,true
+syn_0024,sample-03,"Harga minumannya terjangkau, mulai delapan belas ribuan.",llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0025,sample-03,"Tempatnya hening, nggak ada musik yang terlalu kenceng.",llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0026,sample-03,Banyak colokan di bawah kursi dan pinggir meja.,llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0027,sample-03,Wifi nggak kenceng sama sekali buat buka video.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0028,sample-03,Pas malam minggu rame banget sampai waiting list.,llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0029,sample-03,Minuman non-kopinya agak overpriced menurutku.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0030,sample-03,Musholanya bersih dan nyaman dipakai sholat.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0031,sample-04,Nggak banyak colokan tersedia di ruang utama.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0032,sample-04,Wifi mati total waktu aku datang kemarin siang.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0033,sample-04,Parkir motor harus di pinggir jalan soalnya sempit.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0034,sample-04,Kopi susunya enak tapi harganya lumayan pricey.,llm_synthetic,none,none,neg,none,none,hamim,synthetic-llm,true
+syn_0035,sample-04,Kondusif banget buat kerja karena pengunjungnya sepi.,llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0036,sample-04,"Colokan lengkap per meja, tinggal colok aja.",llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0037,sample-04,"Wifi kencang, download file besar selesai cepet.",llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0038,sample-04,Suasana sore terlalu bising sama suara ngobrol.,llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0039,sample-04,Parkirnya gampang dan nggak dipungut biaya tambahan.,llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0040,sample-04,Ada banyak pilihan pastry yang baru dipanggang.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0041,sample-05,Stopkontaknya rusak sebagian jadi cuma sedikit yang nyala.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0042,sample-05,Wiffi agak lelet kalau dipakai buka banyak tab.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0043,sample-05,Parkir mobilnya susah banget nyari celah kosong.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0044,sample-05,Harga makanan beratnya masih masuk akal buat mahasiswa.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0045,sample-05,"Siang hari sepi banget, enak buat meeting online.",llm_synthetic,none,none,none,pos,none,hamim,synthetic-llm,true
+syn_0046,sample-05,"Colokannya aman, hampir semua kursi dapet akses listrik.",llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0047,sample-05,Wifi lancar jaya sepanjang hari tanpa lag.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0048,sample-05,Kafe ini selalu crowded pas jam makan malam.,llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0049,sample-05,Harganya agak mahal kalau sering nugas di sini.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0050,sample-05,Desain ruangannya minimalis dan pencahayaannya terang.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0051,sample-06,Colokn rebutan terus kalau datang agak siang.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0052,sample-06,Internet wifinya lemot banget sampai harus tethering HP.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0053,sample-06,"Lahan parkirnya sempit, motor aja mepet-mepet.",llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0054,sample-06,Harga cemilan dan kopinya murah buat ukuran Jakarta.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0055,sample-06,"Sepi dan adem, bikin betah duduk berjam-jam.",llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0056,sample-06,Tiap meja panjang udah dikasih dua sampai tiga colokan.,llm_synthetic,pos,none,none,none,none,hamim,synthetic-llm,true
+syn_0057,sample-06,Sinyal wifi di lantai dua tetep kenceng dan stabil.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0058,sample-06,Pengunjungnya rame banget sampai suaranya bergema.,llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0059,sample-06,"Parkir basementnya lega, aman buat mobil.",llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0060,sample-06,Baristanya telaten menjelaskan rasa biji kopinya.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0061,sample-07,Nggak ada colokan di area outdoor sama sekali.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0062,sample-07,Wifi nya suka keputus sendiri kalau lagi hujan.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0063,sample-07,Parkiran di depan penuh terus dan tukang parkirnya mahal.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0064,sample-07,Harga menu di sini kelewat mahal buat anak kuliahan.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0065,sample-07,"Suasana paginya sunyi, cocok buat belajar ujian.",llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0066,sample-07,"Colokan banyak banget, hampir di tiap tiang ada.",llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0067,sample-07,Wifi stabil banget buat push kode atau upload tugas.,llm_synthetic,none,pos,none,none,none,hamim,synthetic-llm,true
+syn_0068,sample-07,"Kalau weekend rame pol, nggak kebagian tempat duduk.",llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0069,sample-07,Harga teh dan makanannya ekonomis di kantong.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0070,sample-07,Aromanya wangi kopi panggang begitu masuk pintu.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0071,sample-08,"Jumlah colokan terbatas banget, nggak cukup buat ramean.",llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0072,sample-08,Koneksi wifi lambat dan sering RTO.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0073,sample-08,Parkirannya sulit dan sempit di gang masuk.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0074,sample-08,Menu makanannya pricey tapi minumannya lumayan standar.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0075,sample-08,Area dalam cukup tenang buat fokus baca materi.,llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0076,sample-08,Stopkontak melimpah dan kabelnya gampang dijangkau.,llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0077,sample-08,"Wifi ngebut banget, streaming atau Zoom aman.",llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0078,sample-08,Parkiran motor dan mobil tertata rapi dan luas.,llm_synthetic,none,none,none,none,pos,hamim,synthetic-llm,true
+syn_0079,sample-08,Di sini rame banget pas jam pulang kantor.,llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0080,sample-08,Kursinya empuk dan mejanya setinggi pas buat ngetik.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0081,sample-09,"Colokannya sedikit, cuma ada di dua meja pojok.",llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0082,sample-09,"Wifi lemot banget, buka dokumen aja muter lama.",llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0083,sample-09,"Parkir motor bayar lima ribu padahal cuma sebentar, mahal.",llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0084,sample-09,"Harganya ramah di kantong, pas buat nongkrong hemat.",llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0085,sample-09,Nggak rame sama sekali waktu weekday pagi.,llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0086,sample-09,Colokan ada di bawah bangku sepanjang dinding.,llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0087,sample-09,Wifi kencang dan nggak dibatasi waktunya.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0088,sample-09,Suasana sorenya berisik banget sama anak nongkrong.,llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0089,sample-09,Harganya overpriced dibanding tempat sekitar sini.,llm_synthetic,none,none,neg,none,none,hamim,synthetic-llm,true
+syn_0090,sample-09,Jam bukanya dari jam delapan pagi sampai sepuluh malam.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0091,sample-10,Susah nyari colokan kosong kalau datangnya telat.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0092,sample-10,Tidak ada wifi gratis di tempat ini.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0093,sample-10,"Parkirnya nggak luas, cuma muat beberapa motor aja.",llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0094,sample-10,Harga makanannya murah dan porsinya bikin kenyang.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0095,sample-10,Tempatnya sepi dan minim gangguan suara.,llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0096,sample-10,"Colokannya banyak di tiap meja, wifi juga stabil.",llm_synthetic,pos,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0097,sample-10,Harga minuman mahal tapi wifi kenceng.,llm_synthetic,none,pos,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0098,sample-10,Suasananya terlalu crowded dan mejanya terlalu rapat.,llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0099,sample-10,Parkir mobil gampang karena halaman ruko luas.,llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0100,sample-10,Tersedia air putih gratis di meja kasir.,llm_synthetic,none,none,none,none,none,hamim,synthetic-llm,true
+syn_0101,sample-11,"Colokan cuma dikit, harus gantian ngecas sama temen.",llm_synthetic,neg,none,none,none,none,hamim,synthetic-llm,true
+syn_0102,sample-11,"Wifi di sini nggak stabil, bentar lancar bentar lemot.",llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0103,sample-11,Parkir liar di pinggir jalan bikin agak khawatir.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0104,sample-11,"Harga kopinya bersahabat, nggak bikin kantong jebol.",llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0105,sample-11,Tenang dan syahdu banget buat ngerjain skripsi.,llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0106,sample-11,"Banyak stopkontak di area kerja, aman bawa laptop.",llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0107,sample-11,Wifi cepat dan sinyalnya penuh sampai teras.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0108,sample-11,"Rame banget pas malam, banyak yang main game keras.",llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0109,sample-11,Parkirnya luas dan dijaga satpam yang sigap.,llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0110,sample-11,Menu matcha latte di sini rasanya creamy.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0111,sample-12,Colokannya kurang memadai untuk tempat sebesar ini.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0112,sample-12,Wifi sering bermasalah dan nggak bisa connect.,llm_synthetic,none,neg,none,none,none,hamim,synthetic-llm,true
+syn_0113,sample-12,Tempat parkirnya sempit dan susah puter balik mobil.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0114,sample-12,Harga makanan agak kemahalan buat kantong pelajar.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0115,sample-12,Suasana pagi masih sepi dan damai.,llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0116,sample-12,Colokan tersedia di setiap bilik meja kerja.,llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0117,sample-12,Wifi kenceng banget dan jarang gangguan.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0118,sample-12,Sore hari udah penuh dan rame pengunjung.,llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0119,sample-12,"Parkir motornya mudah, tinggal masuk ke halaman dalam.",llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0120,sample-12,Toiletnya wangi dan selalu bersih.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0121,sample-13,"Nggak semua meja kebagian colokan, agak repot.",llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0122,sample-13,Wifinya jelek pas banyak orang online barengan.,llm_synthetic,none,neg,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0123,sample-13,"Parkirannya kecil banget, sering penuh pas jam makan.",llm_synthetic,none,none,none,none,neg,hamim,synthetic-llm,true
+syn_0124,sample-13,Harga kopinya sangat terjangkau di bawah dua puluh lima ribu.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0125,sample-13,"Suasananya sepi, cocok buat yang nggak suka keramaian.",llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0126,sample-13,Colokan banyak banget tapi sayang wifinya lemot.,llm_synthetic,pos,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0127,sample-13,Wifi stabil banget dan colokan ada di tiap sudut.,llm_synthetic,pos,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0128,sample-13,Harganya agak menguras dompet kalau pesen makan berat.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0129,sample-13,Parkir motor aman dan teduh di bawah kanopi.,llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0130,sample-13,Lokasinya dekat dari halte busway dan stasiun.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0131,sample-14,Colokannya sedikit dan letaknya tinggi di tembok.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0132,sample-14,"Koneksi wifi lelet parah, kalah cepat sama kuota seluler.",llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0133,sample-14,Parkir sempit di bahu jalan bikin macet.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0134,sample-14,Harga menunya worth it dan ramah buat mahasiswa.,llm_synthetic,none,none,pos,none,none,hamim,synthetic-llm,true
+syn_0135,sample-14,Ruangannya tenang karena pengunjungnya mayoritas kerja.,llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0136,sample-14,Stopkontak lengkap di setiap meja kerja.,llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0137,sample-14,Internet wifi super ngebut buat kerja remote.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0138,sample-14,"Ramia banget kalau malam minggu, suara musik kenceng.",llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0139,sample-14,Harganya terlalu mahal untuk rasa kopi biasa aja.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0140,sample-14,Tersedia area smoking dan non-smoking yang terpisah.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0141,sample-15,Colokan rebutan kalau lagi banyak anak kampus datang.,llm_synthetic,neg,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0142,sample-15,Wifi sering putus-putus saat hujan deras.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0143,sample-15,Area parkirnya terbatas banget dan sering penuh.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0144,sample-15,"Harganya nggak mahal, masih aman buat nongkrong harian.",llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0145,sample-15,Tempatnya adem dan sepi kalau datang sebelum dzuhur.,llm_synthetic,none,none,none,pos,none,hamim,synthetic-llm,true
+syn_0146,sample-15,Colokan gampang dicari dan nggak perlu bawa roll kabel.,llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0147,sample-15,Wifi lancar dan stabil untuk upload video.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0148,sample-15,Parkirannya lega banget buat mobil maupun motor.,llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0149,sample-15,Harga minumannya cukup mahal dibanding kafe sebelah.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0150,sample-15,Meja kayunya luas dan nyaman buat taruh dua laptop.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0151,sample-16,Di area sofa nggak tersedia colokan listrik.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0152,sample-16,"Wifi-nya lemot banget, nggak rekomended buat meeting.",llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0153,sample-16,"Parkirannya sempit banget, mobil harus parkir di luar.",llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0154,sample-16,Harga kopinya ekonomis dan sering ada paket hemat.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0155,sample-16,"Suasananya sunyi, bikin gampang ngerjain tugas.",llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0156,sample-16,"Colokan ada di tiap meja, parkir motor juga gampang.",llm_synthetic,pos,none,none,none,pos,hamim,synthetic-llm,true
+syn_0157,sample-16,Wifi kenceng tapi tempatnya rame banget.,llm_synthetic,none,pos,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0158,sample-16,Harganya pricey banget buat ukuran kedai kopi kecil.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0159,sample-16,Parkir luas dan gratis buat pelanggan kafe.,llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0160,sample-16,Pencahayaan lampunya hangat dan nggak bikin silau.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0161,sample-17,Colokan melimpah di setiap meja indoor dan outdoor.,llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0162,sample-17,Wifi stabil buat upload dokumen berat seharian.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0163,sample-17,Parkir motornya gampang tapi mobil agak sempit.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0164,sample-17,"Harganya murah meriah, kopi susu cuma delapan belas ribu.",llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0165,sample-17,"Pagi sampai siang masih sepi banget, enak fokus.",llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0166,sample-17,Colokan di pojok belakang sering nggak nyala.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0167,sample-17,Koneksi wifi putus-putus tiap jam sibuk.,llm_synthetic,none,neg,none,none,none,hamim,synthetic-llm,true
+syn_0168,sample-17,Parkir mobil nggak tersedia di area kafe.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0169,sample-17,Makanan beratnya agak pricey buat mahasiswa.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0170,sample-17,Ada rak buku gratis yang bisa dibaca di tempat.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0171,sample-18,Banyak colokan listrik di bawah meja panjang.,llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0172,sample-18,Wifi ngebut dan lancar buat meeting Zoom berjam-jam.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0173,sample-18,Parkiran di halaman depan luas buat motor dan mobil.,llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0174,sample-18,Harga minumannya ramah kantong pelajar dan mahasiswa.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0175,sample-18,Malam minggu suasananya rame banget sampai penuh.,llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0176,sample-18,Susah dapat colokan kalau datang sore hari.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0177,sample-18,"Wifi lemot banget, nggak kuat buka video.",llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0178,sample-18,Lahan parkirnya sempit di pinggir jalan raya.,llm_synthetic,none,none,none,none,neg,hamim,synthetic-llm,true
+syn_0179,sample-18,Kopi susunya kemahalan untuk gelas sekecil itu.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0180,sample-18,Vibe ruangannya homey dengan tanaman hias di sudut.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0181,sample-19,"Colokannya gampang dicari, tiap kursi hampir ada.",llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0182,sample-19,Wifi kenceng dan stabil buat nugas kelompok.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0183,sample-19,Parkir motor luas banget di samping gedung.,llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0184,sample-19,Harga menunya terjangkau dan porsinya ngenyangin.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0185,sample-19,"Tempatnya tenang, nggak bising sama musik keras.",llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0186,sample-19,Stopkontak terbatas cuma di dua meja dekat kasir.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0187,sample-19,Sinyal wifi lemot parah pas weekend sore.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0188,sample-19,"Parkirnya susah, harus parkir di ruko seberang.",llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0189,sample-19,Minumannya overpriced untuk rasa yang biasa aja.,llm_synthetic,none,none,neg,none,none,hamim,synthetic-llm,true
+syn_0190,sample-19,Karyawannya sopan dan meja selalu cepat dibersihkan.,llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0191,sample-20,Colokan banyak dan aman dipakai ngecas dua perangkat.,llm_synthetic,pos,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0192,sample-20,Internet wifinya cepat dan stabil dari pagi sampai malam.,llm_synthetic,none,pos,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0193,sample-20,Parkiran luas di dalam area ruko tanpa biaya parkir.,llm_synthetic,none,none,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0194,sample-20,Harga kopi dan makanannya ramah di kantong harian.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0195,sample-20,Suasananya rame banget sama mahasiswa yang nongkrong.,llm_synthetic,none,none,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0196,sample-20,Colokan nggak ada sama sekali di lantai satu.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0197,sample-20,Wifi sering disconnect sendiri tiap sepuluh menit.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0198,sample-20,Parkir motor penuh sesak dan bayarnya mahal.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0199,sample-20,Harganya lumayan mahal buat nugas tiap minggu.,llm_synthetic,none,none,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0200,sample-20,Lokasinya strategis tidak jauh dari halte transjakarta.,llm_synthetic,none,none,none,none,none,hamim,synthetic-llm,true
+syn_0201,sample-21,Wifi nggak stabil buat video call sama tim.,llm_synthetic,none,neg,none,none,none,hamim,synthetic-llm,true
+syn_0202,sample-21,Koneksi wifi ga stabil pas dipakai meeting online.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0203,sample-21,Wifi tidak stabil dan sering muter pas buka kelas.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0204,sample-21,Sinyal wifi nggak lancar buat kerja atau zoom.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0205,sample-21,Wifinya kurang stabil buat upload file tugas.,llm_synthetic,none,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0206,sample-21,Wifi nggak kenceng kalau pengunjung mulai banyak.,llm_synthetic,none,neg,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0207,sample-21,Harga makanannya nggak mahal buat kantong mahasiswa.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0208,sample-21,Kopinya nggak mahal dan porsinya cukup pas.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0209,sample-21,Harganya tidak mahal untuk ukuran kafe di selatan.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0210,sample-21,Menu di sini ga kemahalan buat pelajar atau mahasiswa.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0211,sample-22,Nggak pricey sama sekali buat nongkrong tiap hari.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0212,sample-22,Minumannya nggak terlalu mahal dibanding kafe sekitar.,llm_synthetic,none,none,pos,none,none,hamim,synthetic-llm,true
+syn_0213,sample-22,Harga kopinya nggak kemahalan buat mahasiswa rantau.,llm_synthetic,none,none,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0214,sample-22,Colokannya nggak banyak di area lantai dua.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0215,sample-22,Di sini colokan nggak banyak jadi harus datang pagi.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0216,sample-22,Stopkontak nggak tersedia di meja tengah.,llm_synthetic,neg,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0217,sample-22,Parkiran nggak luas untuk mobil maupun motor.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0218,sample-22,Lahan parkirnya nggak lega kalau bawa kendaraan.,llm_synthetic,none,none,none,none,neg,antigravity_llm,synthetic-llm,true
+syn_0219,sample-22,Suasananya nggak berisik dan enak buat fokus baca.,llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0220,sample-22,Tempatnya nggak ramai kok pas weekday siang.,llm_synthetic,none,none,none,pos,none,antigravity_llm,synthetic-llm,true
+syn_0221,sample-23,"Parkirnya luas tapi kopinya kemahalan menurutku.",llm_synthetic,none,none,neg,none,pos,antigravity_llm,synthetic-llm,true
+syn_0222,sample-23,"Parkir mobil lega tapi harga makanannya kemahalan.",llm_synthetic,none,none,neg,none,pos,antigravity_llm,synthetic-llm,true
+syn_0223,sample-23,"Parkiran motor gampang tapi minumannya kemahalan.",llm_synthetic,none,none,neg,none,pos,hamim,synthetic-llm,true
+syn_0224,sample-23,"Kopi dan cemilannya kemahalan, padahal parkirannya luas.",llm_synthetic,none,none,neg,none,pos,antigravity_llm,synthetic-llm,true
+syn_0225,sample-23,"Parkir luas banget tapi harga kopi dan snack agak pricey.",llm_synthetic,none,none,neg,none,pos,antigravity_llm,synthetic-llm,true
+syn_0226,sample-23,"Harga menunya kemahalan, untung wifi lancar dan colokan banyak.",llm_synthetic,pos,pos,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0227,sample-23,"Kemahalan sih minumannya tapi suasananya tenang banget.",llm_synthetic,none,none,neg,pos,none,antigravity_llm,synthetic-llm,true
+syn_0228,sample-23,"Tempatnya sepi, colokan banyak, wifi lancar, dan harga terjangkau.",llm_synthetic,pos,pos,pos,pos,none,antigravity_llm,synthetic-llm,true
+syn_0229,sample-23,"Suasana tenang, banyak colokan, wifi stabil, harga ramah kantong.",llm_synthetic,pos,pos,pos,pos,none,antigravity_llm,synthetic-llm,true
+syn_0230,sample-23,"Sepi buat nugas, colokan lengkap, wifi ngebut, harga pelajar.",llm_synthetic,pos,pos,pos,pos,none,antigravity_llm,synthetic-llm,true
+syn_0231,sample-24,"Ada banyak colokan, koneksi wifi cepat, suasana sepi, dan harganya murah.",llm_synthetic,pos,pos,pos,pos,none,antigravity_llm,synthetic-llm,true
+syn_0232,sample-24,"Tempat tenang, colokan tersedia tiap meja, wifi kencang, harga mahasiswa.",llm_synthetic,pos,pos,pos,pos,none,antigravity_llm,synthetic-llm,true
+syn_0233,sample-24,"Sepi pas pagi, banyak stopkontak, wifi cepat, dan harga bersahabat.",llm_synthetic,pos,pos,pos,pos,none,antigravity_llm,synthetic-llm,true
+syn_0234,sample-24,"Parkiran luas, sepi, banyak colokan, wifi lancar, dan harga pas.",llm_synthetic,pos,pos,pos,pos,pos,hamim,synthetic-llm,true
+syn_0235,sample-24,"Colokan banyak dan wifi kenceng, plus parkirannya lega.",llm_synthetic,pos,pos,none,none,pos,antigravity_llm,synthetic-llm,true
+syn_0236,sample-24,"Wifi ngebut, tempatnya sepi, dan harga kopinya terjangkau.",llm_synthetic,none,pos,pos,pos,none,antigravity_llm,synthetic-llm,true
+syn_0237,sample-24,"Harga mahasiswa dan suasananya tenang, enak buat skripsian.",llm_synthetic,none,none,pos,pos,none,antigravity_llm,synthetic-llm,true
+syn_0238,sample-24,"Colokan banyak, tempat sepi, dan parkir motor gampang.",llm_synthetic,pos,none,none,pos,pos,antigravity_llm,synthetic-llm,true
+syn_0239,sample-24,"Parkir luas, harga bersahabat, dan colokan melimpah.",llm_synthetic,pos,none,pos,none,pos,antigravity_llm,synthetic-llm,true
+syn_0240,sample-24,"Rame banget tempatnya tapi wifi kenceng dan banyak colokan.",llm_synthetic,pos,pos,none,neg,none,antigravity_llm,synthetic-llm,true
+syn_0241,sample-25,"Tempatnya sepi tapi wifi nggak stabil dan colokan sedikit.",llm_synthetic,neg,neg,none,pos,none,hamim,synthetic-llm,true
+syn_0242,sample-25,"Harga makanannya murah tapi parkirnya sempit dan sering penuh.",llm_synthetic,none,none,pos,neg,neg,antigravity_llm,synthetic-llm,true
+syn_0243,sample-25,"Colokan melimpah dan wifi ngebut, tapi sayang makanannya kemahalan.",llm_synthetic,pos,pos,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0244,sample-25,"Parkirannya sempit banget, colokan susah, dan tempatnya bising.",llm_synthetic,neg,none,none,neg,neg,antigravity_llm,synthetic-llm,true
+syn_0245,sample-25,"Wifi lemot parah, colokan nggak banyak, dan harganya lumayan mahal.",llm_synthetic,neg,neg,neg,none,none,antigravity_llm,synthetic-llm,true
+syn_0246,sample-25,"Nggak mahal buat nongkrong tapi wifi kurang stabil pas sore.",llm_synthetic,none,neg,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0247,sample-25,"Colokan gampang dicari, harga nggak mahal, dan suasana nggak berisik.",llm_synthetic,pos,none,pos,pos,none,antigravity_llm,synthetic-llm,true
+syn_0248,sample-25,"Wifi lancar banget, parkir motor luas, tapi sore agak rame.",llm_synthetic,none,pos,none,neg,pos,antigravity_llm,synthetic-llm,true
+syn_0249,sample-26,"Wifi nggak kuat buat zoom, untung colokan banyak di tiap meja.",llm_synthetic,pos,neg,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0250,sample-26,"Tempatnya rame banget pas malam, mana parkiran sempit dan bayar mahal.",llm_synthetic,none,none,none,neg,neg,hamim,synthetic-llm,true
+syn_0251,sample-26,"Harganya ramah mahasiswa, wifi kencang, colokan ada di setiap meja.",llm_synthetic,pos,pos,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0252,sample-26,"Parkiran motor dan mobil lega, tapi kopi dan pastry kemahalan.",llm_synthetic,none,none,neg,none,pos,antigravity_llm,synthetic-llm,true
+syn_0253,sample-26,"Nggak rame pas pagi, wifi stabil, colokan banyak, dan parkir gratis.",llm_synthetic,pos,pos,none,pos,pos,antigravity_llm,synthetic-llm,true
+syn_0254,sample-26,"Koneksi wifi tidak stabil, colokan terbatas, tapi harga kopinya murah.",llm_synthetic,neg,neg,pos,none,none,antigravity_llm,synthetic-llm,true
+syn_0255,sample-26,"Tempat sepi, banyak colokan, parkir luas, dan tidak mahal.",llm_synthetic,pos,none,pos,pos,pos,antigravity_llm,synthetic-llm,true
+syn_0256,sample-26,"Baristanya cekatan dan meja kayunya selalu bersih rapi.",llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true

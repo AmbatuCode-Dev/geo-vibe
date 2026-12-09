@@ -1,0 +1,992 @@
+{
+  "model_version": "aspect-cnn-2026-12-08",
+  "split": {
+    "seed": 42,
+    "train_places": [
+      "bento-kopi-jagakarsa",
+      "cerita-coffee-abnormal-tebet",
+      "cerita-coffee-tebet",
+      "fm-kopi-nako-rawamangun",
+      "fm-rawamangun",
+      "fore-gps-cempaka-putih",
+      "hause-rooftop-setiabudi",
+      "jdx-kopi-utan-kayu",
+      "kopi-kenangan-rawamangun",
+      "kopi-nako-rawamangun",
+      "kopi-noha-kemanggisan",
+      "lima-detik-kemang",
+      "pndar-depok",
+      "prompt-space-cibubur",
+      "skypasta-tebet",
+      "starbucks-general",
+      "warung-abnormal-tebet"
+    ],
+    "val_places": [
+      "jora-coffee-tebet",
+      "maju-mapan-condet",
+      "unsocial-ape-coffee-gading-serpong"
+    ],
+    "test_places": [
+      "108-biji-kopi-jagakarsa",
+      "atasnama-kopi-rawamangun",
+      "bento-and-108-jagakarsa",
+      "dua-coffee-tebet"
+    ],
+    "counts": {
+      "train": 127,
+      "val": 19,
+      "test": 38
+    }
+  },
+  "thresholds": {
+    "colokan": 0.5,
+    "wifi": 0.5,
+    "harga": 0.5,
+    "keramaian": 0.5,
+    "parkir": 0.5
+  },
+  "human_test": {
+    "macro_f1": 0.7324,
+    "positive_macro_f1": 0.7133,
+    "negative_macro_f1": 0.5111,
+    "per_aspect": {
+      "colokan": {
+        "macro_f1": 0.7617,
+        "per_label": {
+          "none": {
+            "precision": 1.0,
+            "recall": 0.9706,
+            "f1": 0.9851,
+            "support": 34
+          },
+          "neg": {
+            "precision": 0.3333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 1
+          },
+          "pos": {
+            "precision": 1.0,
+            "recall": 0.6667,
+            "f1": 0.8,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            33,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "wifi": {
+        "macro_f1": 0.5905,
+        "per_label": {
+          "none": {
+            "precision": 0.9444,
+            "recall": 1.0,
+            "f1": 0.9714,
+            "support": 34
+          },
+          "neg": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "pos": {
+            "precision": 1.0,
+            "recall": 0.6667,
+            "f1": 0.8,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ]
+      },
+      "harga": {
+        "macro_f1": 0.8414,
+        "per_label": {
+          "none": {
+            "precision": 1.0,
+            "recall": 0.9394,
+            "f1": 0.9688,
+            "support": 33
+          },
+          "neg": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          },
+          "pos": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            31,
+            1,
+            1
+          ],
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "keramaian": {
+        "macro_f1": 0.8115,
+        "per_label": {
+          "none": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.9677,
+            "support": 30
+          },
+          "neg": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6667,
+            "support": 5
+          },
+          "pos": {
+            "precision": 1.0,
+            "recall": 0.6667,
+            "f1": 0.8,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            30,
+            0,
+            0
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "parkir": {
+        "macro_f1": 0.6569,
+        "per_label": {
+          "none": {
+            "precision": 1.0,
+            "recall": 0.9429,
+            "f1": 0.9706,
+            "support": 35
+          },
+          "neg": {
+            "precision": 0.3333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 1
+          },
+          "pos": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            33,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "query_test": {
+    "macro_f1": 0.9333,
+    "positive_macro_f1": 0.8667,
+    "negative_macro_f1": 0.8,
+    "per_aspect": {
+      "colokan": {
+        "macro_f1": 1.0,
+        "per_label": {
+          "none": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7
+          },
+          "neg": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0
+          },
+          "pos": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0
+          }
+        },
+        "confusion_matrix": [
+          [
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "wifi": {
+        "macro_f1": 1.0,
+        "per_label": {
+          "none": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "neg": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0
+          },
+          "pos": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "harga": {
+        "macro_f1": 0.8444,
+        "per_label": {
+          "none": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8889,
+            "support": 4
+          },
+          "neg": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0
+          },
+          "pos": {
+            "precision": 1.0,
+            "recall": 0.6667,
+            "f1": 0.8,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ]
+      },
+      "keramaian": {
+        "macro_f1": 0.8222,
+        "per_label": {
+          "none": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 3
+          },
+          "neg": {
+            "precision": 1.0,
+            "recall": 0.6667,
+            "f1": 0.8,
+            "support": 3
+          },
+          "pos": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "parkir": {
+        "macro_f1": 1.0,
+        "per_label": {
+          "none": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "neg": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0
+          },
+          "pos": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "baselines": {
+    "majority": {
+      "macro_f1": 0.3106,
+      "positive_macro_f1": 0.0,
+      "negative_macro_f1": 0.0,
+      "per_aspect": {
+        "colokan": {
+          "macro_f1": 0.3148,
+          "per_label": {
+            "none": {
+              "precision": 0.8947,
+              "recall": 1.0,
+              "f1": 0.9444,
+              "support": 34
+            },
+            "neg": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1
+            },
+            "pos": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3
+            }
+          },
+          "confusion_matrix": [
+            [
+              34,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        "wifi": {
+          "macro_f1": 0.3148,
+          "per_label": {
+            "none": {
+              "precision": 0.8947,
+              "recall": 1.0,
+              "f1": 0.9444,
+              "support": 34
+            },
+            "neg": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1
+            },
+            "pos": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3
+            }
+          },
+          "confusion_matrix": [
+            [
+              34,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        "harga": {
+          "macro_f1": 0.3099,
+          "per_label": {
+            "none": {
+              "precision": 0.8684,
+              "recall": 1.0,
+              "f1": 0.9296,
+              "support": 33
+            },
+            "neg": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "pos": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1
+            }
+          },
+          "confusion_matrix": [
+            [
+              33,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        "keramaian": {
+          "macro_f1": 0.2941,
+          "per_label": {
+            "none": {
+              "precision": 0.7895,
+              "recall": 1.0,
+              "f1": 0.8824,
+              "support": 30
+            },
+            "neg": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "pos": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3
+            }
+          },
+          "confusion_matrix": [
+            [
+              30,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        "parkir": {
+          "macro_f1": 0.3196,
+          "per_label": {
+            "none": {
+              "precision": 0.9211,
+              "recall": 1.0,
+              "f1": 0.9589,
+              "support": 35
+            },
+            "neg": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1
+            },
+            "pos": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2
+            }
+          },
+          "confusion_matrix": [
+            [
+              35,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "tfidf_logreg": {
+      "macro_f1": 0.7347,
+      "positive_macro_f1": 0.6286,
+      "negative_macro_f1": 0.6033,
+      "per_aspect": {
+        "colokan": {
+          "macro_f1": 0.7359,
+          "per_label": {
+            "none": {
+              "precision": 1.0,
+              "recall": 0.9412,
+              "f1": 0.9697,
+              "support": 34
+            },
+            "neg": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6667,
+              "support": 1
+            },
+            "pos": {
+              "precision": 0.5,
+              "recall": 0.6667,
+              "f1": 0.5714,
+              "support": 3
+            }
+          },
+          "confusion_matrix": [
+            [
+              32,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        },
+        "wifi": {
+          "macro_f1": 1.0,
+          "per_label": {
+            "none": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 34
+            },
+            "neg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "pos": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 3
+            }
+          },
+          "confusion_matrix": [
+            [
+              34,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ]
+        },
+        "harga": {
+          "macro_f1": 0.7396,
+          "per_label": {
+            "none": {
+              "precision": 1.0,
+              "recall": 0.9394,
+              "f1": 0.9688,
+              "support": 33
+            },
+            "neg": {
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75,
+              "support": 4
+            },
+            "pos": {
+              "precision": 0.3333,
+              "recall": 1.0,
+              "f1": 0.5,
+              "support": 1
+            }
+          },
+          "confusion_matrix": [
+            [
+              31,
+              1,
+              1
+            ],
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "keramaian": {
+          "macro_f1": 0.6892,
+          "per_label": {
+            "none": {
+              "precision": 0.9375,
+              "recall": 1.0,
+              "f1": 0.9677,
+              "support": 30
+            },
+            "neg": {
+              "precision": 0.6,
+              "recall": 0.6,
+              "f1": 0.6,
+              "support": 5
+            },
+            "pos": {
+              "precision": 1.0,
+              "recall": 0.3333,
+              "f1": 0.5,
+              "support": 3
+            }
+          },
+          "confusion_matrix": [
+            [
+              30,
+              0,
+              0
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              0,
+              2,
+              1
+            ]
+          ]
+        },
+        "parkir": {
+          "macro_f1": 0.5089,
+          "per_label": {
+            "none": {
+              "precision": 1.0,
+              "recall": 0.9143,
+              "f1": 0.9552,
+              "support": 35
+            },
+            "neg": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1
+            },
+            "pos": {
+              "precision": 0.4,
+              "recall": 1.0,
+              "f1": 0.5714,
+              "support": 2
+            }
+          },
+          "confusion_matrix": [
+            [
+              32,
+              1,
+              2
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "cv": {
+    "n_splits": 5,
+    "eval_threshold": 0.5,
+    "fold_macro_f1": [
+      0.7634,
+      0.6739,
+      0.7701,
+      0.7494,
+      0.8403
+    ],
+    "min_macro_f1": 0.6739,
+    "max_macro_f1": 0.8403,
+    "mean_macro_f1": 0.7594
+  },
+  "special_cases": [
+    {
+      "category": "negation",
+      "text": "stopkontak tidak tersedia di dekat kursi pojok",
+      "expected": {
+        "colokan": "neg"
+      },
+      "predicted": {
+        "colokan": "neg"
+      },
+      "passed": true
+    },
+    {
+      "category": "negation",
+      "text": "sinyal internet di ruangan ini kurang stabil untuk presentasi",
+      "expected": {
+        "wifi": "neg"
+      },
+      "predicted": {
+        "wifi": "neg"
+      },
+      "passed": true
+    },
+    {
+      "category": "negation",
+      "text": "teh tarik di warung kopi ini tidak mahal kok bagi pelajar",
+      "expected": {
+        "harga": "pos"
+      },
+      "predicted": {
+        "harga": "pos"
+      },
+      "passed": true
+    },
+    {
+      "category": "slang",
+      "text": "kafe ini crowded abis sampai bising banget",
+      "expected": {
+        "keramaian": "neg"
+      },
+      "predicted": {
+        "keramaian": "neg"
+      },
+      "passed": true
+    },
+    {
+      "category": "slang",
+      "text": "internet kenceng pol dan stopkontak melimpah",
+      "expected": {
+        "wifi": "pos",
+        "colokan": "pos"
+      },
+      "predicted": {
+        "wifi": "pos",
+        "colokan": "pos"
+      },
+      "passed": true
+    },
+    {
+      "category": "multi_aspect",
+      "text": "ruangan tenang, stopkontak lengkap, internet lancar, tarif hemat",
+      "expected": {
+        "keramaian": "pos",
+        "colokan": "pos",
+        "wifi": "pos",
+        "harga": "pos"
+      },
+      "predicted": {
+        "keramaian": "pos",
+        "colokan": "pos",
+        "wifi": "none",
+        "harga": "pos"
+      },
+      "passed": false
+    },
+    {
+      "category": "multi_aspect",
+      "text": "halaman parkir lega tapi es kopi terlalu mahal",
+      "expected": {
+        "parkir": "pos",
+        "harga": "neg"
+      },
+      "predicted": {
+        "parkir": "pos",
+        "harga": "neg"
+      },
+      "passed": true
+    },
+    {
+      "category": "oov",
+      "text": "qwzx stopkontak gampang ditemukan di meja sudut kytp",
+      "expected": {
+        "colokan": "pos"
+      },
+      "predicted": {
+        "colokan": "neg"
+      },
+      "passed": false
+    }
+  ]
+}

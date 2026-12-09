@@ -40,3 +40,32 @@ Kotlin.
 Pembaruan model dikirim dalam satu pull request berisi `aspect_classifier.tflite`, `vocab.txt`,
 `model_meta.json`, dan `parity_samples.json` di `core/ml/src/main/assets/`, bersama notebook dan
 laporan evaluasinya.
+
+## Dataset di `data/`
+
+- `reviews_human.csv`: kalimat ulasan asli dari Google Form responden yang telah menyetujui
+  penggunaan anonim (`source=friend_form`, `license=friend-consented`, `synthetic=false`).
+- `queries.csv`: kueri pencarian pendek (<= 32 token) mencakup aspek tunggal, gabungan, negasi,
+  dan bahasa santai (`source=team_query`, `license=team-original`, `synthetic=false`).
+- `reviews_synthetic.csv`: data latih tambahan untuk tempat fiktif `sample-01` s/d `sample-26`
+  (`source=llm_synthetic`, `license=synthetic-llm`, `synthetic=true`) guna menyeimbangkan label
+  positif/negatif saat pelatihan dan tidak dipakai pada validasi maupun uji akhir.
+
+### Catatan pembuatan & audit data (PRD 9.1, 9.2, 9.5)
+
+- Model pencipta data sintetis: LLM assistant (Antigravity / Gemini) — dihasilkan terkurasi untuk
+  menyeimbangkan aspek `colokan`, `wifi`, `harga`, `keramaian`, dan `parkir` (termasuk negasi,
+  multi-aspek, typo ringan, dan kalimat netral `none`).
+- Inti prompt: *"Buat kalimat ulasan kafe fiktif bahasa Indonesia gaya mahasiswa (maks 32 token, 1
+  kalimat per baris, untuk tempat fiktif `sample-01`..`sample-26`) yang fokus pada 5 aspek Betah,
+  mencakup contoh negatif/negasi serta multi-aspek pada colokan/wifi/harga/keramaian/parkir serta
+  kalimat netral, dan beri label ketat sesuai aturan PRD 9.1."*
+- **Audit manual 10% data sintetis (PRD 9.2):** 26 dari 256 baris (~10,2%, perwakilan 1 kalimat per
+  tempat `sample-01`..`sample-26`) telah ditandai `annotator=hamim` untuk pemeriksaan manual label
+  sesuai aturan PRD 9.1.
+- **Pelabelan ganda 50 kalimat (PRD 9.1):** pelabelan data manusia saat ini dikerjakan oleh satu
+  anotator (`hamim`). Uji kesepakatan dua penilai pada 50 kalimat (target ≥ 80%) belum dilakukan
+  dan dijadwalkan sebelum rilis v1.0.
+- **Perbandingan baseline (PRD 9.5):** ringkasan F1 per aspek & label (termasuk F1 negatif CNN vs
+  TF-IDF+LogReg serta catatan rendahnya jumlah sampel `wifi neg` manusia) dicatat lengkap di
+  `reports/evaluation_report.md` untuk keputusan bersama tim.
