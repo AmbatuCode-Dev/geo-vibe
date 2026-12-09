@@ -46,6 +46,7 @@ class SearchViewModel(
     val navigateToHasil: Flow<Unit> = navigation.receiveAsFlow()
 
     private var areasJob: Job? = null
+    private var searchJob: Job? = null
 
     init {
         loadAreas()
@@ -88,7 +89,8 @@ class SearchViewModel(
         if (!current.canSubmit || area == null) return
         val form = current.form
         state.update { it.copy(isSearchingFromCari = true, cariError = null) }
-        viewModelScope.launch {
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
             val outcome = searchPlaces(form.toQuery(area, LocalDateTime.now(clock)))
             val error = outcome.toCariError()
             state.update {
@@ -104,37 +106,49 @@ class SearchViewModel(
 
     /** Hasil without a result (after process death) searches again from the saved form. */
     fun onHasilShown() {
-        if (state.value.result == ResultState.Idle) searchFromHasil()
+        if (state.value.result == ResultState.Idle) searchFromHasil(state.value.form)
     }
 
     fun onSearchWithoutPrice() {
+        val shown = shownForm()
         updateForm { copy(price = PricePreset.ALL) }
-        searchFromHasil()
+        searchFromHasil(shown.copy(price = PricePreset.ALL))
     }
 
-    fun onRetrySearch() = searchFromHasil()
+    fun onRetrySearch() = searchFromHasil(shownForm())
 
-    private fun searchFromHasil() {
-        state.update { it.copy(result = ResultState.Loading) }
-        viewModelScope.launch {
-            val area = awaitArea()
-            val form = state.value.form
-            val outcome = if (area == null) {
-                SearchOutcome.DataUnavailable
+    /** The form behind the results on screen; the live form may have been edited since. */
+    private fun shownForm(): SearchForm =
+        (state.value.result as? ResultState.Done)?.form ?: state.value.form
+
+    private fun searchFromHasil(form: SearchForm) {
+        searchJob?.cancel()
+        state.update { it.copy(result = ResultState.Loading, isSearchingFromCari = false) }
+        searchJob = viewModelScope.launch {
+            val outcome = if (!form.canSubmit) {
+                // Only a restored form can get here; SearchQuery would throw on it.
+                SearchOutcome.NoResults(withoutPriceFilter = false)
             } else {
-                searchPlaces(form.toQuery(area, LocalDateTime.now(clock)))
+                val area = awaitArea(form.areaId)
+                if (area == null) {
+                    SearchOutcome.DataUnavailable
+                } else {
+                    searchPlaces(form.toQuery(area, LocalDateTime.now(clock)))
+                }
             }
             state.update { it.copy(result = ResultState.Done(outcome, form)) }
         }
     }
 
-    private suspend fun awaitArea(): Area? {
+    /** The form's own area when it is still listed, else the current one. */
+    private suspend fun awaitArea(areaId: String?): Area? {
         areasJob?.join()
         if (state.value.areas !is AreasState.Ready) {
             loadAreas()
             areasJob?.join()
         }
-        return state.value.selectedArea
+        val areas = (state.value.areas as? AreasState.Ready)?.areas.orEmpty()
+        return areas.firstOrNull { it.id == areaId } ?: state.value.selectedArea
     }
 
     private fun loadAreas() {

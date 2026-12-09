@@ -3,6 +3,8 @@ package io.github.ambatucodedev.betah.ui.search
 import androidx.lifecycle.SavedStateHandle
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
 import io.github.ambatucodedev.betah.core.model.SearchOutcome
+import io.github.ambatucodedev.betah.core.model.SearchPlaces
+import io.github.ambatucodedev.betah.core.model.SearchQuery
 import io.github.ambatucodedev.betah.core.testing.FakeAreaSource
 import io.github.ambatucodedev.betah.core.testing.FakeSearchPlaces
 import io.github.ambatucodedev.betah.core.testing.SampleData
@@ -11,10 +13,12 @@ import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -282,5 +286,82 @@ class SearchViewModelTest {
         vm.onTextChange("wifi")
         val stored = saved.get<String>(SearchViewModel.FORM_KEY)!!
         assertEquals("wifi", Json.decodeFromString<SearchForm>(stored).text)
+    }
+
+    @Test
+    fun retryAfterClearingTextUsesShownForm() = runTest(mainRule.dispatcher) {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onTextChange("sepi")
+        searchPlaces.outcome = SearchOutcome.DataUnavailable
+        vm.onSearch()
+        advanceUntilIdle()
+
+        vm.onTextChange("")
+        vm.onRetrySearch()
+        advanceUntilIdle()
+
+        assertEquals(2, searchPlaces.queries.size)
+        assertEquals("sepi", searchPlaces.queries.last().text)
+        assertEquals("sepi", (vm.state.result as ResultState.Done).form.text)
+    }
+
+    @Test
+    fun searchWithoutPriceAfterClearingTextUsesShownForm() = runTest(mainRule.dispatcher) {
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onTextChange("sepi")
+        vm.onPriceChange(PricePreset.FROM_25K_TO_50K)
+        searchPlaces.outcome = SearchOutcome.NoResults(withoutPriceFilter = true)
+        vm.onSearch()
+        advanceUntilIdle()
+
+        vm.onTextChange("")
+        vm.onSearchWithoutPrice()
+        advanceUntilIdle()
+
+        assertEquals("sepi", searchPlaces.queries.last().text)
+        assertNull(searchPlaces.queries.last().priceRange)
+    }
+
+    @Test
+    fun restoredFormThatCannotSubmitShowsNoResults() = runTest(mainRule.dispatcher) {
+        val vm = viewModel(savedWith(SearchForm(text = "  ")))
+        vm.onHasilShown()
+        advanceUntilIdle()
+
+        assertTrue(searchPlaces.queries.isEmpty())
+        assertEquals(
+            SearchOutcome.NoResults(withoutPriceFilter = false),
+            (vm.state.result as ResultState.Done).outcome
+        )
+    }
+
+    @Test
+    fun newSearchFromCariCancelsSlowerHasilSearch() = runTest(mainRule.dispatcher) {
+        val slow = SearchOutcome.NoResults(withoutPriceFilter = false)
+        val delayed = DelayedSearchPlaces(listOf(1_000L to slow, 100L to SampleData.results))
+        val vm = SearchViewModel(savedWith(SearchForm(text = "sepi")), delayed, areaSource, clock)
+        advanceUntilIdle()
+
+        vm.onHasilShown()
+        runCurrent() // the Hasil search is now waiting on its slow answer
+        vm.onSearch()
+        advanceUntilIdle()
+
+        assertEquals(SampleData.results, (vm.state.result as ResultState.Done).outcome)
+        assertFalse(vm.state.isSearchingFromCari)
+    }
+
+    /** Answers each call in order after its own delay, to make two searches overlap. */
+    private class DelayedSearchPlaces(private val answers: List<Pair<Long, SearchOutcome>>) :
+        SearchPlaces {
+        private var calls = 0
+
+        override suspend fun invoke(query: SearchQuery): SearchOutcome {
+            val (wait, outcome) = answers[calls++]
+            delay(wait)
+            return outcome
+        }
     }
 }
