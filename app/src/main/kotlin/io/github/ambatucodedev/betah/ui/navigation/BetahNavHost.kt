@@ -54,7 +54,8 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
         }
     }
 
-    Column(modifier) {
+    // Paper behind the NavHost: screens cross-fade, and the window behind them is ink.
+    Column(modifier.background(BetahTheme.colors.paper)) {
         if (simulation.isActive) {
             Box(
                 Modifier

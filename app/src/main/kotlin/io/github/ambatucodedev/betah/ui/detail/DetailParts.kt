@@ -300,7 +300,8 @@ internal fun OutlineIconButton(
             onClick = onClick
         )
     } else {
-        Modifier.semantics {
+        // Merged so TalkBack reads the label as one disabled button, like the clickable variant.
+        Modifier.semantics(mergeDescendants = true) {
             role = Role.Button
             disabled()
         }
