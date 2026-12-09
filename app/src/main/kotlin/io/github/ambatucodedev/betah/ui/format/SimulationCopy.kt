@@ -1,5 +1,6 @@
 package io.github.ambatucodedev.betah.ui.format
 
+import io.github.ambatucodedev.betah.core.model.Area
 import io.github.ambatucodedev.betah.core.model.WeatherSetting
 import io.github.ambatucodedev.betah.ui.simulation.Simulation
 import java.time.DayOfWeek
@@ -17,6 +18,10 @@ fun simulationSummary(simulation: Simulation): String = listOfNotNull(
     weatherShort(simulation.weather),
     "offline".takeIf { simulation.offline }
 ).joinToString(" · ")
+
+/** The label of the location card on Cari; it says so while Simulasi picks the location. */
+fun cariLocationTitle(simulatedArea: Area?): String =
+    if (simulatedArea == null) "Lokasi" else "Lokasi simulasi"
 
 /** "14.00": Indonesian writes the time with a dot. */
 fun formatClock(time: LocalTime): String = "%02d.%02d".format(time.hour, time.minute)

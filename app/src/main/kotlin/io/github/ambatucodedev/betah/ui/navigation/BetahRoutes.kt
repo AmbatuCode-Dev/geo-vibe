@@ -8,6 +8,9 @@ data object CariRoute
 @Serializable
 data object HasilRoute
 
-/** Placeholder until the Detail screen lands in the next PR. */
+/** Detail of one place, rebuilt from its id after process death. */
 @Serializable
 data class DetailRoute(val placeId: String)
+
+@Serializable
+data object SimulasiRoute

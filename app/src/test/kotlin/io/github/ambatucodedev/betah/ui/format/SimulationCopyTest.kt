@@ -40,6 +40,12 @@ class SimulationCopyTest {
     }
 
     @Test
+    fun cariLocationTitles() {
+        assertEquals("Lokasi", cariLocationTitle(null))
+        assertEquals("Lokasi simulasi", cariLocationTitle(SampleData.tebet))
+    }
+
+    @Test
     fun clockPadsMinutes() = assertEquals("09.05", formatClock(LocalTime.of(9, 5)))
 
     @Test

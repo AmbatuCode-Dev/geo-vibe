@@ -181,6 +181,39 @@ internal fun NoticeBanner(notice: SearchNotice) {
     }
 }
 
+/** Simulasi's offline mode is on (Figma "Keadaan · offline"). */
+@Composable
+internal fun OfflineBanner() {
+    val colors = BetahTheme.colors
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.inkRaised, MaterialTheme.shapes.large)
+            .padding(BetahSpacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(BetahSpacing.md),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_cloud_off),
+            contentDescription = null,
+            tint = colors.card,
+            modifier = Modifier.size(24.dp)
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = "Kamu sedang offline",
+                style = BetahTheme.typography.label,
+                color = colors.card
+            )
+            Text(
+                text = "Pencarian tetap jalan dari data di HP.",
+                style = BetahTheme.typography.caption,
+                color = colors.onInkMuted
+            )
+        }
+    }
+}
+
 /** Shown above OpenStreetMap places that have no reviews (Figma 111:765). */
 @Composable
 internal fun NoReviewsIntro(onSwitchArea: () -> Unit) {
