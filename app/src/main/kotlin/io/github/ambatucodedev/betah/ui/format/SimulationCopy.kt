@@ -6,6 +6,7 @@ import io.github.ambatucodedev.betah.ui.simulation.Simulation
 import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.Month
+import java.util.Locale
 
 /**
  * The ribbon text, for example "Simulasi · Tebet · Sab 14.00 · hujan". Parts that keep the real
@@ -24,7 +25,8 @@ fun cariLocationTitle(simulatedArea: Area?): String =
     if (simulatedArea == null) "Lokasi" else "Lokasi simulasi"
 
 /** "14.00": Indonesian writes the time with a dot. */
-fun formatClock(time: LocalTime): String = "%02d.%02d".format(time.hour, time.minute)
+fun formatClock(time: LocalTime): String =
+    String.format(Locale.ROOT, "%02d.%02d", time.hour, time.minute)
 
 // Fixed tables, so the copy does not depend on the device's locale data.
 fun dayShort(day: DayOfWeek): String = DAYS_SHORT[day.ordinal]

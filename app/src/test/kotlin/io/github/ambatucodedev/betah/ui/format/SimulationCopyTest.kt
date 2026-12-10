@@ -9,6 +9,7 @@ import java.time.DayOfWeek
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.Month
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -47,6 +48,17 @@ class SimulationCopyTest {
 
     @Test
     fun clockPadsMinutes() = assertEquals("09.05", formatClock(LocalTime.of(9, 5)))
+
+    @Test
+    fun clockUsesLatinDigitsInAnyLocale() {
+        val original = Locale.getDefault()
+        Locale.setDefault(Locale.forLanguageTag("ar-EG"))
+        try {
+            assertEquals("14.30", formatClock(LocalTime.of(14, 30)))
+        } finally {
+            Locale.setDefault(original)
+        }
+    }
 
     @Test
     fun dayNames() {
