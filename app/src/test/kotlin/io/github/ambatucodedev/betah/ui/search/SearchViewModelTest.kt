@@ -428,12 +428,83 @@ class SearchViewModelTest {
         assertNull(vm.detailQuery())
     }
 
+    @Test
+    fun simulationChangeDuringCariSearchRedoesItAndOpensHasil() = runTest(mainRule.dispatcher) {
+        val delayed =
+            DelayedSearchPlaces(listOf(1_000L to SampleData.results, 100L to SampleData.results))
+        val vm = SearchViewModel(SavedStateHandle(), delayed, areaSource, clock, store)
+        val events = events(vm)
+        advanceUntilIdle()
+        vm.onTextChange("sepi")
+        vm.onSearch()
+        runCurrent() // the Cari search is waiting on its answer
+
+        store.apply(Simulation(offline = true))
+        advanceUntilIdle()
+
+        assertEquals(2, delayed.queries.size)
+        assertTrue(delayed.queries.last().offline)
+        assertEquals(1, events.size)
+        assertFalse(vm.state.isSearchingFromCari)
+        assertTrue(vm.state.result is ResultState.Done)
+    }
+
+    @Test
+    fun simulationChangeDuringCariSearchKeepsItOverOldResults() = runTest(mainRule.dispatcher) {
+        val delayed = DelayedSearchPlaces(
+            listOf(
+                100L to SampleData.results,
+                1_000L to SampleData.results,
+                100L to SampleData.results
+            )
+        )
+        val vm = SearchViewModel(SavedStateHandle(), delayed, areaSource, clock, store)
+        val events = events(vm)
+        advanceUntilIdle()
+        vm.onTextChange("sepi")
+        vm.onSearch()
+        advanceUntilIdle()
+        vm.onTextChange("rame")
+        vm.onSearch()
+        runCurrent() // the second Cari search is waiting on its answer
+
+        store.apply(Simulation(offline = true))
+        advanceUntilIdle()
+
+        assertEquals("rame", delayed.queries.last().text)
+        assertTrue(delayed.queries.last().offline)
+        assertEquals(2, events.size)
+        assertEquals("rame", (vm.state.result as ResultState.Done).form.text)
+    }
+
+    @Test
+    fun simulationChangeDuringHasilSearchRedoesSearchedForm() = runTest(mainRule.dispatcher) {
+        val delayed =
+            DelayedSearchPlaces(listOf(1_000L to SampleData.results, 100L to SampleData.results))
+        val vm =
+            SearchViewModel(savedWith(SearchForm(text = "sepi")), delayed, areaSource, clock, store)
+        advanceUntilIdle()
+        vm.onHasilShown()
+        runCurrent() // the Hasil search is waiting on its answer
+        vm.onTextChange("rame")
+
+        store.apply(Simulation(offline = true))
+        advanceUntilIdle()
+
+        assertEquals(2, delayed.queries.size)
+        assertEquals("sepi", delayed.queries.last().text)
+        assertTrue(delayed.queries.last().offline)
+        assertEquals("sepi", (vm.state.result as ResultState.Done).form.text)
+    }
+
     /** Answers each call in order after its own delay, to make two searches overlap. */
     private class DelayedSearchPlaces(private val answers: List<Pair<Long, SearchOutcome>>) :
         SearchPlaces {
         private var calls = 0
+        val queries = mutableListOf<SearchQuery>()
 
         override suspend fun invoke(query: SearchQuery): SearchOutcome {
+            queries += query
             val (wait, outcome) = answers[calls++]
             delay(wait)
             return outcome
