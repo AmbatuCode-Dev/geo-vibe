@@ -207,7 +207,8 @@ private fun LoadedContent(
             text = "Buka rute di Maps",
             icon = R.drawable.ic_directions,
             onClick = { onRoute(place) },
-            looksDisabled = true
+            looksDisabled = true,
+            stateText = "Butuh internet"
         )
 
         RouteState.ENABLED -> OutlineIconButton(

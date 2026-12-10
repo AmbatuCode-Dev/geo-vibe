@@ -4,9 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -15,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.withStateAtLeast
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -35,7 +38,7 @@ import io.github.ambatucodedev.betah.ui.simulation.SimulasiViewModel
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 
 /**
- * Cari → Hasil → Detail, with Simulasi reachable from Cari and Detail. One [SearchViewModel]
+ * Cari → Hasil → Detail, with Simulasi reachable from Cari, Hasil and Detail. One [SearchViewModel]
  * serves both search screens. While Simulation is on, its ribbon sits above every screen
  * (PRD P0-8).
  */
@@ -60,7 +63,12 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
             Box(
                 Modifier
                     .background(BetahTheme.colors.amberSoft)
-                    .statusBarsPadding()
+                    // Sides too: in landscape the navigation bar would otherwise cover Reset.
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(
+                            WindowInsetsSides.Top + WindowInsetsSides.Horizontal
+                        )
+                    )
             ) {
                 SimulationRibbon(simulationSummary(simulation), onReset = store::reset)
             }
@@ -73,7 +81,9 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                 .weight(1f)
                 .then(
                     if (simulation.isActive) {
-                        Modifier.consumeWindowInsets(WindowInsets.statusBars)
+                        Modifier.consumeWindowInsets(
+                            WindowInsets.safeDrawing.only(WindowInsetsSides.Top)
+                        )
                     } else {
                         Modifier
                     }
@@ -115,7 +125,11 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                             navController.popBackStack(CariRoute, inclusive = false)
                         }
                     },
-                    offline = simulation.offline
+                    offline = simulation.offline,
+                    locationSimulated = simulation.area != null,
+                    onOpenSimulasi = {
+                        entry.ifResumed { navController.navigate(SimulasiRoute) }
+                    }
                 )
             }
             composable<DetailRoute> { entry ->
@@ -125,8 +139,11 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                 )
                 val detailState by detailViewModel.uiState.collectAsStateWithLifecycle()
                 if (detailState == DetailUiState.NoQuery) {
-                    LaunchedEffect(Unit) {
-                        entry.ifResumed { navController.popBackStack(CariRoute, inclusive = false) }
+                    // Waits out an enter or pop transition instead of dropping the pop for good.
+                    LaunchedEffect(entry) {
+                        entry.lifecycle.withStateAtLeast(Lifecycle.State.RESUMED) {
+                            navController.popBackStack(CariRoute, inclusive = false)
+                        }
                     }
                 }
                 DetailScreen(
