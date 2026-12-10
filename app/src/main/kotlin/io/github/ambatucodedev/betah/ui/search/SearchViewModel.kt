@@ -52,12 +52,22 @@ class SearchViewModel(
     private var areasJob: Job? = null
     private var searchJob: Job? = null
 
+    /** The form of the search in flight, from Cari or Hasil; `null` when none is running. */
+    private var searchingForm: SearchForm? = null
+
     init {
         loadAreas()
-        // Results on screen were computed for the old conditions; search them again.
+        // Results on screen, or on their way, were computed for the old conditions: search again.
         viewModelScope.launch {
             simulation.state.drop(1).collect {
-                if (state.value.result is ResultState.Done) searchFromHasil(shownForm())
+                val inFlight = searchingForm
+                val result = state.value.result
+                when {
+                    state.value.isSearchingFromCari && inFlight != null -> searchFromCari(inFlight)
+
+                    result is ResultState.Done || result == ResultState.Loading ->
+                        searchFromHasil(shownForm())
+                }
             }
         }
     }
@@ -97,11 +107,21 @@ class SearchViewModel(
         val current = state.value
         val area = current.selectedArea
         if (!current.canSubmit || area == null) return
-        val form = current.form
+        searchFromCari(current.form)
+    }
+
+    private fun searchFromCari(form: SearchForm) {
         state.update { it.copy(isSearchingFromCari = true, cariError = null) }
         searchJob?.cancel()
+        searchingForm = form
         searchJob = viewModelScope.launch {
-            val outcome = searchPlaces(buildQuery(form, area))
+            val area = awaitArea(form.areaId)
+            val outcome = if (area == null) {
+                SearchOutcome.DataUnavailable
+            } else {
+                searchPlaces(buildQuery(form, area))
+            }
+            searchingForm = null
             val error = outcome.toCariError()
             state.update {
                 if (error != null) {
@@ -142,13 +162,20 @@ class SearchViewModel(
     private fun buildQuery(form: SearchForm, area: Area): SearchQuery =
         simulation.state.value.applyTo(form.toQuery(area, LocalDateTime.now(clock)))
 
-    /** The form behind the results on screen; the live form may have been edited since. */
-    private fun shownForm(): SearchForm =
-        (state.value.result as? ResultState.Done)?.form ?: state.value.form
+    /**
+     * The form behind the results on screen, or the one being searched for them. The live form
+     * may have been edited since.
+     */
+    private fun shownForm(): SearchForm = when (val result = state.value.result) {
+        is ResultState.Done -> result.form
+        ResultState.Loading -> searchingForm ?: state.value.form
+        ResultState.Idle -> state.value.form
+    }
 
     private fun searchFromHasil(form: SearchForm) {
         searchJob?.cancel()
         state.update { it.copy(result = ResultState.Loading, isSearchingFromCari = false) }
+        searchingForm = form
         searchJob = viewModelScope.launch {
             val outcome = if (!form.canSubmit) {
                 // Only a restored form can get here; SearchQuery would throw on it.
@@ -161,6 +188,7 @@ class SearchViewModel(
                     searchPlaces(buildQuery(form, area))
                 }
             }
+            searchingForm = null
             state.update { it.copy(result = ResultState.Done(outcome, form)) }
         }
     }

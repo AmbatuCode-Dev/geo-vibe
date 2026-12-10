@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.ambatucodedev.betah.R
@@ -286,7 +287,8 @@ internal fun OutlineIconButton(
     @DrawableRes icon: Int,
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
-    looksDisabled: Boolean = false
+    looksDisabled: Boolean = false,
+    stateText: String? = null
 ) {
     val colors = BetahTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
@@ -298,6 +300,9 @@ internal fun OutlineIconButton(
             indication = null,
             role = Role.Button,
             onClick = onClick
+        ).then(
+            // A button that only looks disabled still says why, since TalkBack cannot see the dim.
+            if (stateText != null) Modifier.semantics { stateDescription = stateText } else Modifier
         )
     } else {
         // Merged so TalkBack reads the label as one disabled button, like the clickable variant.

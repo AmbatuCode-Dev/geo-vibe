@@ -114,6 +114,33 @@ class DetailViewModelTest {
         assertFalse(slow.completed.any { it.location == SampleData.rawamangun.center })
     }
 
+    @Test
+    fun storeChangeKeepsShownDetailWhileReloading() = runTest(mainRule.dispatcher) {
+        val slow = SlowGetPlaceDetail(details)
+        val vm = viewModel(source = slow)
+        advanceUntilIdle()
+
+        store.apply(Simulation(offline = true))
+        runCurrent() // the reload is now waiting
+
+        val shown = vm.uiState.value as DetailUiState.Loaded
+        assertFalse(shown.offline)
+        advanceUntilIdle()
+        assertTrue((vm.uiState.value as DetailUiState.Loaded).offline)
+    }
+
+    @Test
+    fun retryAfterFailureShowsLoading() = runTest(mainRule.dispatcher) {
+        val flaky = FlakyGetPlaceDetail(details)
+        val vm = viewModel(source = flaky)
+        advanceUntilIdle()
+        flaky.broken = false
+
+        vm.onRetry()
+
+        assertEquals(DetailUiState.Loading, vm.uiState.value)
+    }
+
     private class FlakyGetPlaceDetail(private val real: GetPlaceDetail) : GetPlaceDetail {
         var broken = true
 

@@ -66,7 +66,9 @@ fun HasilScreen(
     onRetrySearch: () -> Unit,
     onSwitchArea: (String) -> Unit,
     modifier: Modifier = Modifier,
-    offline: Boolean = false
+    offline: Boolean = false,
+    locationSimulated: Boolean = false,
+    onOpenSimulasi: () -> Unit = {}
 ) {
     var showAreas by rememberSaveable { mutableStateOf(false) }
 
@@ -97,7 +99,10 @@ fun HasilScreen(
                         form = result.form,
                         onEdit = onBack,
                         onOpenPlace = onOpenPlace,
-                        onSwitchArea = { showAreas = true }
+                        // While Simulasi picks the location, an area pick would only be overridden.
+                        onSwitchArea = {
+                            if (locationSimulated) onOpenSimulasi() else showAreas = true
+                        }
                     )
 
                     is SearchOutcome.NoResults -> noResultsContent(
@@ -130,7 +135,8 @@ fun HasilScreen(
             areas = areas.areas,
             selectedId = selectedAreaId,
             onSelect = onSwitchArea,
-            onDismiss = { showAreas = false }
+            onDismiss = { showAreas = false },
+            onOpenSimulasi = onOpenSimulasi
         )
     }
 }
