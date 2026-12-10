@@ -37,16 +37,18 @@ class DetailViewModel(
 
     init {
         viewModelScope.launch {
-            simulation.state.collect { load() }
+            // A loaded place stays on screen while it reloads, so the page keeps its scroll
+            // instead of flashing skeletons on every Simulation change.
+            simulation.state.collect { load(keepShown = true) }
         }
     }
 
-    fun onRetry() = load()
+    fun onRetry() = load(keepShown = false)
 
     /** Starts a fresh load; an older one still running is dropped. */
-    private fun load() {
+    private fun load(keepShown: Boolean) {
         loadJob?.cancel()
-        state.value = DetailUiState.Loading
+        if (!keepShown || state.value !is DetailUiState.Loaded) state.value = DetailUiState.Loading
         loadJob = viewModelScope.launch {
             val q = query()
             state.value = if (q == null) {
