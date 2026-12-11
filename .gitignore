@@ -41,3 +41,7 @@ graphify-out/
 .claude/CLAUDE.md
 .claude/settings.json
 .claude/skills/graphify/
+
+# Claude Code (local, per-developer)
+.claude/settings.local.json
+.claude/handoff/

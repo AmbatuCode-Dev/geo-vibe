@@ -1,0 +1,51 @@
+"""Shared ML utilities for Betah (Geo-Vibe), aligned with core:model."""
+
+from geovibe_ml.data import (
+    ASPECTS,
+    CSV_COLUMNS,
+    LABEL_TO_INDEX,
+    LABELS,
+    deduplicate_by_text,
+    encode_targets,
+    load_and_validate_csv,
+    prepare_training_frame,
+    split_by_place,
+    split_queries,
+)
+from geovibe_ml.text import (
+    MAX_TOKENS,
+    PAD_ID,
+    PAD_TOKEN,
+    UNK_ID,
+    UNK_TOKEN,
+    Vocabulary,
+    encode,
+    encode_batch,
+    is_too_long,
+    split_sentences,
+    tokenize_words,
+)
+
+__all__ = [
+    "ASPECTS",
+    "CSV_COLUMNS",
+    "LABEL_TO_INDEX",
+    "LABELS",
+    "MAX_TOKENS",
+    "PAD_ID",
+    "PAD_TOKEN",
+    "UNK_ID",
+    "UNK_TOKEN",
+    "Vocabulary",
+    "deduplicate_by_text",
+    "encode",
+    "encode_batch",
+    "encode_targets",
+    "is_too_long",
+    "load_and_validate_csv",
+    "prepare_training_frame",
+    "split_by_place",
+    "split_queries",
+    "split_sentences",
+    "tokenize_words",
+]

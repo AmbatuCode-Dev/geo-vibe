@@ -13,6 +13,7 @@ import io.github.ambatucodedev.betah.core.model.RiskPredictor
 import io.github.ambatucodedev.betah.core.model.SearchPlaces
 import io.github.ambatucodedev.betah.core.model.UserReviews
 import io.github.ambatucodedev.betah.core.model.WeatherSource
+import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
 
 /**
  * Creates and holds the app's dependencies. ViewModels receive them through their constructors.
@@ -41,4 +42,6 @@ class AppContainer(
     )
 
     val areaSource: AreaSource = BundleAreaSource(catalogRepository)
+
+    val simulationStore = SimulationStore()
 }

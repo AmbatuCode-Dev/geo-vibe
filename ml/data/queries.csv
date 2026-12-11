@@ -1,0 +1,34 @@
+id,place_id,text,source,colokan,wifi,harga,keramaian,parkir,annotator,license,synthetic
+qry_0001,query,"sepi, banyak colokan",team_query,pos,none,none,pos,none,hamim,team-original,false
+qry_0002,query,wifi kenceng dan colokan banyak,team_query,pos,pos,none,none,none,hamim,team-original,false
+qry_0003,query,"cafe sepi buat nugas, harga mahasiswa",team_query,none,none,pos,pos,none,hamim,team-original,false
+qry_0004,query,rame banget buat nongkrong malam minggu,team_query,none,none,none,neg,none,hamim,team-original,false
+qry_0005,query,parkir motor luas dan wifi stabil,team_query,none,pos,none,none,pos,hamim,team-original,false
+qry_0006,query,nggak banyak colokan,team_query,neg,none,none,none,none,hamim,team-original,false
+qry_0007,query,nggak mahal buat pelajar,team_query,none,none,pos,none,none,hamim,team-original,false
+qry_0008,query,nggak berisik dan tenang buat fokus,team_query,none,none,none,pos,none,hamim,team-original,false
+qry_0009,query,wifi nggak lemot buat meeting,team_query,none,pos,none,none,none,hamim,team-original,false
+qry_0010,query,parkirannya nggak sempit buat mobil,team_query,none,none,none,none,pos,hamim,team-original,false
+qry_0011,query,rame bgt tapi murah,team_query,none,none,pos,neg,none,hamim,team-original,false
+qry_0012,query,"stopkontak tiap meja, wifi aman",team_query,pos,pos,none,none,none,hamim,team-original,false
+qry_0013,query,harga terjangkau dan parkir gampang,team_query,none,none,pos,none,pos,hamim,team-original,false
+qry_0014,query,tempat yang tenang tanpa musik keras,team_query,none,none,none,pos,none,hamim,team-original,false
+qry_0015,query,kafe yang rame sama anak muda,team_query,none,none,none,neg,none,hamim,team-original,false
+qry_0016,query,cari yang colokannya melimpah,team_query,pos,none,none,none,none,hamim,team-original,false
+qry_0017,query,wifi ngebut dan ga putus terus,team_query,none,pos,none,none,none,hamim,team-original,false
+qry_0018,query,kopi murah meriah under 25k,team_query,none,none,pos,none,none,hamim,team-original,false
+qry_0019,query,parkir luas dan gratis,team_query,none,none,none,none,pos,hamim,team-original,false
+qry_0020,query,"sepi, colokan banyak, wifi lancar",team_query,pos,pos,none,pos,none,hamim,team-original,false
+qry_0021,query,"bukan yang sepi, pengen yang rame",team_query,none,none,none,neg,none,hamim,team-original,false
+qry_0022,query,harga mahal nggak masalah asal wifi kenceng,team_query,none,pos,neg,none,none,hamim,team-original,false
+qry_0023,query,tidak ada colokan juga gapapa,team_query,neg,none,none,none,none,hamim,team-original,false
+qry_0024,query,wifi tidak lancar juga gapapa,team_query,none,neg,none,none,none,hamim,team-original,false
+qry_0025,query,parkir tidak luas,team_query,none,none,none,none,neg,hamim,team-original,false
+qry_0026,query,parkir motor aman dekat unj,team_query,none,none,none,none,pos,hamim,team-original,false
+qry_0027,query,wifi lemot nggak masalah asal sepi,team_query,none,neg,none,pos,none,hamim,team-original,false
+qry_0028,query,suasana kondusif buat skripsi,team_query,none,none,none,pos,none,hamim,team-original,false
+qry_0029,query,"wifi stabil, harga ramah kantong, parkir luas",team_query,none,pos,pos,none,pos,hamim,team-original,false
+qry_0030,query,kopi susu gula aren yang enak,team_query,none,none,none,none,none,hamim,team-original,false
+qry_0031,query,dekat stasiun tebet bisa jalan kaki,team_query,none,none,none,none,none,hamim,team-original,false
+qry_0032,query,tempat estetik buat foto,team_query,none,none,none,none,none,hamim,team-original,false
+qry_0033,query,buka 24 jam dengan menu pasta,team_query,none,none,none,none,none,hamim,team-original,false
