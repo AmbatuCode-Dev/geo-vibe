@@ -170,7 +170,6 @@ private fun TentangLink(onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .minimumInteractiveComponentSize()
-            .widthIn(min = BetahSize.minTouchTarget)
             .clickableNoRipple(interactionSource, Role.Button, onClick)
             .focusRing(focused, colors.amber, MaterialTheme.shapes.small)
             .pressedLayer(pressed, colors.ink, MaterialTheme.shapes.small)
