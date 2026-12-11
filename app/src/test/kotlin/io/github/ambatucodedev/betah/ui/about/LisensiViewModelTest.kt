@@ -23,6 +23,13 @@ class LisensiViewModelTest {
     }
 
     @Test
+    fun loadedTextIsReflowed() = runTest(mainRule.dispatcher) {
+        val vm = LisensiViewModel(AppLicense.PLUS_JAKARTA_SANS) { "satu\ndua" }
+        advanceUntilIdle()
+        assertEquals(LisensiUiState.Loaded("satu dua"), vm.uiState.value)
+    }
+
+    @Test
     fun readsTheLicenseAsset() = runTest(mainRule.dispatcher) {
         var asked: String? = null
         LisensiViewModel(AppLicense.MATERIAL_SYMBOLS) {

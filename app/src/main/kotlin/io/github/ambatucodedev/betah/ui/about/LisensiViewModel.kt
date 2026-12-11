@@ -56,7 +56,7 @@ class LisensiViewModel(private val license: AppLicense, private val source: Lice
         _uiState.value = LisensiUiState.Loading
         job = viewModelScope.launch {
             _uiState.value = try {
-                LisensiUiState.Loaded(source.read(license.assetPath))
+                LisensiUiState.Loaded(reflowLicense(source.read(license.assetPath)))
             } catch (_: IOException) {
                 LisensiUiState.Failed
             }
