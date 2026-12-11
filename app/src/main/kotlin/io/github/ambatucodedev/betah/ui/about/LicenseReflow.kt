@@ -11,8 +11,9 @@ private const val HEADING_MAX_LENGTH = 40
  * and the font size instead of breaking mid-sentence.
  *
  * Paragraphs (separated by blank lines) stay apart. Inside one, wrapped lines are joined with a
- * space and their indent is dropped. Kept on their own line: separator lines of dashes, an
- * all-caps heading that opens a paragraph, and paragraphs whose lines are all centered.
+ * space and their indent is dropped. An all-caps heading that opens a paragraph and paragraphs
+ * whose lines are all centered keep their breaks. Separator lines of dashes are dropped: wider
+ * than a phone screen, they would wrap into a second line of dashes.
  */
 fun reflowLicense(text: String): String =
     paragraphs(text.lines()).joinToString("\n\n", transform = ::reflowParagraph)
@@ -21,7 +22,7 @@ private fun paragraphs(lines: List<String>): List<List<String>> {
     val result = mutableListOf<List<String>>()
     var current = mutableListOf<String>()
     for (line in lines) {
-        if (line.isBlank()) {
+        if (line.isBlank() || line.trim().isSeparator()) {
             if (current.isNotEmpty()) result += current
             current = mutableListOf()
         } else {
@@ -42,7 +43,7 @@ private fun reflowParagraph(lines: List<String>): String {
     }
     lines.forEachIndexed { index, raw ->
         val line = raw.trim()
-        val standalone = line.isSeparator() || (index == 0 && lines.size > 1 && line.isHeading())
+        val standalone = index == 0 && lines.size > 1 && line.isHeading()
         if (standalone) {
             flush()
             out += line

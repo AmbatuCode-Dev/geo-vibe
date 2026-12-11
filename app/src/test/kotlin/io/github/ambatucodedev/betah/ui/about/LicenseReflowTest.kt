@@ -43,9 +43,11 @@ class LicenseReflowTest {
     }
 
     @Test
-    fun keepsSeparatorLinesAndTheLineBetween() {
-        val text = "-----\nSIL OPEN FONT LICENSE Version 1.1\n-----"
-        assertEquals(text, reflowLicense(text))
+    fun dropsSeparatorLines() {
+        assertEquals(
+            "Intro.\n\nSIL OPEN FONT LICENSE Version 1.1\n\nPREAMBLE",
+            reflowLicense("Intro.\n\n-----\nSIL OPEN FONT LICENSE Version 1.1\n-----\n\nPREAMBLE")
+        )
     }
 
     @Test
