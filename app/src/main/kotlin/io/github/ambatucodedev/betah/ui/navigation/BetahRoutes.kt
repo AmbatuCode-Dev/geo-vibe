@@ -14,3 +14,10 @@ data class DetailRoute(val placeId: String)
 
 @Serializable
 data object SimulasiRoute
+
+@Serializable
+data object TentangRoute
+
+/** Full text of one bundled license; [licenseId] is an `AppLicense` name. */
+@Serializable
+data class LisensiRoute(val licenseId: String)

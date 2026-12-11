@@ -24,6 +24,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import io.github.ambatucodedev.betah.BetahApplication
+import io.github.ambatucodedev.betah.ui.about.AppLicense
+import io.github.ambatucodedev.betah.ui.about.LisensiScreen
+import io.github.ambatucodedev.betah.ui.about.LisensiViewModel
+import io.github.ambatucodedev.betah.ui.about.TentangScreen
+import io.github.ambatucodedev.betah.ui.about.appVersionName
+import io.github.ambatucodedev.betah.ui.about.versionLabel
 import io.github.ambatucodedev.betah.ui.component.SimulationRibbon
 import io.github.ambatucodedev.betah.ui.detail.DetailScreen
 import io.github.ambatucodedev.betah.ui.detail.DetailUiState
@@ -38,8 +44,8 @@ import io.github.ambatucodedev.betah.ui.simulation.SimulasiViewModel
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 
 /**
- * Cari → Hasil → Detail, with Simulasi reachable from Cari, Hasil and Detail. One [SearchViewModel]
- * serves both search screens. While Simulation is on, its ribbon sits above every screen
+ * Cari → Hasil → Detail, with Simulasi reachable from Cari, Hasil and Detail, and Tentang → Lisensi
+ * from Cari. One [SearchViewModel] serves both search screens. While Simulation is on, its ribbon sits above every screen
  * (PRD P0-8).
  */
 @Composable
@@ -103,7 +109,8 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                     simulatedArea = simulation.area,
                     onOpenSimulasi = {
                         entry.ifResumed { navController.navigate(SimulasiRoute) }
-                    }
+                    },
+                    onOpenTentang = { entry.ifResumed { navController.navigate(TentangRoute) } }
                 )
             }
             composable<HasilRoute> { entry ->
@@ -182,6 +189,36 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                         }
                     }
                 )
+            }
+            composable<TentangRoute> { entry ->
+                TentangScreen(
+                    version = versionLabel(appVersionName(context)),
+                    onBack = { entry.ifResumed { navController.popBackStack() } },
+                    onOpenLicense = { license ->
+                        entry.ifResumed { navController.navigate(LisensiRoute(license.name)) }
+                    }
+                )
+            }
+            composable<LisensiRoute> { entry ->
+                val license = AppLicense.fromId(entry.toRoute<LisensiRoute>().licenseId)
+                if (license == null) {
+                    // A restored back stack can name a license this build no longer ships.
+                    LaunchedEffect(entry) {
+                        entry.lifecycle.withStateAtLeast(Lifecycle.State.RESUMED) {
+                            navController.popBackStack(TentangRoute, inclusive = false)
+                        }
+                    }
+                } else {
+                    val lisensiViewModel: LisensiViewModel =
+                        viewModel(factory = LisensiViewModel.factory(license))
+                    val lisensiState by lisensiViewModel.uiState.collectAsStateWithLifecycle()
+                    LisensiScreen(
+                        license = license,
+                        state = lisensiState,
+                        onBack = { entry.ifResumed { navController.popBackStack() } },
+                        onRetry = lisensiViewModel::onRetry
+                    )
+                }
             }
         }
     }
