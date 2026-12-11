@@ -30,9 +30,12 @@ class AboutContentTest {
     }
 
     @Test
-    fun everyLicenseAssetExists() {
+    fun everyLicenseAssetHasItsFullText() {
         AppLicense.entries.forEach {
-            assertTrue(it.assetPath, File("src/main/assets/${it.assetPath}").isFile)
+            val file = File("src/main/assets/${it.assetPath}")
+            assertTrue(it.assetPath, file.isFile)
+            // The shortest of the bundled texts, the OFL, is about 4 KB.
+            assertTrue("${it.assetPath} is too short", file.readText().trim().length > 3_000)
         }
     }
 }
