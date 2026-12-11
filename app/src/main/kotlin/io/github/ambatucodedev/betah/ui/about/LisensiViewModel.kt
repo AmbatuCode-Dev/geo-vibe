@@ -37,10 +37,8 @@ sealed interface LisensiUiState {
 }
 
 /** Loads the full text of one bundled license for the Lisensi screen. */
-class LisensiViewModel(
-    private val license: AppLicense,
-    private val source: LicenseTextSource
-) : ViewModel() {
+class LisensiViewModel(private val license: AppLicense, private val source: LicenseTextSource) :
+    ViewModel() {
 
     private val _uiState = MutableStateFlow<LisensiUiState>(LisensiUiState.Loading)
     val uiState: StateFlow<LisensiUiState> = _uiState.asStateFlow()
