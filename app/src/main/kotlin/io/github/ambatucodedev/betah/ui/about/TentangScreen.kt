@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -134,7 +135,8 @@ private fun Section(title: String, rows: @Composable () -> Unit) {
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(colors.card, MaterialTheme.shapes.large)
+                .clip(MaterialTheme.shapes.large)
+                .background(colors.card)
         ) {
             rows()
         }
@@ -146,7 +148,8 @@ private fun InfoRow(leading: @Composable () -> Unit, text: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(BetahSpacing.lg),
+            .padding(BetahSpacing.lg)
+            .semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.spacedBy(BetahSpacing.md)
     ) {
         Box(Modifier.padding(top = 2.dp)) { leading() }
