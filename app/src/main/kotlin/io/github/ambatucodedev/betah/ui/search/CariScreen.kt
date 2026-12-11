@@ -87,7 +87,8 @@ fun CariScreen(
     onSearch: () -> Unit,
     modifier: Modifier = Modifier,
     simulatedArea: Area? = null,
-    onOpenSimulasi: () -> Unit = {}
+    onOpenSimulasi: () -> Unit = {},
+    onOpenTentang: () -> Unit = {}
 ) {
     var showAreas by rememberSaveable { mutableStateOf(false) }
     var showPrices by rememberSaveable { mutableStateOf(false) }
@@ -125,12 +126,18 @@ fun CariScreen(
         Section(title = "Budget per orang") {
             BudgetField(price = form.price, onClick = { showPrices = true })
         }
-        BetahPrimaryButton(
-            text = if (state.isSearchingFromCari) "Lagi nyari…" else "Cari tempat",
-            onClick = onSearch,
-            enabled = state.canSubmit,
-            modifier = Modifier.fillMaxWidth()
-        )
+        Column(
+            verticalArrangement = Arrangement.spacedBy(BetahSpacing.md),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            BetahPrimaryButton(
+                text = if (state.isSearchingFromCari) "Lagi nyari…" else "Cari tempat",
+                onClick = onSearch,
+                enabled = state.canSubmit,
+                modifier = Modifier.fillMaxWidth()
+            )
+            TentangLink(onClick = onOpenTentang)
+        }
     }
 
     val areas = state.areas
@@ -149,6 +156,27 @@ fun CariScreen(
             onSelect = onPriceChange,
             onDismiss = { showPrices = false }
         )
+    }
+}
+
+/** "Tentang Betah" under the search button (Figma 98:179), with a 48dp tap area. */
+@Composable
+private fun TentangLink(onClick: () -> Unit) {
+    val colors = BetahTheme.colors
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val focused by interactionSource.collectIsFocusedAsState()
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .minimumInteractiveComponentSize()
+            .widthIn(min = BetahSize.minTouchTarget)
+            .clickableNoRipple(interactionSource, Role.Button, onClick)
+            .focusRing(focused, colors.amber, MaterialTheme.shapes.small)
+            .pressedLayer(pressed, colors.ink, MaterialTheme.shapes.small)
+            .padding(horizontal = BetahSpacing.md)
+    ) {
+        Text(text = "Tentang Betah", style = BetahTheme.typography.label, color = colors.muted)
     }
 }
 
