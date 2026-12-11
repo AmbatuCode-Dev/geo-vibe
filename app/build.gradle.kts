@@ -14,6 +14,7 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     compileOptions {
@@ -35,7 +36,7 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.core.ml)
     implementation(projects.core.model)
-    // Temporary: the UI runs on fakes until the real implementations land. See docs/adr/0001.
+    // SampleData for Compose previews. The fakes are no longer wired into AppContainer; see docs/adr/0001.
     implementation(projects.core.testing)
 
     implementation(platform(libs.androidx.compose.bom))
@@ -53,4 +54,10 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
 }

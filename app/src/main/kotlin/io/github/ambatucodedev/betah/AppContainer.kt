@@ -22,7 +22,7 @@ import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
  */
 class AppContainer(
     bundleReader: BundleReader,
-    aspectClassifier: AspectClassifier,
+    val aspectClassifier: AspectClassifier,
     weatherSource: WeatherSource,
     val userReviews: UserReviews,
     // Model 2 (MLP) replaces this when core:ml has it; TripRisk falls back to the rules anyway.
