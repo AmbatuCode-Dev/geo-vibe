@@ -1,8 +1,8 @@
 # Laporan Evaluasi Model 1 (`AspectClassifier`)
 
-- Model version: `aspect-cnn-2026-12-08`
+- Model version: `aspect-cnn-2026-12-12`
 - Seed: `42`
-- Ambang batas memakai nilai tetap `0.50` (sampel validasi=19 < 30, belum cukup untuk kalibrasi grid).
+- Ambang batas memakai nilai tetap `0.50` (sampel validasi=18 < 30, belum cukup untuk kalibrasi grid).
 
 ## Perbandingan Model vs Baseline (Data Uji Manusia)
 
@@ -10,26 +10,26 @@
 
 | Model | Macro-F1 | Positive F1 | Negative F1 |
 |---|---:|---:|---:|
-| 1D-CNN (TFLite / Keras) | 0.7324 | 0.7133 | 0.5111 |
-| TF-IDF + Logistic Regression | 0.7347 | 0.6286 | 0.6033 |
-| Majority Class | 0.3106 | 0.0000 | 0.0000 |
+| 1D-CNN (TFLite / Keras) | 0.8189 | 0.8548 | 0.6227 |
+| TF-IDF + Logistic Regression | 0.8600 | 0.8921 | 0.6957 |
+| Majority Class | 0.2991 | 0.0000 | 0.0000 |
 
 ## F1 Kueri & Cross-Validation
 
-- Macro-F1 kueri uji: **0.9333**
-- GroupKFold per `place_id` (5 fold, inner-val early stopping, ambang tetap 0.50): rentang **0.6739 – 0.8403** (rata-rata 0.7594)
+- Macro-F1 kueri uji: **0.8568**
+- GroupKFold per `place_id` (5 fold, inner-val early stopping, ambang tetap 0.50): rentang **0.6754 – 0.7824** (rata-rata 0.7340)
 
 ## Detail Per Aspek (Data Uji Manusia)
 
 | Aspek | Macro-F1 | F1 `pos` | F1 `neg` | F1 `none` | Support (`none`/`neg`/`pos`) |
 |---|---:|---:|---:|---:|---:|
-| `colokan` | 0.7617 | 0.8000 | 0.5000 | 0.9851 | 34/1/3 |
-| `wifi` | 0.5905 | 0.8000 | 0.0000 | 0.9714 | 34/1/3 |
-| `harga` | 0.8414 | 0.6667 | 0.8889 | 0.9688 | 33/4/1 |
-| `keramaian` | 0.8115 | 0.8000 | 0.6667 | 0.9677 | 30/5/3 |
-| `parkir` | 0.6569 | 0.5000 | 0.5000 | 0.9706 | 35/1/2 |
+| `colokan` | 0.8413 | 0.8571 | 0.6667 | 1.0000 | 32/2/3 |
+| `wifi` | 0.5506 | 0.6667 | 0.0000 | 0.9851 | 33/1/3 |
+| `harga` | 0.9467 | 1.0000 | 0.8571 | 0.9831 | 29/4/4 |
+| `keramaian` | 0.8722 | 0.7500 | 0.9231 | 0.9434 | 26/7/4 |
+| `parkir` | 0.8836 | 1.0000 | 0.6667 | 0.9841 | 31/2/4 |
 
-## Uji Kasus Khusus (PRD 9.5 — Lulus 6/8, tanpa irisan data latih)
+## Uji Kasus Khusus (PRD 9.5 — Lulus 11/12, tanpa irisan data latih)
 
 | Kategori | Teks | Lulus? |
 |---|---|---|
@@ -38,12 +38,18 @@
 | `negation` | teh tarik di warung kopi ini tidak mahal kok bagi pelajar | Ya |
 | `slang` | kafe ini crowded abis sampai bising banget | Ya |
 | `slang` | internet kenceng pol dan stopkontak melimpah | Ya |
-| `multi_aspect` | ruangan tenang, stopkontak lengkap, internet lancar, tarif hemat | Tidak |
+| `multi_aspect` | ruangan tenang, stopkontak lengkap, internet lancar, tarif hemat | Ya |
 | `multi_aspect` | halaman parkir lega tapi es kopi terlalu mahal | Ya |
-| `oov` | qwzx stopkontak gampang ditemukan di meja sudut kytp | Tidak |
+| `oov` | qwzx stopkontak gampang ditemukan di meja sudut kytp | Ya |
+| `context` | parkirannya sepi dan wifinya kenceng | Ya |
+| `context` | halaman parkir kosong melompong jam segini | Ya |
+| `negation` | jaringan internetnya putus terus waktu rapat daring | Ya |
+| `negation` | kendaraan roda dua ditaruh di trotoar karena lahannya kecil | Tidak |
 
 ## Catatan & Keputusan Model (PRD 9.5)
 
-- TF-IDF+LogReg unggul tipis pada macro-F1 uji (0.7347 vs 0.7324), sedangkan 1D-CNN unggul pada positive F1 serta macro-F1 kueri; sesuai PRD 9.5 hasil dicatat untuk keputusan bersama.
-- TF-IDF+LogReg juga lebih tinggi pada F1 negatif (0.6033 vs 0.5111); keterbatasan ini dicatat untuk ditambah data manusia berlabel `neg` di v1.0.
-- Jumlah data manusia untuk `wifi neg` saat ini sangat terbatas (2 kalimat dari 2 tempat), sehingga skor aspek individual ber-support rendah harus dibaca bersama rentang CV 5-fold dan perlu diperkaya pada fase v1.0.
+- TF-IDF+LogReg lebih tinggi pada macro-F1 uji (0.8600 vs 0.8189).
+- TF-IDF+LogReg lebih tinggi pada F1 positif (0.8921 vs 0.8548).
+- TF-IDF+LogReg lebih tinggi pada F1 negatif (0.6957 vs 0.6227).
+- Sesuai PRD 9.5, perbandingan ini dicatat untuk keputusan bersama. Aplikasi memakai 1D-CNN.
+- Data uji hanya tulisan manusia. Label `neg` per aspek masih sedikit (lihat kolom support), sehingga skor per aspek harus dibaca bersama rentang CV 5-fold.

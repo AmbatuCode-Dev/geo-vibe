@@ -1,41 +1,41 @@
 {
-  "model_version": "aspect-cnn-2026-12-08",
+  "model_version": "aspect-cnn-2026-12-12",
   "split": {
     "seed": 42,
     "train_places": [
+      "atasnama-kopi-rawamangun",
       "bento-kopi-jagakarsa",
       "cerita-coffee-abnormal-tebet",
-      "cerita-coffee-tebet",
+      "dua-coffee-tebet",
       "fm-kopi-nako-rawamangun",
       "fm-rawamangun",
       "fore-gps-cempaka-putih",
-      "hause-rooftop-setiabudi",
-      "jdx-kopi-utan-kayu",
       "kopi-kenangan-rawamangun",
       "kopi-nako-rawamangun",
-      "kopi-noha-kemanggisan",
-      "lima-detik-kemang",
-      "pndar-depok",
-      "prompt-space-cibubur",
       "skypasta-tebet",
-      "starbucks-general",
+      "unsocial-ape-coffee-gading-serpong",
       "warung-abnormal-tebet"
     ],
     "val_places": [
-      "jora-coffee-tebet",
+      "bento-and-108-jagakarsa",
+      "kopi-noha-kemanggisan",
       "maju-mapan-condet",
-      "unsocial-ape-coffee-gading-serpong"
+      "starbucks-general"
     ],
     "test_places": [
       "108-biji-kopi-jagakarsa",
-      "atasnama-kopi-rawamangun",
-      "bento-and-108-jagakarsa",
-      "dua-coffee-tebet"
+      "cerita-coffee-tebet",
+      "hause-rooftop-setiabudi",
+      "jdx-kopi-utan-kayu",
+      "jora-coffee-tebet",
+      "lima-detik-kemang",
+      "pndar-depok",
+      "prompt-space-cibubur"
     ],
     "counts": {
-      "train": 127,
-      "val": 19,
-      "test": 38
+      "train": 129,
+      "val": 18,
+      "test": 37
     }
   },
   "thresholds": {
@@ -46,58 +46,58 @@
     "parkir": 0.5
   },
   "human_test": {
-    "macro_f1": 0.7324,
-    "positive_macro_f1": 0.7133,
-    "negative_macro_f1": 0.5111,
+    "macro_f1": 0.8189,
+    "positive_macro_f1": 0.8548,
+    "negative_macro_f1": 0.6227,
     "per_aspect": {
       "colokan": {
-        "macro_f1": 0.7617,
+        "macro_f1": 0.8413,
         "per_label": {
           "none": {
             "precision": 1.0,
-            "recall": 0.9706,
-            "f1": 0.9851,
-            "support": 34
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 32
           },
           "neg": {
-            "precision": 0.3333,
-            "recall": 1.0,
-            "f1": 0.5,
-            "support": 1
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "support": 2
           },
           "pos": {
-            "precision": 1.0,
-            "recall": 0.6667,
-            "f1": 0.8,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571,
             "support": 3
           }
         },
         "confusion_matrix": [
           [
-            33,
-            1,
+            32,
+            0,
             0
           ],
           [
             0,
             1,
-            0
+            1
           ],
           [
             0,
-            1,
-            2
+            0,
+            3
           ]
         ]
       },
       "wifi": {
-        "macro_f1": 0.5905,
+        "macro_f1": 0.5506,
         "per_label": {
           "none": {
-            "precision": 0.9444,
+            "precision": 0.9706,
             "recall": 1.0,
-            "f1": 0.9714,
-            "support": 34
+            "f1": 0.9851,
+            "support": 33
           },
           "neg": {
             "precision": 0.0,
@@ -106,22 +106,22 @@
             "support": 1
           },
           "pos": {
-            "precision": 1.0,
+            "precision": 0.6667,
             "recall": 0.6667,
-            "f1": 0.8,
+            "f1": 0.6667,
             "support": 3
           }
         },
         "confusion_matrix": [
           [
-            34,
+            33,
             0,
             0
           ],
           [
-            1,
             0,
-            0
+            0,
+            1
           ],
           [
             1,
@@ -131,130 +131,130 @@
         ]
       },
       "harga": {
-        "macro_f1": 0.8414,
+        "macro_f1": 0.9467,
         "per_label": {
           "none": {
-            "precision": 1.0,
-            "recall": 0.9394,
-            "f1": 0.9688,
-            "support": 33
+            "precision": 0.9667,
+            "recall": 1.0,
+            "f1": 0.9831,
+            "support": 29
           },
           "neg": {
-            "precision": 0.8,
-            "recall": 1.0,
-            "f1": 0.8889,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
             "support": 4
           },
           "pos": {
-            "precision": 0.5,
-            "recall": 1.0,
-            "f1": 0.6667,
-            "support": 1
-          }
-        },
-        "confusion_matrix": [
-          [
-            31,
-            1,
-            1
-          ],
-          [
-            0,
-            4,
-            0
-          ],
-          [
-            0,
-            0,
-            1
-          ]
-        ]
-      },
-      "keramaian": {
-        "macro_f1": 0.8115,
-        "per_label": {
-          "none": {
-            "precision": 0.9375,
-            "recall": 1.0,
-            "f1": 0.9677,
-            "support": 30
-          },
-          "neg": {
-            "precision": 0.75,
-            "recall": 0.6,
-            "f1": 0.6667,
-            "support": 5
-          },
-          "pos": {
             "precision": 1.0,
-            "recall": 0.6667,
-            "f1": 0.8,
-            "support": 3
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
           }
         },
         "confusion_matrix": [
           [
-            30,
+            29,
             0,
             0
           ],
           [
-            2,
+            1,
             3,
             0
           ],
           [
             0,
-            1,
-            2
+            0,
+            4
           ]
         ]
       },
-      "parkir": {
-        "macro_f1": 0.6569,
+      "keramaian": {
+        "macro_f1": 0.8722,
         "per_label": {
           "none": {
-            "precision": 1.0,
-            "recall": 0.9429,
-            "f1": 0.9706,
-            "support": 35
+            "precision": 0.9259,
+            "recall": 0.9615,
+            "f1": 0.9434,
+            "support": 26
           },
           "neg": {
-            "precision": 0.3333,
-            "recall": 1.0,
-            "f1": 0.5,
-            "support": 1
+            "precision": 1.0,
+            "recall": 0.8571,
+            "f1": 0.9231,
+            "support": 7
           },
           "pos": {
-            "precision": 0.5,
-            "recall": 0.5,
-            "f1": 0.5,
-            "support": 2
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 4
           }
         },
         "confusion_matrix": [
           [
-            33,
-            1,
+            25,
+            0,
             1
           ],
           [
+            1,
+            6,
+            0
+          ],
+          [
+            1,
             0,
+            3
+          ]
+        ]
+      },
+      "parkir": {
+        "macro_f1": 0.8836,
+        "per_label": {
+          "none": {
+            "precision": 0.9688,
+            "recall": 1.0,
+            "f1": 0.9841,
+            "support": 31
+          },
+          "neg": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667,
+            "support": 2
+          },
+          "pos": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          }
+        },
+        "confusion_matrix": [
+          [
+            31,
+            0,
+            0
+          ],
+          [
+            1,
             1,
             0
           ],
           [
             0,
-            1,
-            1
+            0,
+            4
           ]
         ]
       }
     }
   },
   "query_test": {
-    "macro_f1": 0.9333,
-    "positive_macro_f1": 0.8667,
+    "macro_f1": 0.8568,
+    "positive_macro_f1": 0.6667,
     "negative_macro_f1": 0.8,
     "per_aspect": {
       "colokan": {
@@ -338,12 +338,12 @@
         ]
       },
       "harga": {
-        "macro_f1": 0.8444,
+        "macro_f1": 1.0,
         "per_label": {
           "none": {
-            "precision": 0.8,
+            "precision": 1.0,
             "recall": 1.0,
-            "f1": 0.8889,
+            "f1": 1.0,
             "support": 4
           },
           "neg": {
@@ -354,8 +354,8 @@
           },
           "pos": {
             "precision": 1.0,
-            "recall": 0.6667,
-            "f1": 0.8,
+            "recall": 1.0,
+            "f1": 1.0,
             "support": 3
           }
         },
@@ -371,9 +371,9 @@
             0
           ],
           [
-            1,
             0,
-            2
+            0,
+            3
           ]
         ]
       },
@@ -418,12 +418,12 @@
         ]
       },
       "parkir": {
-        "macro_f1": 1.0,
+        "macro_f1": 0.4615,
         "per_label": {
           "none": {
-            "precision": 1.0,
+            "precision": 0.8571,
             "recall": 1.0,
-            "f1": 1.0,
+            "f1": 0.9231,
             "support": 6
           },
           "neg": {
@@ -433,9 +433,9 @@
             "support": 0
           },
           "pos": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
             "support": 1
           }
         },
@@ -451,9 +451,9 @@
             0
           ],
           [
+            1,
             0,
-            0,
-            1
+            0
           ]
         ]
       }
@@ -461,24 +461,24 @@
   },
   "baselines": {
     "majority": {
-      "macro_f1": 0.3106,
+      "macro_f1": 0.2991,
       "positive_macro_f1": 0.0,
       "negative_macro_f1": 0.0,
       "per_aspect": {
         "colokan": {
-          "macro_f1": 0.3148,
+          "macro_f1": 0.3092,
           "per_label": {
             "none": {
-              "precision": 0.8947,
+              "precision": 0.8649,
               "recall": 1.0,
-              "f1": 0.9444,
-              "support": 34
+              "f1": 0.9275,
+              "support": 32
             },
             "neg": {
               "precision": 0.0,
               "recall": 0.0,
               "f1": 0.0,
-              "support": 1
+              "support": 2
             },
             "pos": {
               "precision": 0.0,
@@ -489,12 +489,12 @@
           },
           "confusion_matrix": [
             [
-              34,
+              32,
               0,
               0
             ],
             [
-              1,
+              2,
               0,
               0
             ],
@@ -506,13 +506,13 @@
           ]
         },
         "wifi": {
-          "macro_f1": 0.3148,
+          "macro_f1": 0.3143,
           "per_label": {
             "none": {
-              "precision": 0.8947,
+              "precision": 0.8919,
               "recall": 1.0,
-              "f1": 0.9444,
-              "support": 34
+              "f1": 0.9429,
+              "support": 33
             },
             "neg": {
               "precision": 0.0,
@@ -525,46 +525,6 @@
               "recall": 0.0,
               "f1": 0.0,
               "support": 3
-            }
-          },
-          "confusion_matrix": [
-            [
-              34,
-              0,
-              0
-            ],
-            [
-              1,
-              0,
-              0
-            ],
-            [
-              3,
-              0,
-              0
-            ]
-          ]
-        },
-        "harga": {
-          "macro_f1": 0.3099,
-          "per_label": {
-            "none": {
-              "precision": 0.8684,
-              "recall": 1.0,
-              "f1": 0.9296,
-              "support": 33
-            },
-            "neg": {
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "support": 4
-            },
-            "pos": {
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "support": 1
             }
           },
           "confusion_matrix": [
@@ -574,47 +534,7 @@
               0
             ],
             [
-              4,
-              0,
-              0
-            ],
-            [
               1,
-              0,
-              0
-            ]
-          ]
-        },
-        "keramaian": {
-          "macro_f1": 0.2941,
-          "per_label": {
-            "none": {
-              "precision": 0.7895,
-              "recall": 1.0,
-              "f1": 0.8824,
-              "support": 30
-            },
-            "neg": {
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "support": 5
-            },
-            "pos": {
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "support": 3
-            }
-          },
-          "confusion_matrix": [
-            [
-              30,
-              0,
-              0
-            ],
-            [
-              5,
               0,
               0
             ],
@@ -625,41 +545,121 @@
             ]
           ]
         },
-        "parkir": {
-          "macro_f1": 0.3196,
+        "harga": {
+          "macro_f1": 0.2929,
           "per_label": {
             "none": {
-              "precision": 0.9211,
+              "precision": 0.7838,
               "recall": 1.0,
-              "f1": 0.9589,
-              "support": 35
+              "f1": 0.8788,
+              "support": 29
             },
             "neg": {
               "precision": 0.0,
               "recall": 0.0,
               "f1": 0.0,
-              "support": 1
+              "support": 4
             },
             "pos": {
               "precision": 0.0,
               "recall": 0.0,
               "f1": 0.0,
-              "support": 2
+              "support": 4
             }
           },
           "confusion_matrix": [
             [
-              35,
+              29,
               0,
               0
             ],
             [
-              1,
+              4,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        },
+        "keramaian": {
+          "macro_f1": 0.2751,
+          "per_label": {
+            "none": {
+              "precision": 0.7027,
+              "recall": 1.0,
+              "f1": 0.8254,
+              "support": 26
+            },
+            "neg": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 7
+            },
+            "pos": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            }
+          },
+          "confusion_matrix": [
+            [
+              26,
+              0,
+              0
+            ],
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ]
+          ]
+        },
+        "parkir": {
+          "macro_f1": 0.3039,
+          "per_label": {
+            "none": {
+              "precision": 0.8378,
+              "recall": 1.0,
+              "f1": 0.9118,
+              "support": 31
+            },
+            "neg": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2
+            },
+            "pos": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            }
+          },
+          "confusion_matrix": [
+            [
+              31,
               0,
               0
             ],
             [
               2,
+              0,
+              0
+            ],
+            [
+              4,
               0,
               0
             ]
@@ -668,29 +668,29 @@
       }
     },
     "tfidf_logreg": {
-      "macro_f1": 0.7347,
-      "positive_macro_f1": 0.6286,
-      "negative_macro_f1": 0.6033,
+      "macro_f1": 0.86,
+      "positive_macro_f1": 0.8921,
+      "negative_macro_f1": 0.6957,
       "per_aspect": {
         "colokan": {
-          "macro_f1": 0.7359,
+          "macro_f1": 0.8413,
           "per_label": {
             "none": {
               "precision": 1.0,
-              "recall": 0.9412,
-              "f1": 0.9697,
-              "support": 34
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 32
             },
             "neg": {
-              "precision": 0.5,
-              "recall": 1.0,
+              "precision": 1.0,
+              "recall": 0.5,
               "f1": 0.6667,
-              "support": 1
+              "support": 2
             },
             "pos": {
-              "precision": 0.5,
-              "recall": 0.6667,
-              "f1": 0.5714,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571,
               "support": 3
             }
           },
@@ -698,52 +698,52 @@
             [
               32,
               0,
-              2
-            ],
-            [
-              0,
-              1,
               0
             ],
             [
               0,
               1,
-              2
+              1
+            ],
+            [
+              0,
+              0,
+              3
             ]
           ]
         },
         "wifi": {
-          "macro_f1": 1.0,
+          "macro_f1": 0.619,
           "per_label": {
             "none": {
               "precision": 1.0,
               "recall": 1.0,
               "f1": 1.0,
-              "support": 34
+              "support": 33
             },
             "neg": {
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
               "support": 1
             },
             "pos": {
-              "precision": 1.0,
+              "precision": 0.75,
               "recall": 1.0,
-              "f1": 1.0,
+              "f1": 0.8571,
               "support": 3
             }
           },
           "confusion_matrix": [
             [
-              34,
+              33,
               0,
               0
             ],
             [
               0,
-              1,
-              0
+              0,
+              1
             ],
             [
               0,
@@ -753,122 +753,122 @@
           ]
         },
         "harga": {
-          "macro_f1": 0.7396,
+          "macro_f1": 0.9153,
           "per_label": {
             "none": {
               "precision": 1.0,
-              "recall": 0.9394,
-              "f1": 0.9688,
-              "support": 33
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 29
             },
             "neg": {
-              "precision": 0.75,
-              "recall": 0.75,
-              "f1": 0.75,
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.8889,
               "support": 4
             },
             "pos": {
-              "precision": 0.3333,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571,
+              "support": 4
+            }
+          },
+          "confusion_matrix": [
+            [
+              29,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "keramaian": {
+          "macro_f1": 0.9245,
+          "per_label": {
+            "none": {
+              "precision": 0.9615,
+              "recall": 0.9615,
+              "f1": 0.9615,
+              "support": 26
+            },
+            "neg": {
+              "precision": 1.0,
+              "recall": 0.8571,
+              "f1": 0.9231,
+              "support": 7
+            },
+            "pos": {
+              "precision": 0.8,
               "recall": 1.0,
-              "f1": 0.5,
-              "support": 1
+              "f1": 0.8889,
+              "support": 4
+            }
+          },
+          "confusion_matrix": [
+            [
+              25,
+              0,
+              1
+            ],
+            [
+              1,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              4
+            ]
+          ]
+        },
+        "parkir": {
+          "macro_f1": 1.0,
+          "per_label": {
+            "none": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 31
+            },
+            "neg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "pos": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
             }
           },
           "confusion_matrix": [
             [
               31,
-              1,
-              1
-            ],
-            [
               0,
-              3,
-              1
-            ],
-            [
-              0,
-              0,
-              1
-            ]
-          ]
-        },
-        "keramaian": {
-          "macro_f1": 0.6892,
-          "per_label": {
-            "none": {
-              "precision": 0.9375,
-              "recall": 1.0,
-              "f1": 0.9677,
-              "support": 30
-            },
-            "neg": {
-              "precision": 0.6,
-              "recall": 0.6,
-              "f1": 0.6,
-              "support": 5
-            },
-            "pos": {
-              "precision": 1.0,
-              "recall": 0.3333,
-              "f1": 0.5,
-              "support": 3
-            }
-          },
-          "confusion_matrix": [
-            [
-              30,
-              0,
-              0
-            ],
-            [
-              2,
-              3,
               0
             ],
             [
               0,
               2,
-              1
-            ]
-          ]
-        },
-        "parkir": {
-          "macro_f1": 0.5089,
-          "per_label": {
-            "none": {
-              "precision": 1.0,
-              "recall": 0.9143,
-              "f1": 0.9552,
-              "support": 35
-            },
-            "neg": {
-              "precision": 0.0,
-              "recall": 0.0,
-              "f1": 0.0,
-              "support": 1
-            },
-            "pos": {
-              "precision": 0.4,
-              "recall": 1.0,
-              "f1": 0.5714,
-              "support": 2
-            }
-          },
-          "confusion_matrix": [
-            [
-              32,
-              1,
-              2
+              0
             ],
             [
               0,
               0,
-              1
-            ],
-            [
-              0,
-              0,
-              2
+              4
             ]
           ]
         }
@@ -879,15 +879,15 @@
     "n_splits": 5,
     "eval_threshold": 0.5,
     "fold_macro_f1": [
-      0.7634,
-      0.6739,
-      0.7701,
-      0.7494,
-      0.8403
+      0.7201,
+      0.6754,
+      0.7804,
+      0.7824,
+      0.7115
     ],
-    "min_macro_f1": 0.6739,
-    "max_macro_f1": 0.8403,
-    "mean_macro_f1": 0.7594
+    "min_macro_f1": 0.6754,
+    "max_macro_f1": 0.7824,
+    "mean_macro_f1": 0.734
   },
   "special_cases": [
     {
@@ -959,10 +959,10 @@
       "predicted": {
         "keramaian": "pos",
         "colokan": "pos",
-        "wifi": "none",
+        "wifi": "pos",
         "harga": "pos"
       },
-      "passed": false
+      "passed": true
     },
     {
       "category": "multi_aspect",
@@ -984,7 +984,57 @@
         "colokan": "pos"
       },
       "predicted": {
-        "colokan": "neg"
+        "colokan": "pos"
+      },
+      "passed": true
+    },
+    {
+      "category": "context",
+      "text": "parkirannya sepi dan wifinya kenceng",
+      "expected": {
+        "parkir": "pos",
+        "wifi": "pos",
+        "keramaian": "none"
+      },
+      "predicted": {
+        "parkir": "pos",
+        "wifi": "pos",
+        "keramaian": "none"
+      },
+      "passed": true
+    },
+    {
+      "category": "context",
+      "text": "halaman parkir kosong melompong jam segini",
+      "expected": {
+        "parkir": "pos",
+        "keramaian": "none"
+      },
+      "predicted": {
+        "parkir": "pos",
+        "keramaian": "none"
+      },
+      "passed": true
+    },
+    {
+      "category": "negation",
+      "text": "jaringan internetnya putus terus waktu rapat daring",
+      "expected": {
+        "wifi": "neg"
+      },
+      "predicted": {
+        "wifi": "neg"
+      },
+      "passed": true
+    },
+    {
+      "category": "negation",
+      "text": "kendaraan roda dua ditaruh di trotoar karena lahannya kecil",
+      "expected": {
+        "parkir": "neg"
+      },
+      "predicted": {
+        "parkir": "none"
       },
       "passed": false
     }
