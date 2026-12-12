@@ -105,7 +105,7 @@ Keramaian positif berarti sepi. Pada kueri, negatif berarti pengguna mencari ram
 | Kueri lebih dari 32 token | Memberi tahu bahwa kueri terlalu panjang dan meminta diringkas; tidak memotong diam-diam |
 | Tidak ada hasil | Menawarkan menghapus filter harga, lalu menandai “kurang cocok” |
 | Skor aspek di bawah ambang (usulan 0,5) | Tetap ditampilkan dengan label “kurang cocok”; ambang diuji sebelum MVP |
-| Ulasan satu aspek kurang dari 3 | Menampilkan “data masih sedikit” |
+| Ulasan satu aspek kurang dari 3 | Kesimpulan tetap ditampilkan mulai dari 1 ulasan, dengan label “belum banyak” (keputusan tech lead, Des 2026) |
 | GPS ditolak | Meminta memilih area dari daftar atau Simulasi; pencarian tidak berhenti |
 | Cuaca gagal dan cache kosong | Risiko 0,5 dan label “cuaca tidak tersedia” |
 | Model gagal dimuat | Tombol aspek tetap berfungsi; kesalahan terlihat |

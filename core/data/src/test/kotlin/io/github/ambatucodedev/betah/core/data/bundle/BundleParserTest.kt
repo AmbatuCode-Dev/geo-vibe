@@ -23,7 +23,8 @@ class BundleParserTest {
         val catalog = BundleParser.parse(TestBundles.shippedBundleText())
 
         assertEquals(listOf("tebet", "rawamangun"), catalog.areas.map { it.id })
-        assertTrue(catalog.places.all { it.isSample })
+        assertEquals(false, catalog.place("skypasta-tebet")?.isSample)
+        assertEquals(true, catalog.place("sample-menteng-tanpa-ulasan")?.isSample)
         assertNull(catalog.place("sample-tutup-permanen"))
     }
 

@@ -1,0 +1,30 @@
+place_id,osm_type,osm_id,name,lat,lon,area,opening_hours,price_min,price_max,price_checked_at,reviews_from,note
+prompt-space-cibubur,,,,,,,,,,,,not found in OpenStreetMap on 2026-12-12
+kopi-nako-rawamangun,,,,,,,,,,,,"closed permanently (team, 2026-12-12)"
+kopi-kenangan-rawamangun,team,,Kopi Kenangan - Ruko Rawamangun,-6.195081,106.891041,rawamangun,24/7,25000,50000,2026-12-12,,"coordinates, hours and price from team"
+fm-rawamangun,team,,FamilyMart Balai Pustaka,-6.196810,106.883004,rawamangun,Mo-Su 07:00-22:00,15000,40000,2026-12-12,,"coordinates, hours and price from team"
+unsocial-ape-coffee-gading-serpong,team,,Unsocial Ape Coffee,-6.256127,106.624564,,Mo-Su 07:00-22:00,50000,75000,2026-12-12,,"coordinates, hours and price from team"
+bento-kopi-jagakarsa,,,,,,,,,,,,not found in OpenStreetMap on 2026-12-12
+108-biji-kopi-jagakarsa,,,,,,,,,,,,not found in OpenStreetMap on 2026-12-12
+bento-and-108-jagakarsa,,,,,,,,,,,,not found in OpenStreetMap on 2026-12-12
+cerita-coffee-abnormal-tebet,,,,,,,,,,,,reviews two cafes together
+warung-abnormal-tebet,,,,,,,,,,,,not found in OpenStreetMap on 2026-12-12
+cerita-coffee-tebet,way,482353610,Cerita COFFEE,-6.229348,106.858211,tebet,Mo-Su 07:00-23:00,25000,50000,2026-12-12,,hours and price from team
+atasnama-kopi-rawamangun,team,,Atasnama Kopi,-6.196941,106.882053,rawamangun,Mo-Th 10:00-22:00; Fr-Su 10:00-24:00,25000,50000,2026-12-12,,"coordinates, hours and price from team"
+starbucks-general,,,,,,,,,,,,shown on the five Starbucks branches below (team decision)
+fm-kopi-nako-rawamangun,,,,,,,,,,,,one answer reviews two places together
+fore-gps-cempaka-putih,team,,Fore Coffee - Green Pramuka Square Mall,-6.189318,106.874508,rawamangun,Mo-Su 10:00-22:00,50000,75000,2026-12-12,,"coordinates, hours and price from team"
+skypasta-tebet,node,14482079535,Sky Pasta,-6.2317993,106.8537071,tebet,"Mo-Th,Sa,Su 10:00-23:00; Fr 13:00-23:00",25000,50000,2026-12-12,,hours and price from team
+dua-coffee-tebet,team,,Dua Coffee @Tebet,-6.237281,106.853733,tebet,"Mo-Th,Su 07:00-22:00; Fr,Sa 07:00-23:00",50000,75000,2026-12-12,,"coordinates, hours and price from team"
+jora-coffee-tebet,team,,Jora (Tebet),-6.237979,106.856968,tebet,"Mo-Th,Su 08:00-22:00; Fr,Sa 08:00-23:00",50000,75000,2026-12-12,,"coordinates, hours and price from team"
+lima-detik-kemang,,,,,,,,,,,,not found in OpenStreetMap on 2026-12-12
+kopi-noha-kemanggisan,,,,,,,,,,,,not found in OpenStreetMap on 2026-12-12
+maju-mapan-condet,,,,,,,,,,,,not found in OpenStreetMap on 2026-12-12
+hause-rooftop-setiabudi,node,4235248347,Hause,-6.20776,106.82843,,"Mo-Th,Su 09:00-24:00; Fr,Sa 09:00-01:00",250000,250000,2026-12-12,,hours and price from team
+jdx-kopi-utan-kayu,team,,JDX Kopi,-6.196847,106.868643,rawamangun,Tu-Sa 08:00-23:00; Su 09:00-23:00; Mo off,25000,50000,2026-12-12,,"coordinates, hours and price from team"
+pndar-depok,team,,Pndar All Day,-6.367509,106.818786,,Mo-Su 06:30-04:00,25000,50000,2026-12-12,,"coordinates, hours and price from team"
+starbucks-pulogadung,team,,Starbucks Coffee (Pulogadung),-6.195035,106.891372,rawamangun,Mo-Su 07:00-23:00,25000,70000,2026-12-12,starbucks-general,"one form answer about Starbucks in general; coordinates, hours and price from team"
+starbucks-balai-pustaka,team,,Starbucks (Balai Pustaka),-6.200536,106.885641,rawamangun,Mo-Su 08:00-21:00,25000,70000,2026-12-12,starbucks-general,"one form answer about Starbucks in general; coordinates, hours and price from team"
+starbucks-tebet-raya,team,,Starbucks Tebet Raya,-6.227751,106.856025,tebet,Mo-Su 06:30-23:00,25000,70000,2026-12-12,starbucks-general,"one form answer about Starbucks in general; coordinates, hours and price from team"
+starbucks-soepomo-tebet,team,,Starbucks Soepomo Tebet,-6.231846,106.845554,tebet,Mo-Su 06:00-21:00,25000,70000,2026-12-12,starbucks-general,"one form answer about Starbucks in general; coordinates, hours and price from team"
+starbucks-kota-kasablanka,team,,Starbucks Kota Kasablanka,-6.222460,106.848300,tebet,Mo-Su 10:00-21:00,25000,70000,2026-12-12,starbucks-general,"one form answer about Starbucks in general; coordinates, hours and price from team"

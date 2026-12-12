@@ -81,7 +81,7 @@ class PlaceCopyTest {
     fun evidenceWithLittleData() {
         val p = place(aspects = mapOf(Aspect.POWER_OUTLET to AspectCount(2, 0)))
         assertEquals(
-            "Colokan: cuma 2 ulasan, belum cukup",
+            "Colokan: 2 dari 2 ulasan positif · belum banyak",
             evidenceLine(p, RequestedAspect.POWER_OUTLET)
         )
     }

@@ -48,8 +48,8 @@ class SearchOutcomeTest {
     }
 
     @Test
-    fun littleDataBelowThreeReviews() {
-        assertTrue(Evidence(matching = 2, total = 2).hasLittleData)
-        assertFalse(Evidence(matching = 2, total = 3).hasLittleData)
+    fun littleDataOnlyWithoutReviews() {
+        assertTrue(Evidence(matching = 0, total = 0).hasLittleData)
+        assertFalse(Evidence(matching = 1, total = 1).hasLittleData)
     }
 }

@@ -22,17 +22,17 @@ fun detailAspectTitle(aspect: Aspect): String = when (aspect) {
 /** "8 dari 10 ulasan bilang gampang dapat colokan", or the little-data copy (PRD 6). */
 fun detailAspectSentence(aspect: Aspect, count: AspectCount): String = when {
     count.total == 0 -> "Belum ada yang bahas"
-    count.hasLittleData -> "Data masih sedikit"
     else -> "${count.positive} dari ${count.total} ulasan bilang ${positiveVerdict(aspect)}"
 }
 
+/** Below this many reviews a verdict is still shown, with the "belum banyak" note. */
+const val FEW_REVIEWS = 3
+
+fun hasFewReviews(total: Int): Boolean = total in 1 until FEW_REVIEWS
+
 /** The note under an aspect with 1–2 reviews; `null` otherwise. */
 fun littleDataNote(count: AspectCount): String? =
-    if (count.total in 1 until AspectCount.MIN_REVIEWS) {
-        "Baru ${count.total} ulasan, belum cukup buat disimpulkan (min. ${AspectCount.MIN_REVIEWS})"
-    } else {
-        null
-    }
+    if (hasFewReviews(count.total)) "Baru ${count.total} ulasan, belum banyak" else null
 
 /**
  * One segment per review, at most [MAX_SEGMENTS]; `true` is positive. Above that the positive

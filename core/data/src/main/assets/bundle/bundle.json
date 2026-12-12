@@ -1,8 +1,18 @@
 {
-  "data_version": "2026.12.04-sample",
+  "data_version": "2026.12.12",
   "areas": [
-    { "id": "tebet", "name": "Tebet", "lat": -6.2262, "lon": 106.8583 },
-    { "id": "rawamangun", "name": "Rawamangun", "lat": -6.1937, "lon": 106.8885 }
+    {
+      "id": "tebet",
+      "name": "Tebet",
+      "lat": -6.2262,
+      "lon": 106.8583
+    },
+    {
+      "id": "rawamangun",
+      "name": "Rawamangun",
+      "lat": -6.1937,
+      "lon": 106.8885
+    }
   ],
   "holidays": [
     "2026-01-01",
@@ -26,297 +36,2646 @@
   ],
   "places": [
     {
-      "id": "sample-kopi-senja",
-      "name": "Kopi Senja Tebet",
-      "area": "tebet",
-      "lat": -6.2291,
-      "lon": 106.8551,
-      "price_min": 25000,
-      "price_max": 40000,
-      "price_checked_at": "2026-11-20",
-      "opening_hours": "Mo-Su 08:00-22:00",
-      "is_sample": true,
-      "source": "synthetic",
-      "reviews": [
-        { "id": "senja-1", "created_at": "2026-11-18", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Colokan ada di tiap meja, jadi aman buat nugas lama.", "labels": { "colokan": "pos" } },
-          { "text": "Suasananya sepi, enak buat fokus.", "labels": { "keramaian": "pos" } }
-        ] },
-        { "id": "senja-2", "created_at": "2026-11-10", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Wifi kenceng, meeting online lancar.", "labels": { "wifi": "pos" } }
-        ] },
-        { "id": "senja-3", "created_at": "2026-11-02", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Harganya agak mahal buat ukuran mahasiswa.", "labels": { "harga": "neg" } },
-          { "text": "Parkir motor cuma muat sedikit.", "labels": { "parkir": "neg" } }
-        ] },
-        { "id": "senja-4", "created_at": "2026-10-28", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Tenang banget kalau pagi, colokannya juga banyak.", "labels": { "keramaian": "pos", "colokan": "pos" } }
-        ] },
-        { "id": "senja-5", "created_at": "2026-10-20", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Sore agak rame sama yang nongkrong.", "labels": { "keramaian": "neg" } },
-          { "text": "Wifi stabil walau rame.", "labels": { "wifi": "pos" } }
-        ] },
-        { "id": "senja-6", "created_at": "2026-10-12", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Colokan di pojok dekat jendela suka rebutan.", "labels": { "colokan": "neg" } },
-          { "text": "Kopi susunya harga pas.", "labels": { "harga": "pos" } }
-        ] }
-      ]
-    },
-    {
-      "id": "sample-ruang-lapan",
-      "name": "Ruang Kerja Lapan",
-      "area": "tebet",
-      "lat": -6.2210,
-      "lon": 106.8622,
-      "price_min": 35000,
-      "price_max": 60000,
-      "price_checked_at": "2026-11-18",
-      "opening_hours": "Mo-Fr 07:00-21:00; Sa 09:00-17:00; Su off",
-      "is_sample": true,
-      "source": "synthetic",
-      "reviews": [
-        { "id": "lapan-1", "created_at": "2026-11-21", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Wifi paling kenceng di Tebet, upload file gede nggak masalah.", "labels": { "wifi": "pos" } }
-        ] },
-        { "id": "lapan-2", "created_at": "2026-11-15", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Colokan banyak dan ada di bawah meja.", "labels": { "colokan": "pos" } },
-          { "text": "Kemahalan sih untuk segelas es kopi.", "labels": { "harga": "neg" } }
-        ] },
-        { "id": "lapan-3", "created_at": "2026-11-08", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Parkir mobil luas, ada satpam juga.", "labels": { "parkir": "pos" } },
-          { "text": "Ruangannya kondusif, orang-orang pada kerja.", "labels": { "keramaian": "pos" } }
-        ] },
-        { "id": "lapan-4", "created_at": "2026-10-30", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Wifi stabil buat meeting seharian.", "labels": { "wifi": "pos" } },
-          { "text": "Harga menu lumayan mahal.", "labels": { "harga": "neg" } }
-        ] },
-        { "id": "lapan-5", "created_at": "2026-10-22", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Pas jam makan siang jadi berisik karena banyak yang telepon.", "labels": { "keramaian": "neg" } },
-          { "text": "Parkir motor gampang.", "labels": { "parkir": "pos" } }
-        ] },
-        { "id": "lapan-6", "created_at": "2026-10-14", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Colokannya lumayan, cuma kadang rebutan pas sore.", "labels": { "colokan": "neg" } }
-        ] }
-      ]
-    },
-    {
-      "id": "sample-warung-ramean",
-      "name": "Warung Kopi Ramean",
-      "area": "tebet",
-      "lat": -6.2335,
-      "lon": 106.8507,
-      "price_min": 10000,
-      "price_max": 25000,
-      "price_checked_at": "2026-11-20",
-      "opening_hours": "Mo-Su 16:00-02:00",
-      "is_sample": true,
-      "source": "synthetic",
-      "reviews": [
-        { "id": "ramean-1", "created_at": "2026-11-22", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Rame banget kalau malam minggu, seru buat nongkrong.", "labels": { "keramaian": "neg" } },
-          { "text": "Harganya murah meriah.", "labels": { "harga": "pos" } }
-        ] },
-        { "id": "ramean-2", "created_at": "2026-11-14", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Parkir motor luas, gampang keluar masuk.", "labels": { "parkir": "pos" } }
-        ] },
-        { "id": "ramean-3", "created_at": "2026-11-06", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Colokan cuma dua, harus bawa powerbank.", "labels": { "colokan": "neg" } },
-          { "text": "Musiknya kenceng dan rame, bukan buat nugas.", "labels": { "keramaian": "neg" } }
-        ] },
-        { "id": "ramean-4", "created_at": "2026-10-29", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Wifi sering putus kalau lagi penuh.", "labels": { "wifi": "neg", "keramaian": "neg" } }
-        ] },
-        { "id": "ramean-5", "created_at": "2026-10-18", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Harga ramah kantong, porsinya banyak.", "labels": { "harga": "pos" } },
-          { "text": "Parkiran luas jadi nggak bingung.", "labels": { "parkir": "pos" } }
-        ] }
-      ]
-    },
-    {
-      "id": "sample-teras-hijau",
-      "name": "Teras Hijau",
-      "area": "tebet",
-      "lat": -6.2238,
-      "lon": 106.8540,
-      "price_min": 20000,
-      "price_max": 35000,
-      "price_checked_at": "2026-10-30",
-      "is_sample": true,
-      "source": "synthetic",
-      "reviews": [
-        { "id": "teras-1", "created_at": "2026-11-12", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Banyak tanaman dan sepi, cocok buat baca.", "labels": { "keramaian": "pos" } }
-        ] },
-        { "id": "teras-2", "created_at": "2026-11-01", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Colokan jarang, cuma di dalam ruangan.", "labels": { "colokan": "neg" } },
-          { "text": "Wifi lumayan buat browsing.", "labels": { "wifi": "pos" } }
-        ] },
-        { "id": "teras-3", "created_at": "2026-10-19", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Parkir di pinggir jalan, agak susah.", "labels": { "parkir": "neg" } },
-          { "text": "Harga standar, nggak mahal.", "labels": { "harga": "pos" } }
-        ] }
-      ]
-    },
-    {
-      "id": "sample-kedai-pojok",
-      "name": "Kedai Pojok 24",
-      "area": "tebet",
-      "lat": -6.2305,
-      "lon": 106.8640,
-      "price_min": 15000,
-      "price_max": 30000,
-      "price_checked_at": "2026-11-16",
+      "id": "kopi-kenangan-rawamangun",
+      "name": "Kopi Kenangan - Ruko Rawamangun",
+      "lat": -6.195081,
+      "lon": 106.891041,
+      "is_sample": false,
+      "source": "team",
+      "area": "rawamangun",
       "opening_hours": "24/7",
-      "is_sample": true,
-      "source": "synthetic",
+      "price_min": 25000,
+      "price_max": 50000,
+      "price_checked_at": "2026-12-12",
       "reviews": [
-        { "id": "pojok-1", "created_at": "2026-11-19", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Buka 24 jam dan colokannya banyak, penyelamat deadline.", "labels": { "colokan": "pos" } }
-        ] },
-        { "id": "pojok-2", "created_at": "2026-11-09", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Wifi putus-putus lewat tengah malam.", "labels": { "wifi": "neg" } },
-          { "text": "Jam dua pagi masih sepi dan tenang.", "labels": { "keramaian": "pos" } }
-        ] },
-        { "id": "pojok-3", "created_at": "2026-10-31", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Indomie-nya murah, harga mahasiswa.", "labels": { "harga": "pos" } },
-          { "text": "Colokan tiap meja ada.", "labels": { "colokan": "pos" } }
-        ] },
-        { "id": "pojok-4", "created_at": "2026-10-21", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Malam minggu rame anak motor.", "labels": { "keramaian": "neg" } },
-          { "text": "Parkir motor gratis dan luas.", "labels": { "parkir": "pos" } }
-        ] },
-        { "id": "pojok-5", "created_at": "2026-10-10", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Wifi lemot kalau pengunjung banyak.", "labels": { "wifi": "neg" } }
-        ] }
+        {
+          "id": "gf_0012",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "colokan hampir di setiap meja",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0013",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "okelah",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0014",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "rame banget klo udah sore",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0015",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "masih ramah",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0016",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "luas bisa banyak kalo motor",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0017",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "24 jam",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0018",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Banyak, tiap meja ada.",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0019",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Cuman krna itu 1 tmpt kebagi 3 f&b jd bangkunya dikit",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0020",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Biasa aj si ga bisa tau kencengnya sbrp krna dipake buat buka sosmed aja",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0021",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Rame si jujur apalagi bangkunya dikit ga kayak kopken pd umumnya",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0022",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Se normalnya kopken si, ramah di kantong mahasiswa kok",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0023",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Oke si ad tukang parkirnya klo g salah..",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0024",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "lumayan sepi wktu itu siang²",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0025",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Jujur ini cenderung sempit dan kecil dibanding kopken pd umumnya...",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0026",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "cmn selantai",
+              "labels": {}
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "sample-baca-kopi",
-      "name": "Baca Kopi Rawamangun",
+      "id": "fm-rawamangun",
+      "name": "FamilyMart Balai Pustaka",
+      "lat": -6.19681,
+      "lon": 106.883004,
+      "is_sample": false,
+      "source": "team",
       "area": "rawamangun",
-      "lat": -6.1950,
-      "lon": 106.8870,
-      "price_min": 18000,
-      "price_max": 30000,
-      "price_checked_at": "2026-11-25",
-      "opening_hours": "Mo-Su 09:00-23:00",
-      "is_sample": true,
-      "source": "synthetic",
-      "reviews": [
-        { "id": "baca-1", "created_at": "2026-11-24", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Sepi dan banyak rak buku, betah berjam-jam.", "labels": { "keramaian": "pos" } },
-          { "text": "Harga mahasiswa banget.", "labels": { "harga": "pos" } }
-        ] },
-        { "id": "baca-2", "created_at": "2026-11-17", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Colokan ada di setiap meja panjang.", "labels": { "colokan": "pos" } }
-        ] },
-        { "id": "baca-3", "created_at": "2026-11-05", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Parkirnya sempit, motor harus antre.", "labels": { "parkir": "neg" } },
-          { "text": "Wifi cukup buat zoom.", "labels": { "wifi": "pos" } }
-        ] },
-        { "id": "baca-4", "created_at": "2026-10-27", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Tenang, cocok buat skripsian.", "labels": { "keramaian": "pos" } },
-          { "text": "Colokannya banyak.", "labels": { "colokan": "pos" } }
-        ] },
-        { "id": "baca-5", "created_at": "2026-10-16", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Parkir mahal untuk ukuran kafe kecil.", "labels": { "parkir": "neg" } }
-        ] },
-        { "id": "baca-6", "created_at": "2026-10-08", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Kopinya enak dan harganya pas.", "labels": { "harga": "pos" } },
-          { "text": "Hening, cuma suara mesin kopi.", "labels": { "keramaian": "pos" } }
-        ] }
-      ]
-    },
-    {
-      "id": "sample-loteng-nugas",
-      "name": "Loteng Nugas",
-      "area": "rawamangun",
-      "lat": -6.1925,
-      "lon": 106.8905,
-      "price_min": 22000,
-      "price_max": 35000,
-      "price_checked_at": "2026-11-12",
-      "opening_hours": "Mo-Sa 10:00-22:00; Su off",
-      "is_sample": true,
-      "source": "synthetic",
-      "reviews": [
-        { "id": "loteng-1", "created_at": "2026-11-23", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Wifi kenceng banget, download cepat.", "labels": { "wifi": "pos" } },
-          { "text": "Colokan di tiap meja.", "labels": { "colokan": "pos" } }
-        ] },
-        { "id": "loteng-2", "created_at": "2026-11-13", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Weekend rame mahasiswa kerja kelompok.", "labels": { "keramaian": "neg" } }
-        ] },
-        { "id": "loteng-3", "created_at": "2026-11-03", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Harga minumannya masih wajar.", "labels": { "harga": "pos" } },
-          { "text": "Parkir motor muat banyak.", "labels": { "parkir": "pos" } }
-        ] },
-        { "id": "loteng-4", "created_at": "2026-10-24", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Hari kerja sepi, enak buat fokus.", "labels": { "keramaian": "pos" } },
-          { "text": "Wifi stabil seharian.", "labels": { "wifi": "pos" } }
-        ] },
-        { "id": "loteng-5", "created_at": "2026-10-11", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Colokannya banyak, nggak perlu rebutan.", "labels": { "colokan": "pos" } }
-        ] }
-      ]
-    },
-    {
-      "id": "sample-angkringan-pemuda",
-      "name": "Angkringan Pemuda",
-      "area": "rawamangun",
-      "lat": -6.1968,
-      "lon": 106.8862,
-      "price_min": 8000,
-      "price_max": 20000,
-      "price_checked_at": "2026-11-20",
-      "opening_hours": "Mo-Su 17:00-01:00",
-      "is_sample": true,
-      "source": "synthetic",
-      "reviews": [
-        { "id": "angkringan-1", "created_at": "2026-11-21", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Rame dan seru, cocok buat ngobrol sampai malam.", "labels": { "keramaian": "neg" } },
-          { "text": "Murah banget, sepuluh ribu udah kenyang.", "labels": { "harga": "pos" } }
-        ] },
-        { "id": "angkringan-2", "created_at": "2026-11-11", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Nggak ada wifi sama sekali.", "labels": { "wifi": "neg" } },
-          { "text": "Parkir luas di lapangan sebelah.", "labels": { "parkir": "pos" } }
-        ] },
-        { "id": "angkringan-3", "created_at": "2026-10-30", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Rame banget pas ada nobar bola.", "labels": { "keramaian": "neg" } }
-        ] },
-        { "id": "angkringan-4", "created_at": "2026-10-15", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Colokan nggak ada, jangan bawa laptop.", "labels": { "colokan": "neg" } },
-          { "text": "Harga pas buat nongkrong rame-rame.", "labels": { "harga": "pos" } }
-        ] }
-      ]
-    },
-    {
-      "id": "sample-kopi-kampus",
-      "name": "Kopi Kampus",
-      "area": "rawamangun",
-      "lat": -6.1912,
-      "lon": 106.8860,
+      "opening_hours": "Mo-Su 07:00-22:00",
       "price_min": 15000,
-      "price_max": 28000,
-      "price_checked_at": "2026-09-30",
-      "opening_hours": "Mo-Fr 07:00-20:00; Sa,Su 09:00-18:00",
-      "is_sample": true,
-      "source": "synthetic",
+      "price_max": 40000,
+      "price_checked_at": "2026-12-12",
       "reviews": [
-        { "id": "kampus-1", "created_at": "2026-11-06", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Dekat kampus, harga mahasiswa.", "labels": { "harga": "pos" } }
-        ] },
-        { "id": "kampus-2", "created_at": "2026-10-25", "source": "synthetic", "license": "team-synthetic", "synthetic": true, "sentences": [
-          { "text": "Siang rame banget, susah dapat kursi.", "labels": { "keramaian": "neg" } },
-          { "text": "Colokan sedikit.", "labels": { "colokan": "neg" } }
-        ] }
+        {
+          "id": "gf_0027",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Gak tau, karena abis beli langsung pulang gak nongkrong dulu tapi keanya lumayan rame",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0028",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Aman harganya gak terlalu mahal",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0029",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Ada lahan parkir nya jadi ya bisa",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0080",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "di FM pada siang dan malam selalu rame",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0081",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "untuk FM sudah sangat terjangkau.",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0128",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "colokan ada tetapi tidak per meja.",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0129",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "stabil buat nugas.",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0130",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "malam ramai.",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0131",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "minuman ramah dikantong.",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0132",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "parkir tersedia untuk motor maupun mobil.",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0133",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "sangat dekat dari kampus, bisa jalan kaki.",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0143",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "ada beberapa",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0144",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "wifinya lumayan oke",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0145",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "ramenya mulai pas malam",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0146",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "siangnya masih longgar paling anak sekolah doang",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0147",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "masih ramah di kantong",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0148",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "parkirnya lumayan",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0154",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "ada beberapa",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0155",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "wifinya lumayan lah, not bad",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0156",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "selalu ramai, saya jarang lihat sepi soalnya mungkin karna areanya sangat strategis",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0157",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Masih ramah di kantong pelajar, makanan paling murah kisaran 15k+ an, kalau minum untuk mineral kayaknya 2-3k dan minuma seperti kopi dll itu start from 16k an",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0158",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Parkirnya di area FMnya, dan gampang aja kok karna ada tukang parkirnya yang ngebenerin kalo misal kepenuhan",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0159",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Dekat dari kampus UNJ jadi cukup strategis juga tempatnya",
+              "labels": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsocial-ape-coffee-gading-serpong",
+      "name": "Unsocial Ape Coffee",
+      "lat": -6.256127,
+      "lon": 106.624564,
+      "is_sample": false,
+      "source": "team",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "price_min": 50000,
+      "price_max": 75000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0030",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Colokan tersedia cukup memadai di area meja dan bilik kerja (cubicle) sehingga aman dipakai nugas atau WFC berjam-jam.",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0031",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Koneksi Wi-Fi tergolong stabil dan lancar untuk kerja maupun belajar di area dalam ruangan ber-AC.",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0032",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Suasananya sangat tenang dan kondusif buat fokus karena mengusung konsep kafe kerja yang minim distraksi.",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0033",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Saat jam makan siang pengunjungnya agak lebih ramai, tetapi tetap tenang dan tidak cocok untuk meeting yang perlu bicara keras.",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0034",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Harga kopi dan minumannya masih ramah di kantong untuk ukuran kafe WFC, meski pilihan makanannya lebih terbatas ke pastry atau camilan ringan.",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0035",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Area parkir di kawasan ruko cukup luas dan gratis, sehingga parkir motor maupun mobil terbilang gampang.",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0036",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Buka setiap hari pukul 07.00–22.00 WIB, punya meja bilik individu untuk kerja fokus, dan area lantai 2 lebih tenang.",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0037",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Saran ke sana weekday terutama di pagi hari",
+              "labels": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cerita-coffee-tebet",
+      "name": "Cerita COFFEE",
+      "lat": -6.229348,
+      "lon": 106.858211,
+      "is_sample": false,
+      "source": "osm:way/482353610",
+      "area": "tebet",
+      "opening_hours": "Mo-Su 07:00-23:00",
+      "price_min": 25000,
+      "price_max": 50000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0053",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Sedangkan untuk Cerita Coffee, kopi yang saya pesan rasanya seperti kopi restoran pada umumnya (kopi agak lebih berasa dari gula), namun terlalu mahal untuk harga yang lebih mahal dari makanannya seperti nasi goreng yang menurut saya standar restoran/rumah makan bintang 2 - 3.",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atasnama-kopi-rawamangun",
+      "name": "Atasnama Kopi",
+      "lat": -6.196941,
+      "lon": 106.882053,
+      "is_sample": false,
+      "source": "team",
+      "area": "rawamangun",
+      "opening_hours": "Mo-Th 10:00-22:00; Fr-Su 10:00-24:00",
+      "price_min": 25000,
+      "price_max": 50000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0054",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "colokannya lbh banyak di indoor drpd outdoornya",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0055",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "wifi sedeng, kalo buat nugas masi aman",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0056",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "ga yg rame bgt",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0057",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "tp suka penuh apalagi indoornya",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0058",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "masi lumayan terjangkau untuk kalangan mahasiswa",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0059",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "parkir ga yg terlalu luas tp ga sempit juga",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0060",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "jarak dr kampus lumayan deket kalo jalan kaki, minumannya jg enak² banget apalagi yg fresh milk with brown sugar",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0073",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "banyak",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0074",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "mantap",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0075",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "lumayan rame",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0076",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "lumayan ramah",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0077",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "oke bgt",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0078",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Mayan Deket dari kampus",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0166",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "di atasnama kopi sendiri colokannya gampang ga rebutan karena per mejanya udah ada colokannya masing2",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0167",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "tapi kalo yang outdoornya emang masih terbatas buat colokan",
+              "labels": {
+                "colokan": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0168",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "untuk wifinya lumayan stabil lah kalo kebutuhan nugas doang",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0169",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Suasananya kebetulan waktu itu kesana jam 8 malem dan masih tergolong tenang ga yang rame banget tapi ada aja orang yang dateng gitu",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0170",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Buat harganya yaa standard cafe lah, tapi kalo mau kopi yang under 20k itu dia gada di menu, waktu itu dari mulut ke mulut tapi gatau ya sekarang masih ada atau ngga",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0171",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "buat parkiran dibilang luas sih ngga ya, kayanya kalo bawa mobil bakal susah nyari parkirnya",
+              "labels": {
+                "parkir": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0172",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "tapi kalo motor gampang kok buat parkir",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fore-gps-cempaka-putih",
+      "name": "Fore Coffee - Green Pramuka Square Mall",
+      "lat": -6.189318,
+      "lon": 106.874508,
+      "is_sample": false,
+      "source": "team",
+      "area": "rawamangun",
+      "opening_hours": "Mo-Su 10:00-22:00",
+      "price_min": 50000,
+      "price_max": 75000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0085",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "colokan lumayan banyak namun ga per meja",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0086",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "wifi lumayan kenceng",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0087",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "sore ga terlalu rame",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0088",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "agak mahal buat nugas rutin",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0089",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "deket dari kampus",
+              "labels": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skypasta-tebet",
+      "name": "Sky Pasta",
+      "lat": -6.2317993,
+      "lon": 106.8537071,
+      "is_sample": false,
+      "source": "osm:node/14482079535",
+      "area": "tebet",
+      "opening_hours": "Mo-Th,Sa,Su 10:00-23:00; Fr 13:00-23:00",
+      "price_min": 25000,
+      "price_max": 50000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0090",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "colokan di dalam ada tapi di pinggir pinggir bukan di tengah",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0091",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "wifi stabil",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0092",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "pas siang cukup rame",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0093",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "kalau udah sore biasanya penuh terus",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0094",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "harga minuman masih ramah di kantong tapi lebih cocok untuk hang out seperti makan",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0095",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "parkirnya kecil di depan resto nya, terbatas untuk mobil",
+              "labels": {
+                "parkir": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0096",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "disarankan reservasi karena kalo ga reservasi sudah dapetnya",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0160",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "colokan ada di pinggiran sih",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0161",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "wifi stabil",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0162",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "cukup ramai kadang sampe penuh",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0163",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Jujurly ga affordable buat kantong mahasiswa tpi worth it lah, buat minumnya aja misal kopi gitu harganya start from 30k sedangkan pastanya sendiri start from 40k an",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0164",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "di luar sih dan sangat ramai (kan ada outdoor tuh, masih kesanaan dari outdoor kayaknya biar ga ganggu estetika), tapi harga parkirnya di patok 3k jadi cukup mahal sih",
+              "labels": {
+                "parkir": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0165",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Estetik dan Saya suka carbonara nya",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0180",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "di SkyPasta colokannya masih belom kesebar rata, paling yang dapet cuma yang meja pinggiran deket tembok aja",
+              "labels": {
+                "colokan": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0181",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "untuk wifi sendiri gw belom coba jadi gabisa ngomong banyak",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0182",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "untuk suasana di malem pasti rame banget sampe harus reservasi",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0183",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "tempat masuk tiktok kan jadinya ya banyak manusia fomo lah",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0184",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "buat harganya cukup pricey tapi mengingat tempat yang seperti itu, menurut gw masih masuk akal untuk harganya ya meskipun masih mahal ya apalagi buat kantong mahasiswa",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0185",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "buat parkiran cukup banget untuk motor kok",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dua-coffee-tebet",
+      "name": "Dua Coffee @Tebet",
+      "lat": -6.237281,
+      "lon": 106.853733,
+      "is_sample": false,
+      "source": "team",
+      "area": "tebet",
+      "opening_hours": "Mo-Th,Su 07:00-22:00; Fr,Sa 07:00-23:00",
+      "price_min": 50000,
+      "price_max": 75000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0097",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "colokan banyak",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0098",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "wi fi nya kenceng dan stabil buat nugas",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0099",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "kalau sore lumayan rame",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0100",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "harganya ngga ramah di kantong mahasiswa",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0101",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "parkirnya luas, punya parkiran sendiri yang cukup luas",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0138",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Colokan banyak di tiap meja, tapi hanya 1 jika datang beramai-ramai akan rebutan",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0139",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Lumayan, tapi tidak terlalu stabil dan rebutan/suka ke kick dari koneksi Wi-Fi nya",
+              "labels": {
+                "wifi": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0140",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Ramai dari awal jam buka sampai tutup",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0141",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Harganya lumayan mahal untuk sekedar nongkrong biasa/tugas",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0142",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Parkirnya lumayan luas dan bisa cukup untuk menampung motor dan mobil yang banyak",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0149",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Ada dan cukup banyak",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0150",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Kencang",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0151",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Rame",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0152",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Cukup mahal tapi worth it",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0153",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Luas",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jora-coffee-tebet",
+      "name": "Jora (Tebet)",
+      "lat": -6.237979,
+      "lon": 106.856968,
+      "is_sample": false,
+      "source": "team",
+      "area": "tebet",
+      "opening_hours": "Mo-Th,Su 08:00-22:00; Fr,Sa 08:00-23:00",
+      "price_min": 50000,
+      "price_max": 75000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0102",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "colokannya banyak",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0103",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "wi fi kenceng dan stabil buat nugas",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0104",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "tempat nya sore ke malem udah mulai rame",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0105",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "siang masih sepi, lumayan comfy untuk wfc / nugas",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0106",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Harganya cukup ramah di kantong",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0107",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "tapi lama lama terasa mahal",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0108",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "parkirnya ada di tempatnya tapi lumayan padet",
+              "labels": {
+                "parkir": "neg"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hause-rooftop-setiabudi",
+      "name": "Hause",
+      "lat": -6.20776,
+      "lon": 106.82843,
+      "is_sample": false,
+      "source": "osm:node/4235248347",
+      "opening_hours": "Mo-Th,Su 09:00-24:00; Fr,Sa 09:00-01:00",
+      "price_min": 250000,
+      "price_max": 250000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0134",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Bagus ko",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0135",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Rame tapi ga yang ganggu or overcrowded aih",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0136",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Pricey sih buat nugas rutin",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0137",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "Aman parkir",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jdx-kopi-utan-kayu",
+      "name": "JDX Kopi",
+      "lat": -6.196847,
+      "lon": 106.868643,
+      "is_sample": false,
+      "source": "team",
+      "area": "rawamangun",
+      "opening_hours": "Tu-Sa 08:00-23:00; Su 09:00-23:00; Mo off",
+      "price_min": 25000,
+      "price_max": 50000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0173",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "di JDX Kopi untuk colokan menurut gw masih nyusahin sih karna bukan yang di tiap meja ada",
+              "labels": {
+                "colokan": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0174",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "colokannya di area tertentu dan agak jauh dari meja",
+              "labels": {
+                "colokan": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0175",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "buat wifi tergolong normal lah",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0176",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "buat suasana pas siang si tiap lewat sepi ya",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0177",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "kalo malem kadang rame bgt orang orang nongki",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0178",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "buat harganya masih enak bgt di kantong pelajar karna dia kebanyakan under 25k harganya, apalagi minumannya juga masih range 10-20k aja",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0179",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "parkirannya buat motor aman banget dia masih lega",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pndar-depok",
+      "name": "Pndar All Day",
+      "lat": -6.367509,
+      "lon": 106.818786,
+      "is_sample": false,
+      "source": "team",
+      "opening_hours": "Mo-Su 06:30-04:00",
+      "price_min": 25000,
+      "price_max": 50000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0186",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "banyak, di setiap meja ada",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0187",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "kenceng banget buat nugas",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0188",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "rame karena cafe baru dan sering dipake untuk belajar.",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0189",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "terlebih suka waiting list kalo pekan kuis, uts dan uas",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0190",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "kopi ramah, makanan besar jg aman krn enak",
+              "labels": {
+                "harga": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0191",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "ga yang luas bgt tapi cukup",
+              "labels": {
+                "parkir": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0192",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "jam buka flexibel 24 jam jadi nyaman bgt buat nugas.",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0193",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "jarak dari gerbang kampus gaada 300m, makanannya enak enak, enak buat nginep dan fokus belajar krn isinya cuma orang belajar.",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starbucks-pulogadung",
+      "name": "Starbucks Coffee (Pulogadung)",
+      "lat": -6.195035,
+      "lon": 106.891372,
+      "is_sample": false,
+      "source": "team",
+      "area": "rawamangun",
+      "opening_hours": "Mo-Su 07:00-23:00",
+      "price_min": 25000,
+      "price_max": 70000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0061@starbucks-pulogadung",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "hampir setiap meja ada",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0062@starbucks-pulogadung",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "kenceng banget",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0063@starbucks-pulogadung",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "rame tapi tentram",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0064@starbucks-pulogadung",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "mahal tapi banyak promo",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0065@starbucks-pulogadung",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "biasa aja depan toko",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0066@starbucks-pulogadung",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "ruangannya kedap suara jadi ga brisik",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starbucks-balai-pustaka",
+      "name": "Starbucks (Balai Pustaka)",
+      "lat": -6.200536,
+      "lon": 106.885641,
+      "is_sample": false,
+      "source": "team",
+      "area": "rawamangun",
+      "opening_hours": "Mo-Su 08:00-21:00",
+      "price_min": 25000,
+      "price_max": 70000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0061@starbucks-balai-pustaka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "hampir setiap meja ada",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0062@starbucks-balai-pustaka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "kenceng banget",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0063@starbucks-balai-pustaka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "rame tapi tentram",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0064@starbucks-balai-pustaka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "mahal tapi banyak promo",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0065@starbucks-balai-pustaka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "biasa aja depan toko",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0066@starbucks-balai-pustaka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "ruangannya kedap suara jadi ga brisik",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starbucks-tebet-raya",
+      "name": "Starbucks Tebet Raya",
+      "lat": -6.227751,
+      "lon": 106.856025,
+      "is_sample": false,
+      "source": "team",
+      "area": "tebet",
+      "opening_hours": "Mo-Su 06:30-23:00",
+      "price_min": 25000,
+      "price_max": 70000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0061@starbucks-tebet-raya",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "hampir setiap meja ada",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0062@starbucks-tebet-raya",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "kenceng banget",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0063@starbucks-tebet-raya",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "rame tapi tentram",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0064@starbucks-tebet-raya",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "mahal tapi banyak promo",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0065@starbucks-tebet-raya",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "biasa aja depan toko",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0066@starbucks-tebet-raya",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "ruangannya kedap suara jadi ga brisik",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starbucks-soepomo-tebet",
+      "name": "Starbucks Soepomo Tebet",
+      "lat": -6.231846,
+      "lon": 106.845554,
+      "is_sample": false,
+      "source": "team",
+      "area": "tebet",
+      "opening_hours": "Mo-Su 06:00-21:00",
+      "price_min": 25000,
+      "price_max": 70000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0061@starbucks-soepomo-tebet",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "hampir setiap meja ada",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0062@starbucks-soepomo-tebet",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "kenceng banget",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0063@starbucks-soepomo-tebet",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "rame tapi tentram",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0064@starbucks-soepomo-tebet",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "mahal tapi banyak promo",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0065@starbucks-soepomo-tebet",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "biasa aja depan toko",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0066@starbucks-soepomo-tebet",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "ruangannya kedap suara jadi ga brisik",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starbucks-kota-kasablanka",
+      "name": "Starbucks Kota Kasablanka",
+      "lat": -6.22246,
+      "lon": 106.8483,
+      "is_sample": false,
+      "source": "team",
+      "area": "tebet",
+      "opening_hours": "Mo-Su 10:00-21:00",
+      "price_min": 25000,
+      "price_max": 70000,
+      "price_checked_at": "2026-12-12",
+      "reviews": [
+        {
+          "id": "gf_0061@starbucks-kota-kasablanka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "hampir setiap meja ada",
+              "labels": {
+                "colokan": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0062@starbucks-kota-kasablanka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "kenceng banget",
+              "labels": {
+                "wifi": "pos"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0063@starbucks-kota-kasablanka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "rame tapi tentram",
+              "labels": {
+                "keramaian": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0064@starbucks-kota-kasablanka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "mahal tapi banyak promo",
+              "labels": {
+                "harga": "neg"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gf_0065@starbucks-kota-kasablanka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "biasa aja depan toko",
+              "labels": {}
+            }
+          ]
+        },
+        {
+          "id": "gf_0066@starbucks-kota-kasablanka",
+          "created_at": "2026-12-09",
+          "source": "friend_form",
+          "license": "friend-consented",
+          "synthetic": false,
+          "sentences": [
+            {
+              "text": "ruangannya kedap suara jadi ga brisik",
+              "labels": {
+                "keramaian": "pos"
+              }
+            }
+          ]
+        }
       ]
     },
     {
       "id": "sample-menteng-tanpa-ulasan",
       "name": "Kafe Taman Menteng",
-      "lat": -6.1960,
-      "lon": 106.8320,
+      "lat": -6.196,
+      "lon": 106.832,
       "opening_hours": "Mo-Su 10:00-22:00",
       "is_sample": true,
       "source": "synthetic"
@@ -333,8 +2692,8 @@
       "id": "sample-tutup-permanen",
       "name": "Kopi Lama Tebet",
       "area": "tebet",
-      "lat": -6.2270,
-      "lon": 106.8570,
+      "lat": -6.227,
+      "lon": 106.857,
       "status": "closed_permanently",
       "is_sample": true,
       "source": "synthetic"

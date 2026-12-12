@@ -44,11 +44,17 @@ class DetailCopyTest {
 
     @Test
     fun littleData() {
-        assertEquals("Data masih sedikit", detailAspectSentence(Aspect.PARKING, AspectCount(1, 1)))
         assertEquals(
-            "Baru 2 ulasan, belum cukup buat disimpulkan (min. 3)",
-            littleDataNote(AspectCount(1, 1))
+            "1 dari 2 ulasan bilang gampang parkir",
+            detailAspectSentence(Aspect.PARKING, AspectCount(1, 1))
         )
+        assertEquals(
+            "1 dari 1 ulasan bilang lancar",
+            detailAspectSentence(Aspect.WIFI, AspectCount(1, 0))
+        )
+        assertEquals("Baru 2 ulasan, belum banyak", littleDataNote(AspectCount(1, 1)))
+        assertEquals("Baru 1 ulasan, belum banyak", littleDataNote(AspectCount(0, 1)))
+        assertNull(littleDataNote(AspectCount(2, 1)))
         assertEquals(
             "Belum ada yang bahas",
             detailAspectSentence(Aspect.PARKING, AspectCount(0, 0))
