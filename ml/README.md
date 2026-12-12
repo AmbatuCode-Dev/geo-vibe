@@ -51,6 +51,17 @@ laporan evaluasinya.
   (`source=llm_synthetic`, `license=synthetic-llm`, `synthetic=true`) guna menyeimbangkan label
   positif/negatif saat pelatihan dan tidak dipakai pada validasi maupun uji akhir.
 
+- `places_real.csv`: koordinat tempat di `reviews_human.csv`, dari OpenStreetMap (© OpenStreetMap
+  contributors, ODbL) atau dari tim (`osm_type=team`, disetujui tech lead). Baris tanpa koordinat
+  tidak masuk bundel; kolom `note` menjelaskan alasannya. `reviews_from` memakai ulasan form tempat
+  lain, untuk satu jawaban tentang semua cabang Starbucks (keputusan tim).
+
+- `form_question_labels.csv`: label aspek untuk jawaban form pendek yang aspeknya hanya terlihat dari
+  pertanyaannya (misalnya "kenceng banget" di pertanyaan wifi). Hanya dipakai bundel, bukan pelatihan.
+
+Bundel aplikasi dibuat dari file-file ini dengan `python -m geovibe_ml.bundle --data-version
+<tanggal>` dari folder `src/`.
+
 ### Catatan pembuatan & audit data (PRD 9.1, 9.2, 9.5)
 
 - Model pencipta data sintetis: LLM assistant (Antigravity / Gemini) — dihasilkan terkurasi untuk
