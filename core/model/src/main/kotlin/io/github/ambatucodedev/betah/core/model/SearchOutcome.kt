@@ -109,7 +109,8 @@ data class AspectCount(val positive: Int, val negative: Int) {
     }
 
     companion object {
-        const val MIN_REVIEWS = 3
+        /** One review is enough to show a verdict; 1–2 reviews are marked "belum banyak" in the UI. */
+        const val MIN_REVIEWS = 1
     }
 }
 

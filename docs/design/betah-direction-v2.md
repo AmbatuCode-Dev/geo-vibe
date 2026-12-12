@@ -149,8 +149,8 @@ Ilustrasi selalu punya teks pendamping, jadi informasi tidak hanya ada di gambar
   `volume_off`/`groups`, parkir `local_parking`.
 - **Bukti tidak pernah hanya warna.** Format baku: ikon aspek + angka tabular + teks
   ("8 dari 10 positif"). Bar bukti dipecah per ulasan (segmen), sehingga 1/2 terlihat jelas sebagai
-  dua segmen, bukan bar setengah penuh. Kurang dari 3 ulasan: segmen bergaris dan label
-  "data masih sedikit".
+  dua segmen, bukan bar setengah penuh. 1–2 ulasan: angka dan segmen tetap tampil, dengan
+  catatan "Baru 1 ulasan, belum banyak".
 
 ## Komponen yang berubah dari Warm & Cozy
 
@@ -237,7 +237,7 @@ tidak boleh muncul di mockup, karena developer tidak punya datanya.
 |---|---|---|
 | Status buka | `openState`: `OPEN`, `CLOSED_NOW`, `UNKNOWN` (tanpa jam) | "Buka sekarang", "Sedang tutup" (istilah PRD §6), "Belum tahu buka". Jangan tulis jam tutup. |
 | Jarak | `distanceKm` (garis lurus) | "± 0,6 km" |
-| Bukti per aspek | `aspects[aspek].positive` / `.negative` | "8 dari 10 ulasan …". Kalau `hasLittleData` (kurang dari 3 ulasan): "Baru 2 ulasan, belum cukup buat disimpulkan". |
+| Bukti per aspek | `aspects[aspek].positive` / `.negative` | "8 dari 10 ulasan …". Kalau 1–2 ulasan: angka tetap tampil, ditambah "Baru 2 ulasan, belum banyak". Tanpa ulasan: "Belum ada yang bahas". |
 | Kutipan | `quote` (bisa null) | Sembunyikan blok kutipan bila null. |
 | Harga | `priceRange` + `priceCheckedAt` | "Rp25.000–Rp40.000 per orang" · "Harga dicek 20 Nov 2026" |
 | Label Contoh | `isSample` | Tag "Contoh" di kartu, pin, dan Detail. Tombol rute disembunyikan. |

@@ -50,8 +50,11 @@ fun evidenceLine(place: PlaceResult, requested: RequestedAspect): String? {
     val name = aspectName(requested.aspect)
     return when {
         evidence.total == 0 -> "$name: belum ada ulasan"
-        evidence.hasLittleData -> "$name: cuma ${evidence.total} ulasan, belum cukup"
-        else -> "$name: ${evidence.matching} dari ${evidence.total} ${verdict(requested)}"
+
+        else -> {
+            val line = "$name: ${evidence.matching} dari ${evidence.total} ${verdict(requested)}"
+            if (hasFewReviews(evidence.total)) "$line · belum banyak" else line
+        }
     }
 }
 
