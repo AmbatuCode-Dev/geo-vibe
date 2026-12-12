@@ -104,9 +104,14 @@ Kutipan selalu satu kalimat asli dari `sentences[].text`.
 
 ### Data contoh
 
-Bundel saat ini hanya berisi tempat dan ulasan fiktif untuk demo: semua tempat `is_sample` dan
-semua ulasan `synthetic`. Data tim dan tempat OpenStreetMap asli ditambahkan oleh pemilik data,
-dengan catatan sumber dan lisensi untuk setiap ulasan.
+Bundel dibuat dari `ml/data` dengan `python -m geovibe_ml.bundle --data-version <tanggal>`
+(jalankan dari `ml/src`); jangan ubah `bundle.json` dengan tangan.
+
+- Tempat asli: tempat dari `ml/data/places_real.csv` yang punya koordinat OpenStreetMap atau tim
+  (`source` = `osm:<tipe>/<id>` atau `team`), dengan ulasan form yang disetujui (`license` =
+  `friend-consented`). Jam buka dan harga dari tim, dengan `price_checked_at`.
+- Tempat Contoh: hanya tiga tempat fiktif untuk kasus tepi (dua tanpa ulasan, satu tutup permanen).
+  Tempat Contoh berulasan dihapus setelah tempat asli masuk.
 
 ## Test
 

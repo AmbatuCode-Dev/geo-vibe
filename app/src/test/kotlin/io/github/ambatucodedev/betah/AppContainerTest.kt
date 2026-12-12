@@ -27,7 +27,7 @@ class AppContainerTest {
     )
 
     @Test
-    fun searchesTheShippedSampleData() = runTest {
+    fun searchesTheShippedData() = runTest {
         val tebet = container.areaSource.areas().first { it.id == "tebet" }
         val query = SearchQuery(
             location = tebet.center,
@@ -44,7 +44,7 @@ class AppContainerTest {
             setOf(RequestedAspect.QUIET, RequestedAspect.POWER_OUTLET),
             outcome.searchedAspects
         )
-        assertTrue(outcome.places.all { it.isSample })
+        assertTrue(outcome.places.any { !it.isSample })
         assertEquals(listOf(true), weather.allowNetwork.distinct())
         assertNotNull(container.getPlaceDetail(outcome.places.first().id, query))
     }
