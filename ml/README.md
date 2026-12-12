@@ -47,7 +47,7 @@ laporan evaluasinya.
   penggunaan anonim (`source=friend_form`, `license=friend-consented`, `synthetic=false`).
 - `queries.csv`: kueri pencarian pendek (<= 32 token) mencakup aspek tunggal, gabungan, negasi,
   dan bahasa santai (`source=team_query`, `license=team-original`, `synthetic=false`).
-- `reviews_synthetic.csv`: data latih tambahan untuk tempat fiktif `sample-01` s/d `sample-26`
+- `reviews_synthetic.csv`: data latih tambahan untuk tempat fiktif `sample-01` s/d `sample-32`
   (`source=llm_synthetic`, `license=synthetic-llm`, `synthetic=true`) guna menyeimbangkan label
   positif/negatif saat pelatihan dan tidak dipakai pada validasi maupun uji akhir.
 
@@ -57,7 +57,8 @@ laporan evaluasinya.
   lain, untuk satu jawaban tentang semua cabang Starbucks (keputusan tim).
 
 - `form_question_labels.csv`: label aspek untuk jawaban form pendek yang aspeknya hanya terlihat dari
-  pertanyaannya (misalnya "kenceng banget" di pertanyaan wifi). Hanya dipakai bundel, bukan pelatihan.
+  pertanyaannya (misalnya "kenceng banget" di pertanyaan wifi). Dipakai bundel dan pelatihan
+  (`apply_question_labels`), dan hanya mengisi label yang masih `none`.
 
 Bundel aplikasi dibuat dari file-file ini dengan `python -m geovibe_ml.bundle --data-version
 <tanggal>` dari folder `src/`.
@@ -71,9 +72,22 @@ Bundel aplikasi dibuat dari file-file ini dengan `python -m geovibe_ml.bundle --
   kalimat per baris, untuk tempat fiktif `sample-01`..`sample-26`) yang fokus pada 5 aspek Betah,
   mencakup contoh negatif/negasi serta multi-aspek pada colokan/wifi/harga/keramaian/parkir serta
   kalimat netral, dan beri label ketat sesuai aturan PRD 9.1."*
-- **Audit manual 10% data sintetis (PRD 9.2):** 26 dari 256 baris (~10,2%, perwakilan 1 kalimat per
+- Batch kedua (`syn_0257`..`syn_0326`, `annotator=claude_llm`, Claude dari Anthropic) menyasar
+  kelemahan model v0: wifi, colokan, dan parkir negatif; "parkiran sepi/kosong" yang berarti parkir
+  saja tanpa keramaian; kalimat kontras seperti "parkiran sepi, tapi di dalam rame"; multi-aspek; dan
+  kalimat netral. Inti prompt: *"Tulis kalimat ulasan atau kueri kafe fiktif bahasa Indonesia santai
+  untuk kelemahan berikut, dan beri label sesuai PRD 9.1; kata sepi atau kosong yang menjelaskan
+  parkiran hanya diberi label parkir."*
+- Dampak batch kedua (CV 5-fold per tempat, semua data manusia, label pertanyaan form dipakai):
+  rata-rata macro-F1 0,789 / 0,795 dengan sintetis lama dan 0,788 / 0,770 dengan sintetis baru
+  (seed 42 / 7). Untuk ulasan manusia biasa tidak ada kenaikan; selisihnya masih di dalam rentang
+  antar-fold. Kenaikan terlihat di uji kasus khusus (7/12 menjadi 11/12), termasuk "parkirannya
+  sepi dan wifinya kenceng". Kalimat sintetis dan kasus khusus baru ditulis oleh model yang sama,
+  jadi kenaikan itu bisa sebagian karena gaya bahasa yang mirip.
+- **Audit manual 10% data sintetis (PRD 9.2):** 26 dari 256 baris batch pertama (~10,2%, perwakilan 1 kalimat per
   tempat `sample-01`..`sample-26`) telah ditandai `annotator=hamim` untuk pemeriksaan manual label
-  sesuai aturan PRD 9.1.
+  sesuai aturan PRD 9.1. Dari batch kedua, 7 dari 70 baris (satu per jenis kelemahan) diperiksa
+  `hamim`, sehingga totalnya 33 dari 326 baris (~10,1%).
 - **Pelabelan ganda 50 kalimat (PRD 9.1):** pelabelan data manusia saat ini dikerjakan oleh satu
   anotator (`hamim`). Uji kesepakatan dua penilai pada 50 kalimat (target ≥ 80%) belum dilakukan
   dan dijadwalkan sebelum rilis v1.0.

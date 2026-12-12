@@ -17,6 +17,7 @@ if str(SRC_DIR) not in sys.path:
 
 from geovibe_ml.data import (  # noqa: E402
     ASPECTS,
+    apply_question_labels,
     deduplicate_by_text,
     encode_targets,
     load_and_validate_csv,
@@ -55,6 +56,15 @@ class PipelineAndExportTest(unittest.TestCase):
             self.assertTrue((test_df[aspect] == "neg").any(), f"Missing neg for {aspect} in test")
             self.assertTrue((train_df[aspect] == "pos").any(), f"Missing pos for {aspect} in train")
             self.assertTrue((train_df[aspect] == "neg").any(), f"Missing neg for {aspect} in train")
+
+    def test_question_labels_fill_only_none_labels(self) -> None:
+        human = load_and_validate_csv(ML_ROOT / "data" / "reviews_human.csv")
+        labelled = apply_question_labels(human, ML_ROOT / "data" / "form_question_labels.csv")
+        row = labelled.set_index("id").loc["gf_0062"]
+        self.assertEqual(row["wifi"], "pos")
+        self.assertEqual(len(labelled), len(human))
+        changed = (labelled[list(ASPECTS)] != human[list(ASPECTS)]).any(axis=1)
+        self.assertTrue((human.loc[changed, list(ASPECTS)] != "neg").all().all())
 
     def test_evaluate_predictions_marks_zero_support_as_none(self) -> None:
         # All 3 samples have label 0 ('none') -> pos/neg support=0 -> macro_f1 uses only supported label (1.0).
