@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
@@ -44,9 +45,9 @@ import io.github.ambatucodedev.betah.ui.simulation.SimulasiViewModel
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 
 /**
- * Cari → Hasil → Detail, with Simulasi reachable from Cari, Hasil and Detail, and Tentang → Lisensi
- * from Cari. One [SearchViewModel] serves both search screens. While Simulation is on, its ribbon sits above every screen
- * (PRD P0-8).
+ * Cari → Hasil → Detail, with Simulasi reachable from Cari, Hasil and Detail, and Tentang →
+ * Lisensi from Cari. One [SearchViewModel] serves both search screens. While Simulation is on,
+ * its ribbon sits above every screen (PRD P0-8).
  */
 @Composable
 fun BetahNavHost(modifier: Modifier = Modifier) {
@@ -192,7 +193,7 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
             }
             composable<TentangRoute> { entry ->
                 TentangScreen(
-                    version = versionLabel(appVersionName(context)),
+                    version = remember(context) { versionLabel(appVersionName(context)) },
                     onBack = { entry.ifResumed { navController.popBackStack() } },
                     onOpenLicense = { license ->
                         entry.ifResumed { navController.navigate(LisensiRoute(license.name)) }
