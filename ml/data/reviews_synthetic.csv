@@ -255,3 +255,73 @@ syn_0253,sample-26,"Nggak rame pas pagi, wifi stabil, colokan banyak, dan parkir
 syn_0254,sample-26,"Koneksi wifi tidak stabil, colokan terbatas, tapi harga kopinya murah.",llm_synthetic,neg,neg,pos,none,none,antigravity_llm,synthetic-llm,true
 syn_0255,sample-26,"Tempat sepi, banyak colokan, parkir luas, dan tidak mahal.",llm_synthetic,pos,none,pos,pos,pos,antigravity_llm,synthetic-llm,true
 syn_0256,sample-26,"Baristanya cekatan dan meja kayunya selalu bersih rapi.",llm_synthetic,none,none,none,none,none,antigravity_llm,synthetic-llm,true
+syn_0257,sample-27,"Wifinya lemot parah, buka email aja muter terus.",llm_synthetic,none,neg,none,none,none,hamim,synthetic-llm,true
+syn_0258,sample-27,Sinyal wifi hilang-hilangan tiap sore.,llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0259,sample-27,Wifi di lantai dua nggak nyampe sama sekali.,llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0260,sample-27,"Koneksinya putus nyambung, nggak bisa zoom dengan tenang.",llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0261,sample-27,Password wifinya ganti terus dan sering nggak konek.,llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0262,sample-27,Internetnya lambat banget buat upload tugas.,llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0263,sample-27,"Wifi gratisnya cuma kuat buat chat, buat download payah.",llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0264,sample-27,Jaringannya sering down pas jam makan siang.,llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0265,sample-27,Wifinya ada tapi kecepatannya kayak siput.,llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0266,sample-27,"Nggak ada wifi, harus pakai kuota sendiri.",llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0267,sample-27,"Wifinya sering error, akhirnya tethering dari hp.",llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0268,sample-27,Koneksi internet di sini nggak bisa diandalkan buat kerja.,llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0269,sample-28,Colokannya cuma dua dan selalu dipakai orang.,llm_synthetic,neg,none,none,none,none,hamim,synthetic-llm,true
+syn_0270,sample-28,"Stopkontak jauh dari meja, harus bawa kabel roll.",llm_synthetic,neg,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0271,sample-28,Nggak ada colokan sama sekali di area indoor.,llm_synthetic,neg,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0272,sample-28,"Colokan rebutan, laptop keburu mati.",llm_synthetic,neg,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0273,sample-28,"Stopkontaknya longgar, charger copot terus.",llm_synthetic,neg,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0274,sample-28,Cuma meja bar yang ada colokannya.,llm_synthetic,neg,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0275,sample-28,Susah cari colokan kalau datang siang.,llm_synthetic,neg,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0276,sample-28,"Colokan di pojok mati, nggak ngecas.",llm_synthetic,neg,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0277,sample-28,"Parkir motornya sempit banget, harus geser-geser.",llm_synthetic,none,none,none,none,neg,hamim,synthetic-llm,true
+syn_0278,sample-28,"Mobil susah parkir, cuma muat tiga.",llm_synthetic,none,none,none,none,neg,claude_llm,synthetic-llm,true
+syn_0279,sample-28,Parkirnya bayar mahal untuk ukuran kafe.,llm_synthetic,none,none,none,none,neg,claude_llm,synthetic-llm,true
+syn_0280,sample-28,"Nggak ada lahan parkir, numpang di minimarket sebelah.",llm_synthetic,none,none,none,none,neg,claude_llm,synthetic-llm,true
+syn_0281,sample-29,Parkiran selalu penuh pas malam minggu.,llm_synthetic,none,none,none,none,neg,claude_llm,synthetic-llm,true
+syn_0282,sample-29,Tukang parkirnya galak dan tarifnya nggak jelas.,llm_synthetic,none,none,none,none,neg,claude_llm,synthetic-llm,true
+syn_0283,sample-29,"Parkir di bahu jalan, rawan ditilang.",llm_synthetic,none,none,none,none,neg,claude_llm,synthetic-llm,true
+syn_0284,sample-29,Area parkir becek kalau habis hujan dan sempit.,llm_synthetic,none,none,none,none,neg,claude_llm,synthetic-llm,true
+syn_0285,sample-29,"Parkirannya sepi, gampang dapat tempat buat mobil.",llm_synthetic,none,none,none,none,pos,hamim,synthetic-llm,true
+syn_0286,sample-29,"Parkiran motor kosong, tinggal masuk.",llm_synthetic,none,none,none,none,pos,claude_llm,synthetic-llm,true
+syn_0287,sample-29,Lahan parkirnya lowong terus walau weekend.,llm_synthetic,none,none,none,none,pos,claude_llm,synthetic-llm,true
+syn_0288,sample-29,Parkiran lengang jadi nggak perlu muter-muter.,llm_synthetic,none,none,none,none,pos,claude_llm,synthetic-llm,true
+syn_0289,sample-29,Parkir sepi dan gratis pula.,llm_synthetic,none,none,none,none,pos,claude_llm,synthetic-llm,true
+syn_0290,sample-29,Area parkir masih banyak yang kosong pas sore.,llm_synthetic,none,none,none,none,pos,claude_llm,synthetic-llm,true
+syn_0291,sample-29,Parkirannya sepi jadi motor aman dan gampang keluar.,llm_synthetic,none,none,none,none,pos,claude_llm,synthetic-llm,true
+syn_0292,sample-29,"Parkir mobil lengang, nggak perlu antre.",llm_synthetic,none,none,none,none,pos,claude_llm,synthetic-llm,true
+syn_0293,sample-30,"Parkiran sepi, tapi di dalam rame banget.",llm_synthetic,none,none,none,neg,pos,hamim,synthetic-llm,true
+syn_0294,sample-30,"Parkirannya penuh, tapi dalamnya sepi dan tenang.",llm_synthetic,none,none,none,pos,neg,claude_llm,synthetic-llm,true
+syn_0295,sample-30,"Parkir kosong dan ruangannya juga sepi, enak buat fokus.",llm_synthetic,none,none,none,pos,pos,claude_llm,synthetic-llm,true
+syn_0296,sample-30,Parkiran lowong tapi musiknya kencang dan berisik.,llm_synthetic,none,none,none,neg,pos,claude_llm,synthetic-llm,true
+syn_0297,sample-30,Tempatnya sepi tapi parkirnya sempit.,llm_synthetic,none,none,none,pos,neg,claude_llm,synthetic-llm,true
+syn_0298,sample-30,"Suasananya tenang, parkiran juga kosong.",llm_synthetic,none,none,none,pos,pos,claude_llm,synthetic-llm,true
+syn_0299,sample-30,Wifi lemot dan colokan susah dicari.,llm_synthetic,neg,neg,none,none,none,hamim,synthetic-llm,true
+syn_0300,sample-30,Colokan banyak tapi wifinya sering putus.,llm_synthetic,pos,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0301,sample-30,"Wifi kencang, tapi parkirnya sempit.",llm_synthetic,none,pos,none,none,neg,claude_llm,synthetic-llm,true
+syn_0302,sample-30,"Harga murah, tapi wifi nggak ada.",llm_synthetic,none,neg,pos,none,none,claude_llm,synthetic-llm,true
+syn_0303,sample-30,"Ramai, colokan rebutan, wifi lemot.",llm_synthetic,neg,neg,none,neg,none,claude_llm,synthetic-llm,true
+syn_0304,sample-30,"Tenang, colokan tiap meja, tapi parkir bayar mahal.",llm_synthetic,pos,none,none,pos,neg,claude_llm,synthetic-llm,true
+syn_0305,sample-31,Minumannya kemahalan dan wifinya lambat.,llm_synthetic,none,neg,neg,none,none,claude_llm,synthetic-llm,true
+syn_0306,sample-31,"Parkir luas, wifi stabil, tapi colokannya cuma sedikit.",llm_synthetic,neg,pos,none,none,pos,claude_llm,synthetic-llm,true
+syn_0307,sample-31,"Wifi oke, colokan oke, harga agak mahal.",llm_synthetic,pos,pos,neg,none,none,claude_llm,synthetic-llm,true
+syn_0308,sample-31,Berisik banget dan sinyal wifinya jelek.,llm_synthetic,none,neg,none,neg,none,claude_llm,synthetic-llm,true
+syn_0309,sample-31,"Murah, sepi, tapi nggak ada colokan.",llm_synthetic,neg,none,pos,pos,none,claude_llm,synthetic-llm,true
+syn_0310,sample-31,"Parkiran gampang, harga pas, wifi kadang putus.",llm_synthetic,none,neg,pos,none,pos,claude_llm,synthetic-llm,true
+syn_0311,sample-31,cari kafe yang wifinya nggak lemot,llm_synthetic,none,pos,none,none,none,hamim,synthetic-llm,true
+syn_0312,sample-31,tempat yang parkirannya lega buat mobil,llm_synthetic,none,none,none,none,pos,claude_llm,synthetic-llm,true
+syn_0313,sample-31,butuh colokan dan wifi kencang buat nugas,llm_synthetic,pos,pos,none,none,none,claude_llm,synthetic-llm,true
+syn_0314,sample-31,yang parkirnya sepi aja biar gampang,llm_synthetic,none,none,none,none,pos,claude_llm,synthetic-llm,true
+syn_0315,sample-31,mau yang rame buat nongkrong,llm_synthetic,none,none,none,neg,none,claude_llm,synthetic-llm,true
+syn_0316,sample-31,kafe murah yang ada colokannya,llm_synthetic,pos,none,pos,none,none,claude_llm,synthetic-llm,true
+syn_0317,sample-32,"Kopi susunya enak, croissant-nya juga renyah.",llm_synthetic,none,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0318,sample-32,Pelayannya ramah dan cepat.,llm_synthetic,none,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0319,sample-32,Toiletnya bersih dan wangi.,llm_synthetic,none,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0320,sample-32,"Lokasinya di pinggir jalan raya, dekat halte.",llm_synthetic,none,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0321,sample-32,"Buka dari pagi, cocok buat sarapan.",llm_synthetic,none,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0322,sample-32,"Interiornya estetik, banyak tanaman.",llm_synthetic,none,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0323,sample-32,wifinyaa lemott bgt sumpah,llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true
+syn_0324,sample-32,"colokan dikit bgt, ga cukup",llm_synthetic,neg,none,none,none,none,claude_llm,synthetic-llm,true
+syn_0325,sample-32,"parkir susah bgt, sempit",llm_synthetic,none,none,none,none,neg,claude_llm,synthetic-llm,true
+syn_0326,sample-32,sinyal wifi ilang mulu,llm_synthetic,none,neg,none,none,none,claude_llm,synthetic-llm,true

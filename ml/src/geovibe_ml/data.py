@@ -67,6 +67,24 @@ def load_and_validate_csv(path: str | Path) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=list(CSV_COLUMNS))
 
 
+def apply_question_labels(df: pd.DataFrame, path: str | Path) -> pd.DataFrame:
+    """Gives short form answers the aspect of their form question, e.g. "kenceng banget" under the
+    wifi question. A label is only filled in where the sentence itself says `none`."""
+    with Path(path).open("r", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    out = df.copy()
+    ids = set(out["id"])
+    for row in rows:
+        aspect, label = row["aspect"], row["label"]
+        if aspect not in ASPECTS or label not in ("pos", "neg"):
+            raise ValueError(f"{path}: invalid question label {row}")
+        if row["id"] not in ids:
+            raise ValueError(f"{path}: unknown review id '{row['id']}'")
+        mask = (out["id"] == row["id"]) & (out[aspect] == "none")
+        out.loc[mask, aspect] = label
+    return out
+
+
 def deduplicate_by_text(df: pd.DataFrame) -> pd.DataFrame:
     """Removes exact/whitespace-normalized duplicate review sentences before splitting (PRD 9.2)."""
     norm_keys = df["text"].map(lambda t: re.sub(r"\s+", " ", t.strip().lower()))

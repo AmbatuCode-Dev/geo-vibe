@@ -36,6 +36,22 @@ SPECIAL_TEST_CASES: list[dict[str, Any]] = [
         "expected": {"parkir": "pos", "harga": "neg"},
     },
     {"category": "oov", "text": "qwzx stopkontak gampang ditemukan di meja sudut kytp", "expected": {"colokan": "pos"}},
+    {
+        "category": "context",
+        "text": "parkirannya sepi dan wifinya kenceng",
+        "expected": {"parkir": "pos", "wifi": "pos", "keramaian": "none"},
+    },
+    {
+        "category": "context",
+        "text": "halaman parkir kosong melompong jam segini",
+        "expected": {"parkir": "pos", "keramaian": "none"},
+    },
+    {"category": "negation", "text": "jaringan internetnya putus terus waktu rapat daring", "expected": {"wifi": "neg"}},
+    {
+        "category": "negation",
+        "text": "kendaraan roda dua ditaruh di trotoar karena lahannya kecil",
+        "expected": {"parkir": "neg"},
+    },
 ]
 
 
@@ -347,33 +363,21 @@ def save_evaluation_report(
         status = "Ya" if item["passed"] else "Tidak"
         lines.append(f"| `{item['category']}` | {item['text']} | {status} |")
 
-    cnn_macro = cnn["macro_f1"] or 0.0
-    tfidf_macro = tfidf["macro_f1"] or 0.0
-    neg_cnn = cnn["negative_macro_f1"] or 0.0
-    neg_tfidf = tfidf["negative_macro_f1"] or 0.0
+    def _compare(name: str, ours: float, theirs: float) -> str:
+        if ours >= theirs:
+            return f"1D-CNN menyamai atau mengungguli TF-IDF+LogReg pada {name} ({ours:.4f} vs {theirs:.4f})."
+        return f"TF-IDF+LogReg lebih tinggi pada {name} ({theirs:.4f} vs {ours:.4f})."
 
-    macro_note = (
-        f"TF-IDF+LogReg unggul tipis pada macro-F1 uji ({tfidf_macro:.4f} vs {cnn_macro:.4f}), "
-        "sedangkan 1D-CNN unggul pada positive F1 serta macro-F1 kueri; sesuai PRD 9.5 hasil dicatat untuk keputusan bersama."
-        if cnn_macro < tfidf_macro
-        else f"1D-CNN menyamai atau mengungguli TF-IDF+LogReg pada macro-F1 uji ({cnn_macro:.4f} vs {tfidf_macro:.4f})."
-    )
-    neg_note = (
-        f"TF-IDF+LogReg juga lebih tinggi pada F1 negatif ({neg_tfidf:.4f} vs {neg_cnn:.4f}); "
-        "keterbatasan ini dicatat untuk ditambah data manusia berlabel `neg` di v1.0."
-        if neg_cnn < neg_tfidf
-        else f"1D-CNN menyamai atau mengungguli TF-IDF+LogReg pada F1 negatif ({neg_cnn:.4f} vs {neg_tfidf:.4f})."
-    )
-    lines.extend(
-        [
-            "",
-            "## Catatan & Keputusan Model (PRD 9.5)",
-            "",
-            f"- {macro_note}",
-            f"- {neg_note}",
-            "- Jumlah data manusia untuk `wifi neg` saat ini sangat terbatas (2 kalimat dari 2 tempat), sehingga skor aspek individual ber-support rendah harus dibaca bersama rentang CV 5-fold dan perlu diperkaya pada fase v1.0.",
-        ]
-    )
+    notes = [
+        _compare("macro-F1 uji", cnn["macro_f1"] or 0.0, tfidf["macro_f1"] or 0.0),
+        _compare("F1 positif", cnn["positive_macro_f1"] or 0.0, tfidf["positive_macro_f1"] or 0.0),
+        _compare("F1 negatif", cnn["negative_macro_f1"] or 0.0, tfidf["negative_macro_f1"] or 0.0),
+        "Sesuai PRD 9.5, perbandingan ini dicatat untuk keputusan bersama. Aplikasi memakai 1D-CNN.",
+        "Data uji hanya tulisan manusia. Label `neg` per aspek masih sedikit (lihat kolom support), "
+        "sehingga skor per aspek harus dibaca bersama rentang CV 5-fold.",
+    ]
+    lines.extend(["", "## Catatan & Keputusan Model (PRD 9.5)", ""])
+    lines.extend(f"- {note}" for note in notes)
 
     m_path = Path(md_path)
     m_path.parent.mkdir(parents=True, exist_ok=True)
