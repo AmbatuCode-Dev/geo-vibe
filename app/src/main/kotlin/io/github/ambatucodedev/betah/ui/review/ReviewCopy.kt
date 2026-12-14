@@ -82,3 +82,7 @@ fun counterLabel(length: Int): String = "$length/${ReviewDraft.MAX_TEXT_LENGTH}"
 
 private fun aiLabel(aspect: Aspect, sentence: ReviewSentence): SentimentLabel =
     sentence.predicted[aspect]?.label ?: SentimentLabel.NONE
+
+/** Index of the first sentence whose trimmed text is [text], or `null` once it is gone. */
+fun sentenceIndexOf(sentences: List<ReviewSentence>, text: String): Int? =
+    sentences.indexOfFirst { it.text.trim() == text.trim() }.takeIf { it >= 0 }

@@ -1,8 +1,10 @@
 package io.github.ambatucodedev.betah.ui.review
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -58,6 +60,7 @@ enum class TulisUlasanEvent { SAVED, DELETED, SAVE_FAILED, DELETE_FAILED }
 class TulisUlasanViewModel(
     private val placeId: String,
     private val reviews: UserReviews,
+    private val savedState: SavedStateHandle,
     private val debounceMillis: Long = 1_000
 ) : ViewModel() {
 
@@ -97,6 +100,7 @@ class TulisUlasanViewModel(
         if (state.value !is TulisUlasanUiState.Editing) return
         readJob?.cancel()
         form = form.copy(text = text, reading = false)
+        savedState[TEXT_KEY] = text
         when {
             text.isBlank() -> form = form.copy(sentences = emptyList(), draftText = text)
 
@@ -189,6 +193,8 @@ class TulisUlasanViewModel(
             saved = review?.sentences.orEmpty()
             savedAt = review?.savedAt
             publish()
+            // Text typed before the process died wins over the stored review; it reads as unsaved.
+            savedState.get<String>(TEXT_KEY)?.takeIf { it != form.text }?.let(::onTextChange)
         }
     }
 
@@ -233,10 +239,12 @@ class TulisUlasanViewModel(
     }
 
     companion object {
+        internal const val TEXT_KEY = "tulis_ulasan_text"
+
         fun factory(placeId: String): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val container = (this[APPLICATION_KEY] as BetahApplication).container
-                TulisUlasanViewModel(placeId, container.userReviews)
+                TulisUlasanViewModel(placeId, container.userReviews, createSavedStateHandle())
             }
         }
     }

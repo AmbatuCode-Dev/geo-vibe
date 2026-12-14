@@ -17,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -161,10 +162,17 @@ internal fun AddAspectSheet(
     onDismiss: () -> Unit
 ) {
     val open = sentences.indices.filter { missingAspects(sentences[it]).isNotEmpty() }
-    var sentenceIndex by rememberSaveable { mutableStateOf(open.singleOrNull()) }
+    // The pick is kept by sentence text, not position: the AI may re-read the text while the sheet
+    // is open (or the process may restore it), and an index would then point at another sentence.
+    var pickedText by rememberSaveable { mutableStateOf<String?>(null) }
     var aspect by rememberSaveable { mutableStateOf<Aspect?>(null) }
+    if (open.isEmpty()) {
+        LaunchedEffect(Unit) { onDismiss() }
+        return
+    }
+    val picked = pickedText?.let { sentenceIndexOf(sentences, it) }
     BetahSheet(onDismiss = onDismiss) {
-        val index = sentenceIndex
+        val index = picked ?: open.singleOrNull()
         val chosen = aspect
         when {
             index == null -> PickerList(title = "Pilih kalimat") {
@@ -172,7 +180,10 @@ internal fun AddAspectSheet(
                     PickerRow(
                         label = "${i + 1}. ${sentences[i].text.trim()}",
                         selected = false,
-                        onClick = { sentenceIndex = i }
+                        onClick = {
+                            pickedText = sentences[i].text
+                            aspect = null
+                        }
                     )
                 }
             }

@@ -110,4 +110,17 @@ class ReviewCopyTest {
         assertEquals("0/1000", counterLabel(0))
         assertEquals("1001/1000", counterLabel(1001))
     }
+
+    @Test
+    fun findsPickedSentenceByTextAfterShift() {
+        val now = listOf(s("Baru."), s("Sepi."), s("Wifi lambat."))
+        assertEquals(2, sentenceIndexOf(now, "Wifi lambat."))
+        assertEquals(1, sentenceIndexOf(now, " Sepi. "))
+    }
+
+    @Test
+    fun noPickedSentenceWhenItsTextIsGone() {
+        assertNull(sentenceIndexOf(listOf(s("Sepi.")), "Wifi lambat."))
+        assertNull(sentenceIndexOf(emptyList(), "Sepi."))
+    }
 }

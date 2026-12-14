@@ -1,5 +1,6 @@
 package io.github.ambatucodedev.betah.ui.review
 
+import androidx.lifecycle.SavedStateHandle
 import io.github.ambatucodedev.betah.core.model.Aspect
 import io.github.ambatucodedev.betah.core.model.AspectPrediction
 import io.github.ambatucodedev.betah.core.model.ReviewDraft
@@ -66,7 +67,8 @@ class TulisUlasanViewModelTest {
         }
     }
 
-    private fun viewModel() = TulisUlasanViewModel(placeId, reviews, debounceMillis = 1_000)
+    private fun viewModel(saved: SavedStateHandle = SavedStateHandle()) =
+        TulisUlasanViewModel(placeId, reviews, saved, debounceMillis = 1_000)
 
     private val TulisUlasanViewModel.editing: TulisUlasanUiState.Editing
         get() = uiState.value as TulisUlasanUiState.Editing
@@ -294,5 +296,42 @@ class TulisUlasanViewModelTest {
         assertTrue(fake.reviews.containsKey(placeId))
         assertEquals(listOf(TulisUlasanEvent.DELETE_FAILED), events)
         assertFalse(vm.editing.busy)
+    }
+
+    @Test
+    fun keepsTextAfterProcessDeath() = runTest(mainRule.dispatcher) {
+        val saved = SavedStateHandle()
+        val first = viewModel(saved)
+        advanceUntilIdle()
+        first.onTextChange("Wifinya kencang.")
+        advanceUntilIdle()
+
+        // A new view model with the same handle stands in for the restored process.
+        val restored =
+            viewModel(SavedStateHandle(saved.keys().associateWith { saved.get<Any>(it) }))
+        advanceUntilIdle()
+        val e = restored.editing
+        assertEquals("Wifinya kencang.", e.text)
+        assertTrue(e.dirty)
+        assertEquals(1, e.sentences.size)
+        assertTrue(e.canSave)
+    }
+
+    @Test
+    fun keepsEditedTextOfStoredReviewAfterProcessDeath() = runTest(mainRule.dispatcher) {
+        val stored = storeReview("Wifinya kencang.")
+        val saved = SavedStateHandle()
+        val first = viewModel(saved)
+        advanceUntilIdle()
+        first.onTextChange("Wifinya kencang. Sepi.")
+        advanceUntilIdle()
+
+        val restored =
+            viewModel(SavedStateHandle(saved.keys().associateWith { saved.get<Any>(it) }))
+        advanceUntilIdle()
+        val e = restored.editing
+        assertEquals("Wifinya kencang. Sepi.", e.text)
+        assertEquals(stored.savedAt, e.savedAt)
+        assertTrue(e.dirty)
     }
 }
