@@ -455,7 +455,7 @@ private fun SentenceCard(
 
 /** A text-only action with a 48dp touch target, such as "Hapus ulasan". */
 @Composable
-private fun TextAction(text: String, color: Color, onClick: () -> Unit) {
+internal fun TextAction(text: String, color: Color, onClick: () -> Unit) {
     val colors = BetahTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()

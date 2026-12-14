@@ -103,7 +103,8 @@ internal fun ReviewLabelChip(
             )
             LabelMarker(label)
             Text(
-                text = reviewLabelText(aspect, label),
+                text = reviewLabelText(aspect, label) +
+                    if (corrected && onClick == null) " · dikoreksi" else "",
                 style = BetahTheme.typography.label,
                 color = colors.ink
             )

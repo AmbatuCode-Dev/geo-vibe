@@ -21,3 +21,10 @@ data object TentangRoute
 /** Full text of one bundled license; [licenseId] is an `AppLicense` name. */
 @Serializable
 data class LisensiRoute(val licenseId: String)
+
+/**
+ * Write or edit the user's review of one place. The name and sample flag come from Detail, so this
+ * screen needs no search query.
+ */
+@Serializable
+data class TulisUlasanRoute(val placeId: String, val placeName: String, val isSample: Boolean)

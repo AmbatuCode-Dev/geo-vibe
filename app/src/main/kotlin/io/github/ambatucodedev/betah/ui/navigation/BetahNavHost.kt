@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.withStateAtLeast
@@ -37,6 +39,9 @@ import io.github.ambatucodedev.betah.ui.detail.DetailUiState
 import io.github.ambatucodedev.betah.ui.detail.DetailViewModel
 import io.github.ambatucodedev.betah.ui.detail.openRoute
 import io.github.ambatucodedev.betah.ui.format.simulationSummary
+import io.github.ambatucodedev.betah.ui.review.TulisUlasanEvent
+import io.github.ambatucodedev.betah.ui.review.TulisUlasanScreen
+import io.github.ambatucodedev.betah.ui.review.TulisUlasanViewModel
 import io.github.ambatucodedev.betah.ui.search.CariScreen
 import io.github.ambatucodedev.betah.ui.search.HasilScreen
 import io.github.ambatucodedev.betah.ui.search.SearchViewModel
@@ -45,9 +50,9 @@ import io.github.ambatucodedev.betah.ui.simulation.SimulasiViewModel
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 
 /**
- * Cari → Hasil → Detail, with Simulasi reachable from Cari, Hasil and Detail, and Tentang →
- * Lisensi from Cari. One [SearchViewModel] serves both search screens. While Simulation is on,
- * its ribbon sits above every screen (PRD P0-8).
+ * Cari → Hasil → Detail → Tulis Ulasan, with Simulasi reachable from Cari, Hasil and Detail, and
+ * Tentang → Lisensi from Cari. One [SearchViewModel] serves both search screens. While Simulation
+ * is on, its ribbon sits above every screen (PRD P0-8).
  */
 @Composable
 fun BetahNavHost(modifier: Modifier = Modifier) {
@@ -154,6 +159,12 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                         }
                     }
                 }
+                val ownReview by detailViewModel.ownReview.collectAsStateWithLifecycle()
+                // Reads the own review again each time Detail comes back, e.g. after Tulis Ulasan.
+                LifecycleResumeEffect(detailViewModel) {
+                    detailViewModel.refreshOwnReview()
+                    onPauseOrDispose { }
+                }
                 DetailScreen(
                     state = detailState,
                     onBack = { entry.ifResumed { navController.popBackStack() } },
@@ -161,7 +172,55 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                     onOpenSimulasi = {
                         entry.ifResumed { navController.navigate(SimulasiRoute) }
                     },
-                    onOpenRoute = { place -> openRoute(context, place) }
+                    onOpenRoute = { place -> openRoute(context, place) },
+                    ownReview = ownReview,
+                    onWriteReview = {
+                        val place = (detailState as? DetailUiState.Loaded)?.detail?.place
+                        if (place != null) {
+                            entry.ifResumed {
+                                navController.navigate(
+                                    TulisUlasanRoute(place.id, place.name, place.isSample)
+                                )
+                            }
+                        }
+                    },
+                    onDeleteOwnReview = detailViewModel::onDeleteOwnReview,
+                    reviewDeleteFailed = detailViewModel.reviewEvents
+                )
+            }
+            composable<TulisUlasanRoute> { entry ->
+                val route = entry.toRoute<TulisUlasanRoute>()
+                val tulisViewModel: TulisUlasanViewModel =
+                    viewModel(factory = TulisUlasanViewModel.factory(route.placeId))
+                val tulisState by tulisViewModel.uiState.collectAsStateWithLifecycle()
+                val snackbar = remember { SnackbarHostState() }
+                LaunchedEffect(tulisViewModel) {
+                    tulisViewModel.events.collect { event ->
+                        when (event) {
+                            TulisUlasanEvent.SAVED, TulisUlasanEvent.DELETED ->
+                                entry.lifecycle.withStateAtLeast(Lifecycle.State.RESUMED) {
+                                    navController.popBackStack()
+                                }
+
+                            TulisUlasanEvent.SAVE_FAILED ->
+                                snackbar.showSnackbar("Ulasan belum tersimpan. Coba lagi.")
+
+                            TulisUlasanEvent.DELETE_FAILED ->
+                                snackbar.showSnackbar("Ulasan belum terhapus. Coba lagi.")
+                        }
+                    }
+                }
+                TulisUlasanScreen(
+                    placeName = route.placeName,
+                    isSample = route.isSample,
+                    state = tulisState,
+                    onTextChange = tulisViewModel::onTextChange,
+                    onCorrect = tulisViewModel::onCorrect,
+                    onSave = tulisViewModel::onSave,
+                    onDelete = tulisViewModel::onDelete,
+                    onRetryLoad = tulisViewModel::onRetryLoad,
+                    onClose = { entry.ifResumed { navController.popBackStack() } },
+                    snackbar = snackbar
                 )
             }
             composable<SimulasiRoute> { entry ->
