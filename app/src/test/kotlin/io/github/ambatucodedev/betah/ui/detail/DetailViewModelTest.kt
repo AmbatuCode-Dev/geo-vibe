@@ -4,13 +4,19 @@ import io.github.ambatucodedev.betah.core.model.DataUnavailableException
 import io.github.ambatucodedev.betah.core.model.GetPlaceDetail
 import io.github.ambatucodedev.betah.core.model.PlaceDetail
 import io.github.ambatucodedev.betah.core.model.SearchQuery
+import io.github.ambatucodedev.betah.core.model.UserReview
+import io.github.ambatucodedev.betah.core.model.UserReviews
 import io.github.ambatucodedev.betah.core.testing.FakeGetPlaceDetail
+import io.github.ambatucodedev.betah.core.testing.FakeUserReviews
 import io.github.ambatucodedev.betah.core.testing.SampleData
 import io.github.ambatucodedev.betah.ui.search.MainDispatcherRule
 import io.github.ambatucodedev.betah.ui.simulation.Simulation
 import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -33,11 +39,14 @@ class DetailViewModelTest {
     /** The Detail query the way SearchViewModel builds it: the shown query under the store. */
     private val query: suspend () -> SearchQuery? = { store.state.value.applyTo(SampleData.query) }
 
+    private val fakeReviews = FakeUserReviews()
+    private val ownReviews = FlakyUserReviews(fakeReviews)
+
     private fun viewModel(
         id: String = placeId,
         source: GetPlaceDetail = details,
         q: suspend () -> SearchQuery? = query
-    ) = DetailViewModel(id, source, q, store)
+    ) = DetailViewModel(id, source, q, store, ownReviews)
 
     @Test
     fun loads() = runTest(mainRule.dispatcher) {
@@ -158,6 +167,86 @@ class DetailViewModelTest {
             delay(1_000)
             completed += query
             return real(placeId, query)
+        }
+    }
+
+    @Test
+    fun ownReviewNoneWithoutReview() = runTest(mainRule.dispatcher) {
+        val vm = viewModel()
+        advanceUntilIdle()
+        assertEquals(OwnReviewState.None, vm.ownReview.value)
+    }
+
+    @Test
+    fun ownReviewPresent() = runTest(mainRule.dispatcher) {
+        val saved = storeOwnReview()
+        val vm = viewModel()
+        advanceUntilIdle()
+        assertEquals(OwnReviewState.Present(saved), vm.ownReview.value)
+    }
+
+    @Test
+    fun ownReviewFailedWhenGetThrows() = runTest(mainRule.dispatcher) {
+        storeOwnReview()
+        ownReviews.failGet = true
+        val vm = viewModel()
+        advanceUntilIdle()
+        assertEquals(OwnReviewState.Failed, vm.ownReview.value)
+    }
+
+    @Test
+    fun refreshPicksUpSavedReview() = runTest(mainRule.dispatcher) {
+        val vm = viewModel()
+        advanceUntilIdle()
+        val saved = storeOwnReview()
+        vm.refreshOwnReview()
+        advanceUntilIdle()
+        assertEquals(OwnReviewState.Present(saved), vm.ownReview.value)
+    }
+
+    @Test
+    fun deleteOwnReviewClearsIt() = runTest(mainRule.dispatcher) {
+        storeOwnReview()
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onDeleteOwnReview()
+        advanceUntilIdle()
+        assertEquals(OwnReviewState.None, vm.ownReview.value)
+        assertTrue(fakeReviews.reviews.isEmpty())
+    }
+
+    @Test
+    fun deleteFailureKeepsReviewAndSignals() = runTest(mainRule.dispatcher) {
+        val saved = storeOwnReview()
+        ownReviews.failDelete = true
+        val vm = viewModel()
+        val failures = mutableListOf<Unit>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            vm.reviewEvents.toList(failures)
+        }
+        advanceUntilIdle()
+        vm.onDeleteOwnReview()
+        advanceUntilIdle()
+        assertEquals(OwnReviewState.Present(saved), vm.ownReview.value)
+        assertEquals(1, failures.size)
+    }
+
+    private suspend fun storeOwnReview(): UserReview =
+        fakeReviews.save(fakeReviews.analyze(placeId, "Wifinya kencang."))
+
+    /** Can make get and delete fail. */
+    private class FlakyUserReviews(private val inner: UserReviews) : UserReviews by inner {
+        var failGet = false
+        var failDelete = false
+
+        override suspend fun get(placeId: String): UserReview? {
+            if (failGet) throw IllegalStateException("db")
+            return inner.get(placeId)
+        }
+
+        override suspend fun delete(placeId: String) {
+            if (failDelete) throw IllegalStateException("db")
+            inner.delete(placeId)
         }
     }
 }
