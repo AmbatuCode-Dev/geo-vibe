@@ -1,0 +1,40 @@
+{
+  "model_version": "risk-mlp-2026-12-15",
+  "simulated": true,
+  "rows": {
+    "train": 700,
+    "val": 150,
+    "test": 150
+  },
+  "epochs": 460,
+  "test_mae": 0.032,
+  "val_mae": 0.0317,
+  "test_mae_dry": 0.0265,
+  "test_mae_rain": 0.038,
+  "mvp_rules_test_mae": 0.0493,
+  "mae_target": 0.1,
+  "kernel_sign_problems": [],
+  "sweep_bases": 150,
+  "direction": {
+    "distance_km": {
+      "pair_failures": 0,
+      "extra_pair_failures": 0,
+      "sweep_failures": 0
+    },
+    "is_holiday": {
+      "pair_failures": 0,
+      "extra_pair_failures": 0,
+      "sweep_failures": 0
+    },
+    "rain_mm_per_hour": {
+      "pair_failures": 0,
+      "extra_pair_failures": 0,
+      "sweep_failures": 0
+    },
+    "temperature_c": {
+      "pair_failures": 0,
+      "extra_pair_failures": 0,
+      "sweep_failures": 0
+    }
+  }
+}

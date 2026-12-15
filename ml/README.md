@@ -39,7 +39,8 @@ Kotlin.
 
 Pembaruan model dikirim dalam satu pull request berisi `aspect_classifier.tflite`, `vocab.txt`,
 `model_meta.json`, dan `parity_samples.json` di `core/ml/src/main/assets/`, bersama notebook dan
-laporan evaluasinya.
+laporan evaluasinya. Untuk Model 2, isinya `route_risk.tflite`, `risk_meta.json`, dan
+`risk_parity_samples.json`, bersama `notebooks/train_risk_model.ipynb` dan `reports/risk_report.md`.
 
 ## Dataset di `data/`
 
@@ -94,3 +95,52 @@ Bundel aplikasi dibuat dari file-file ini dengan `python -m geovibe_ml.bundle --
 - **Perbandingan baseline (PRD 9.5):** ringkasan F1 per aspek & label (termasuk F1 negatif CNN vs
   TF-IDF+LogReg serta catatan rendahnya jumlah sampel `wifi neg` manusia) dicatat lengkap di
   `reports/evaluation_report.md` untuk keputusan bersama tim.
+
+## Model 2: risiko perjalanan
+
+MLP kecil (Dense 16 → Dense 8 → Dense 1 sigmoid, PRD 10) yang memberi risiko 0 sampai 1 dari jarak
+(km), jam, libur (0/1), hujan (mm/jam), dan suhu (°C), dengan urutan fitur yang sama di Python
+(`risk.FEATURES`) dan Kotlin (`RiskModelSpec.FEATURES`). Masukan distandarisasi dengan rata-rata dan
+simpangan baku data latih yang disimpan di `risk_meta.json`.
+
+**Monoton sejak rancangan** (`monotone.py`). Jarak, hujan, atau suhu yang naik tidak pernah
+menurunkan risiko, dan hari libur tidak pernah menaikkannya, untuk semua masukan. Caranya: bobot
+lapis pertama dari fitur itu dijaga tandanya, bobot lapis berikutnya tidak pernah negatif, dan
+aktivasinya campuran ReLU, cermin ReLU, dan clip yang semuanya tidak pernah turun (Runje dan
+Shankaranarayana, 2023). Hanya jam yang bebas, karena jam sibuk dan malam adalah rentang. Tanpa ini,
+MLP biasa sempat menilai tempat 0,3 km sedikit lebih berisiko daripada tempat 1,5 km, sehingga
+tempat yang lebih jauh naik di atas tempat yang lebih dekat dengan ulasan yang sama.
+
+**Data simulasi.** Tidak ada data perjalanan nyata. `simulate_trips` membuat 1.000 perjalanan acak
+(jarak 0,1–8 km, jam 0–23, 15% libur, separuh hujan, suhu 24–36 °C) dengan seed 42, lalu memberi
+label dengan `rule_risk`. Datanya dibuat ulang di notebook, jadi tidak ada CSV yang disimpan.
+Hasil model hanya menunjukkan bahwa MLP mengikuti aturan ini, bukan akurasi risiko nyata.
+
+**Aturan simulasi.** PRD hanya menulis aturan MVP, yang tidak memakai jam, libur, dan suhu. Aturan
+di bawah sama dengan aturan MVP pada kondisi normal, lalu ditambah penyesuaian kecil. Tambahan ini
+asumsi tim ML dan perlu disetujui tim:
+
+| Kondisi | Risiko |
+|---|---|
+| Cerah, ≤ 3 km / > 3 km (MVP) | 0,2 / 0,4 |
+| Hujan, ≤ 3 km / > 3 km (MVP) | 0,5 / 0,8 |
+| Hujan lebat ≥ 10 mm/jam | +0,1 |
+| Jam sibuk 07–09 atau 16–19, bukan hari libur | +0,1 |
+| Malam 22–04 | +0,05 |
+| Cerah, suhu ≥ 33 °C, dan jarak > 1 km | +0,05 |
+| Batas akhir | 0,05–0,95 |
+
+**Hasil** (`reports/risk_report.md`, versi `risk-mlp-2026-12-15`, split acak 700/150/150):
+
+- MAE uji 0,032 (target PRD ≤ 0,10). Sebagai pembanding, aturan MVP saja mendapat 0,049 pada data
+  uji yang sama, karena tidak mengikuti jam, hujan lebat, dan panas.
+- Arah risiko: 0 kegagalan untuk jarak, hujan, suhu, dan libur, baik pada 20 pasang uji per fitur
+  (termasuk uji hujan PRD), 1.000 pasang tambahan per fitur, maupun sapuan bertahap dari 150 baris
+  uji. Notebook dan ekspor berhenti bila ada bobot yang salah tanda atau langkah yang salah arah.
+- Kelemahan yang tersisa: tambahan jam sibuk saat hujan dan dekat belum terikuti (sekitar 0,53–0,54,
+  aturannya 0,60). MAE tetap jauh di bawah target.
+- Selisih Keras dan TFLite 3e-07. Ukuran `route_risk.tflite` sekitar 7 KB.
+
+Di aplikasi, `LiteRtRiskPredictor` menjalankan model ini. Bila model gagal dimuat atau keluarannya
+di luar 0..1, pencarian memakai aturan MVP (`RuleRiskPredictor`). Tanpa cuaca, risiko tetap 0,5 dan
+model tidak dipanggil (PRD P1-4).
