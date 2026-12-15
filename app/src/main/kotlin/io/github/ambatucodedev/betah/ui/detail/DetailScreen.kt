@@ -17,6 +17,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -26,10 +27,14 @@ import androidx.compose.ui.semantics.semantics
 import io.github.ambatucodedev.betah.R
 import io.github.ambatucodedev.betah.core.model.Aspect
 import io.github.ambatucodedev.betah.core.model.AspectCount
+import io.github.ambatucodedev.betah.core.model.AspectPrediction
 import io.github.ambatucodedev.betah.core.model.OpenState
 import io.github.ambatucodedev.betah.core.model.PlaceDetail
 import io.github.ambatucodedev.betah.core.model.PlaceResult
+import io.github.ambatucodedev.betah.core.model.ReviewSentence
 import io.github.ambatucodedev.betah.core.model.SearchNotice
+import io.github.ambatucodedev.betah.core.model.SentimentLabel
+import io.github.ambatucodedev.betah.core.model.UserReview
 import io.github.ambatucodedev.betah.core.testing.SampleData
 import io.github.ambatucodedev.betah.ui.component.BetahFontScalePreview
 import io.github.ambatucodedev.betah.ui.component.BetahPreviews
@@ -45,6 +50,9 @@ import io.github.ambatucodedev.betah.ui.search.SkeletonCard
 import io.github.ambatucodedev.betah.ui.search.StateMessage
 import io.github.ambatucodedev.betah.ui.theme.BetahSpacing
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
+import java.time.Instant
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
 
 /**
@@ -60,11 +68,18 @@ fun DetailScreen(
     onRetry: () -> Unit,
     onOpenSimulasi: () -> Unit,
     onOpenRoute: (PlaceResult) -> Boolean,
+    ownReview: OwnReviewState,
+    onWriteReview: () -> Unit,
+    onDeleteOwnReview: () -> Unit,
+    reviewDeleteFailed: Flow<Unit>,
     modifier: Modifier = Modifier
 ) {
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val say: (String) -> Unit = { message -> scope.launch { snackbar.showSnackbar(message) } }
+    LaunchedEffect(reviewDeleteFailed) {
+        reviewDeleteFailed.collect { snackbar.showSnackbar("Ulasan belum terhapus. Coba lagi.") }
+    }
 
     Box(
         modifier = modifier
@@ -113,6 +128,9 @@ fun DetailScreen(
                         detail = state.detail,
                         offline = state.offline,
                         onOpenSimulasi = onOpenSimulasi,
+                        ownReview = ownReview,
+                        onWriteReview = onWriteReview,
+                        onDeleteOwnReview = onDeleteOwnReview,
                         onRoute = { place ->
                             when (routeState(place.isSample, state.offline)) {
                                 RouteState.SAMPLE -> Unit
@@ -137,7 +155,10 @@ private fun LoadedContent(
     detail: PlaceDetail,
     offline: Boolean,
     onOpenSimulasi: () -> Unit,
-    onRoute: (PlaceResult) -> Unit
+    onRoute: (PlaceResult) -> Unit,
+    ownReview: OwnReviewState,
+    onWriteReview: () -> Unit,
+    onDeleteOwnReview: () -> Unit
 ) {
     val place = detail.place
     val colors = BetahTheme.colors
@@ -192,6 +213,7 @@ private fun LoadedContent(
     bigQuoteOf(place, detail.quotes, DETAIL_ASPECTS)?.let { quote ->
         Box(Modifier.padding(vertical = BetahSpacing.sm)) { BigQuote(quote, place.isSample) }
     }
+    OwnReviewSection(ownReview, onWriteReview = onWriteReview, onDelete = onDeleteOwnReview)
 
     when (routeState(place.isSample, offline)) {
         RouteState.SAMPLE -> {
@@ -242,11 +264,50 @@ private val realPlace = SampleData.quietCafe.copy(
 )
 
 @Composable
-private fun DetailPreview(state: DetailUiState) {
+private fun DetailPreview(state: DetailUiState, ownReview: OwnReviewState = OwnReviewState.None) {
     BetahTheme {
-        DetailScreen(state, onBack = {}, onRetry = {}, onOpenSimulasi = {}, onOpenRoute = { true })
+        DetailScreen(
+            state,
+            onBack = {},
+            onRetry = {},
+            onOpenSimulasi = {},
+            onOpenRoute = { true },
+            ownReview = ownReview,
+            onWriteReview = {},
+            onDeleteOwnReview = {},
+            reviewDeleteFailed = emptyFlow()
+        )
     }
 }
+
+private val previewOwnReview = UserReview(
+    placeId = "kopi-teduh",
+    text = "Colokan ada di tiap meja. Wifinya lambat pas sore. Tempatnya sepi, enak buat fokus.",
+    sentences = listOf(
+        ReviewSentence(
+            "Colokan ada di tiap meja.",
+            mapOf(Aspect.POWER_OUTLET to AspectPrediction(SentimentLabel.POSITIVE, 0.9f))
+        ),
+        ReviewSentence(
+            "Wifinya lambat pas sore.",
+            mapOf(Aspect.WIFI to AspectPrediction(SentimentLabel.NEGATIVE, 0.9f))
+        ),
+        ReviewSentence(
+            "Tempatnya sepi, enak buat fokus.",
+            mapOf(Aspect.CROWD to AspectPrediction(SentimentLabel.NEGATIVE, 0.6f)),
+            corrected = mapOf(Aspect.CROWD to SentimentLabel.POSITIVE)
+        )
+    ),
+    modelVersion = "preview",
+    savedAt = Instant.parse("2026-12-02T03:00:00Z")
+)
+
+@BetahPreviews
+@Composable
+private fun DetailOwnReviewPreview() = DetailPreview(
+    DetailUiState.Loaded(sampleDetail, false),
+    OwnReviewState.Present(previewOwnReview)
+)
 
 @BetahPreviews
 @Composable

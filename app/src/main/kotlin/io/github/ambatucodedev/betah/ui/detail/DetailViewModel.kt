@@ -10,11 +10,16 @@ import io.github.ambatucodedev.betah.BetahApplication
 import io.github.ambatucodedev.betah.core.model.DataUnavailableException
 import io.github.ambatucodedev.betah.core.model.GetPlaceDetail
 import io.github.ambatucodedev.betah.core.model.SearchQuery
+import io.github.ambatucodedev.betah.core.model.UserReviews
 import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
 /**
@@ -27,7 +32,8 @@ class DetailViewModel(
     private val placeId: String,
     private val getPlaceDetail: GetPlaceDetail,
     private val query: suspend () -> SearchQuery?,
-    simulation: SimulationStore
+    simulation: SimulationStore,
+    private val reviews: UserReviews
 ) : ViewModel() {
 
     private val state = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
@@ -35,15 +41,60 @@ class DetailViewModel(
 
     private var loadJob: Job? = null
 
+    private val ownReviewState = MutableStateFlow<OwnReviewState>(OwnReviewState.Loading)
+
+    /** The user's own review of this place, kept apart from the bundled data (PRD P1-5). */
+    val ownReview: StateFlow<OwnReviewState> = ownReviewState.asStateFlow()
+
+    private val reviewFailures = Channel<Unit>(Channel.BUFFERED)
+
+    /** Emits once each time deleting the own review fails. */
+    val reviewEvents: Flow<Unit> = reviewFailures.receiveAsFlow()
+
+    private var reviewJob: Job? = null
+
     init {
         viewModelScope.launch {
             // A loaded place stays on screen while it reloads, so the page keeps its scroll
             // instead of flashing skeletons on every Simulation change.
             simulation.state.collect { load(keepShown = true) }
         }
+        refreshOwnReview()
     }
 
     fun onRetry() = load(keepShown = false)
+
+    /** Reads the own review again, for example after Tulis Ulasan closes. */
+    fun refreshOwnReview() {
+        reviewJob?.cancel()
+        // A shown review stays while it reloads, so the card does not blink.
+        if (ownReviewState.value !is OwnReviewState.Present) {
+            ownReviewState.value = OwnReviewState.Loading
+        }
+        reviewJob = viewModelScope.launch {
+            ownReviewState.value = try {
+                reviews.get(placeId)?.let { OwnReviewState.Present(it) } ?: OwnReviewState.None
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                OwnReviewState.Failed
+            }
+        }
+    }
+
+    fun onDeleteOwnReview() {
+        reviewJob?.cancel()
+        reviewJob = viewModelScope.launch {
+            try {
+                reviews.delete(placeId)
+                ownReviewState.value = OwnReviewState.None
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                reviewFailures.send(Unit)
+            }
+        }
+    }
 
     /** Starts a fresh load; an older one still running is dropped. */
     private fun load(keepShown: Boolean) {
@@ -74,7 +125,8 @@ class DetailViewModel(
                         placeId = placeId,
                         getPlaceDetail = container.getPlaceDetail,
                         query = query,
-                        simulation = container.simulationStore
+                        simulation = container.simulationStore,
+                        reviews = container.userReviews
                     )
                 }
             }

@@ -344,7 +344,7 @@ internal fun bigQuoteOf(place: PlaceResult, quotes: Map<Aspect, String>, order: 
     place.quote ?: order.firstNotNullOfOrNull { quotes[it] }
 
 @DrawableRes
-private fun Aspect.detailIcon(): Int = when (this) {
+internal fun Aspect.detailIcon(): Int = when (this) {
     Aspect.POWER_OUTLET -> RequestedAspect.POWER_OUTLET.iconRes()
     Aspect.CROWD -> RequestedAspect.QUIET.iconRes()
     Aspect.WIFI -> RequestedAspect.WIFI.iconRes()
