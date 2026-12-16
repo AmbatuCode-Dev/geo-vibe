@@ -35,6 +35,7 @@ import io.github.ambatucodedev.betah.core.model.ReviewSentence
 import io.github.ambatucodedev.betah.core.model.SearchNotice
 import io.github.ambatucodedev.betah.core.model.SentimentLabel
 import io.github.ambatucodedev.betah.core.model.UserReview
+import io.github.ambatucodedev.betah.core.model.Weather
 import io.github.ambatucodedev.betah.core.testing.SampleData
 import io.github.ambatucodedev.betah.ui.component.BetahFontScalePreview
 import io.github.ambatucodedev.betah.ui.component.BetahPreviews
@@ -48,6 +49,7 @@ import io.github.ambatucodedev.betah.ui.search.NoticeBanner
 import io.github.ambatucodedev.betah.ui.search.SecondaryButton
 import io.github.ambatucodedev.betah.ui.search.SkeletonCard
 import io.github.ambatucodedev.betah.ui.search.StateMessage
+import io.github.ambatucodedev.betah.ui.simulation.SUNNY
 import io.github.ambatucodedev.betah.ui.theme.BetahSpacing
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 import java.time.Instant
@@ -127,6 +129,7 @@ fun DetailScreen(
                     is DetailUiState.Loaded -> LoadedContent(
                         detail = state.detail,
                         offline = state.offline,
+                        weather = state.weather,
                         onOpenSimulasi = onOpenSimulasi,
                         ownReview = ownReview,
                         onWriteReview = onWriteReview,
@@ -154,6 +157,7 @@ fun DetailScreen(
 private fun LoadedContent(
     detail: PlaceDetail,
     offline: Boolean,
+    weather: Weather?,
     onOpenSimulasi: () -> Unit,
     onRoute: (PlaceResult) -> Unit,
     ownReview: OwnReviewState,
@@ -187,7 +191,12 @@ private fun LoadedContent(
         )
     }
     PriceCard(place.priceRange, place.priceCheckedAt)
-    detail.notices.sortedBy { it.ordinal }.forEach { NoticeBanner(it) }
+    TravelAdviceCard(
+        place = place,
+        weather = weather,
+        weatherKnown = SearchNotice.WEATHER_UNAVAILABLE !in detail.notices
+    )
+    detailBanners(detail.notices).forEach { NoticeBanner(it) }
 
     Column(
         modifier = Modifier.padding(top = BetahSpacing.sm),
@@ -305,20 +314,21 @@ private val previewOwnReview = UserReview(
 @BetahPreviews
 @Composable
 private fun DetailOwnReviewPreview() = DetailPreview(
-    DetailUiState.Loaded(sampleDetail, false),
+    DetailUiState.Loaded(sampleDetail, false, SUNNY),
     OwnReviewState.Present(previewOwnReview)
 )
 
 @BetahPreviews
 @Composable
-private fun DetailSamplePreview() = DetailPreview(DetailUiState.Loaded(sampleDetail, false))
+private fun DetailSamplePreview() = DetailPreview(DetailUiState.Loaded(sampleDetail, false, SUNNY))
 
 @BetahPreviews
 @Composable
 private fun DetailRealOnlinePreview() = DetailPreview(
     DetailUiState.Loaded(
         PlaceDetail(realPlace, mapOf(Aspect.CROWD to "Sore agak ramai."), null),
-        offline = false
+        offline = false,
+        weather = SUNNY
     )
 )
 
@@ -350,4 +360,5 @@ private fun DetailFailedPreview() = DetailPreview(DetailUiState.Failed)
 
 @BetahFontScalePreview
 @Composable
-private fun DetailFontScalePreview() = DetailPreview(DetailUiState.Loaded(sampleDetail, false))
+private fun DetailFontScalePreview() =
+    DetailPreview(DetailUiState.Loaded(sampleDetail, false, SUNNY))
