@@ -1,5 +1,6 @@
 package io.github.ambatucodedev.betah.ui.search
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -157,6 +158,20 @@ internal fun NoticeBanner(notice: SearchNotice) {
 
         SearchNotice.NO_REVIEWS_NEARBY -> return
     }
+    val icon = if (notice == SearchNotice.WEATHER_UNAVAILABLE) {
+        R.drawable.ic_cloud_off
+    } else {
+        R.drawable.ic_tune
+    }
+    NoteBanner(icon, text)
+}
+
+/** The search used the area because the phone's position was not available. */
+@Composable
+internal fun AreaInsteadBanner(text: String) = NoteBanner(R.drawable.ic_location_on, text)
+
+@Composable
+private fun NoteBanner(@DrawableRes icon: Int, text: String) {
     val colors = BetahTheme.colors
     Row(
         modifier = Modifier
@@ -166,15 +181,7 @@ internal fun NoticeBanner(notice: SearchNotice) {
         horizontalArrangement = Arrangement.spacedBy(BetahSpacing.md)
     ) {
         Icon(
-            painter = painterResource(
-                if (notice ==
-                    SearchNotice.WEATHER_UNAVAILABLE
-                ) {
-                    R.drawable.ic_cloud_off
-                } else {
-                    R.drawable.ic_tune
-                }
-            ),
+            painter = painterResource(icon),
             contentDescription = null,
             tint = colors.ink,
             modifier = Modifier.size(20.dp)

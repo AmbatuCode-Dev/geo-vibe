@@ -37,13 +37,18 @@ sealed interface ResultState {
     ) : ResultState
 }
 
+/**
+ * @property lostPosition The last search wanted the phone's position but had to use the area. Hasil
+ * and Detail say so: after process death the user never saw the message on Cari.
+ */
 data class SearchUiState(
     val form: SearchForm = SearchForm(),
     val areas: AreasState = AreasState.Loading,
     val cariError: CariError? = null,
     val isSearchingFromCari: Boolean = false,
     val result: ResultState = ResultState.Idle,
-    val gps: GpsState = GpsState.Off
+    val gps: GpsState = GpsState.Off,
+    val lostPosition: Boolean = false
 ) {
     val selectedArea: Area?
         get() = (areas as? AreasState.Ready)?.areas?.firstOrNull { it.id == form.areaId }

@@ -2,6 +2,7 @@ package io.github.ambatucodedev.betah.ui.format
 
 import io.github.ambatucodedev.betah.ui.search.GpsFailure
 import io.github.ambatucodedev.betah.ui.search.GpsState
+import io.github.ambatucodedev.betah.ui.search.SearchUiState
 
 // Copy for searching from the phone's position (Figma 265:1332, 265:1429, 265:1579).
 
@@ -41,6 +42,16 @@ fun locationMessage(gps: GpsState, areaName: String): LocationMessage? = when (g
             opensSettings = true
         )
     }
+}
+
+/**
+ * Says on Hasil and Detail that the search used the area instead of the phone's position. A
+ * simulated location replaces both, so there is nothing to say then.
+ */
+fun areaInsteadNote(state: SearchUiState, locationSimulated: Boolean): String? {
+    val area = state.selectedArea
+    if (!state.lostPosition || locationSimulated || area == null) return null
+    return locationMessage(state.gps, area.name)?.text
 }
 
 /** Body of the empty state when the user searched from somewhere without any places. */

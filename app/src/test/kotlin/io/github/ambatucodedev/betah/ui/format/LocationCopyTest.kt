@@ -1,8 +1,12 @@
 package io.github.ambatucodedev.betah.ui.format
 
 import io.github.ambatucodedev.betah.core.model.GeoPoint
+import io.github.ambatucodedev.betah.core.testing.SampleData
+import io.github.ambatucodedev.betah.ui.search.AreasState
 import io.github.ambatucodedev.betah.ui.search.GpsFailure
 import io.github.ambatucodedev.betah.ui.search.GpsState
+import io.github.ambatucodedev.betah.ui.search.SearchForm
+import io.github.ambatucodedev.betah.ui.search.SearchUiState
 import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -56,6 +60,23 @@ class LocationCopyTest {
             ),
             locationMessage(GpsState.Failed(GpsFailure.DENIED_FOR_GOOD), "Tebet")
         )
+    }
+
+    @Test
+    fun saysWhenTheAreaReplacedThePosition() {
+        val lost = SearchUiState(
+            form = SearchForm(areaId = "tebet"),
+            areas = AreasState.Ready(SampleData.areas),
+            gps = GpsState.Failed(GpsFailure.DENIED),
+            lostPosition = true
+        )
+        assertEquals(
+            "Izin lokasi ditolak, jadi Betah tetap pakai Tebet.",
+            areaInsteadNote(lost, locationSimulated = false)
+        )
+        assertNull(areaInsteadNote(lost, locationSimulated = true))
+        // Refused on Cari, where the message already was.
+        assertNull(areaInsteadNote(lost.copy(lostPosition = false), locationSimulated = false))
     }
 
     @Test

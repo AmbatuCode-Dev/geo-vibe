@@ -44,6 +44,7 @@ import io.github.ambatucodedev.betah.ui.component.SampleTag
 import io.github.ambatucodedev.betah.ui.format.DETAIL_ASPECTS
 import io.github.ambatucodedev.betah.ui.format.distanceFromYou
 import io.github.ambatucodedev.betah.ui.format.openStateLabel
+import io.github.ambatucodedev.betah.ui.search.AreaInsteadBanner
 import io.github.ambatucodedev.betah.ui.search.BackButton
 import io.github.ambatucodedev.betah.ui.search.NoticeBanner
 import io.github.ambatucodedev.betah.ui.search.SecondaryButton
@@ -74,7 +75,8 @@ fun DetailScreen(
     onWriteReview: () -> Unit,
     onDeleteOwnReview: () -> Unit,
     reviewDeleteFailed: Flow<Unit>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    areaInsteadNote: String? = null
 ) {
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -128,6 +130,7 @@ fun DetailScreen(
 
                     is DetailUiState.Loaded -> LoadedContent(
                         detail = state.detail,
+                        areaInsteadNote = areaInsteadNote,
                         offline = state.offline,
                         weather = state.weather,
                         onOpenSimulasi = onOpenSimulasi,
@@ -156,6 +159,7 @@ fun DetailScreen(
 @Composable
 private fun LoadedContent(
     detail: PlaceDetail,
+    areaInsteadNote: String?,
     offline: Boolean,
     weather: Weather?,
     onOpenSimulasi: () -> Unit,
@@ -190,6 +194,8 @@ private fun LoadedContent(
             color = colors.muted
         )
     }
+    // Right below the distance: that is measured from the area now.
+    if (areaInsteadNote != null) AreaInsteadBanner(areaInsteadNote)
     PriceCard(place.priceRange, place.priceCheckedAt)
     TravelAdviceCard(
         place = place,

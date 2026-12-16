@@ -349,6 +349,41 @@ class SearchViewModelGpsTest {
         assertFalse(vm.done.form.useGps)
         assertNull(vm.done.position)
         assertEquals(1, phone.calls)
+        assertTrue(vm.state.lostPosition)
+    }
+
+    @Test
+    fun restoredHasilWithoutPermissionSaysItUsedTheArea() = runTest(mainRule.dispatcher) {
+        phone.allowed = false
+        val vm = viewModel(savedWith(SearchForm(text = "sepi", areaId = "tebet", useGps = true)))
+        vm.onHasilShown()
+        advanceUntilIdle()
+        assertEquals(SampleData.tebet.center, searchPlaces.queries.single().location)
+        assertTrue(vm.state.lostPosition)
+
+        vm.onRetrySearch()
+        advanceUntilIdle()
+        assertTrue(vm.state.lostPosition)
+    }
+
+    @Test
+    fun restoredDetailWithoutPermissionSaysItUsedTheArea() = runTest(mainRule.dispatcher) {
+        phone.allowed = false
+        val vm = viewModel(savedWith(SearchForm(text = "sepi", areaId = "tebet", useGps = true)))
+        assertEquals(SampleData.tebet.center, vm.detailQuery()?.location)
+        assertTrue(vm.state.lostPosition)
+    }
+
+    @Test
+    fun aNewSearchFromCariForgetsTheLostPosition() = runTest(mainRule.dispatcher) {
+        phone.allowed = false
+        val vm = viewModel(savedWith(SearchForm(text = "sepi", areaId = "tebet", useGps = true)))
+        vm.onHasilShown()
+        advanceUntilIdle()
+        assertTrue(vm.state.lostPosition)
+        vm.onSearch()
+        advanceUntilIdle()
+        assertFalse(vm.state.lostPosition)
     }
 
     @Test

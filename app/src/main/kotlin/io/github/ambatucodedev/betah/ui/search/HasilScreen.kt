@@ -69,7 +69,8 @@ fun HasilScreen(
     modifier: Modifier = Modifier,
     offline: Boolean = false,
     locationSimulated: Boolean = false,
-    onOpenSimulasi: () -> Unit = {}
+    onOpenSimulasi: () -> Unit = {},
+    areaInsteadNote: String? = null
 ) {
     var showAreas by rememberSaveable { mutableStateOf(false) }
     // While Simulasi picks the location, an area pick would only be overridden.
@@ -94,6 +95,7 @@ fun HasilScreen(
             verticalArrangement = Arrangement.spacedBy(BetahSpacing.md)
         ) {
             if (offline) item { OfflineBanner() }
+            if (areaInsteadNote != null) item { AreaInsteadBanner(areaInsteadNote) }
             when (result) {
                 ResultState.Idle, ResultState.Loading -> loadingContent(form, onBack)
 

@@ -38,6 +38,7 @@ import io.github.ambatucodedev.betah.ui.detail.DetailScreen
 import io.github.ambatucodedev.betah.ui.detail.DetailUiState
 import io.github.ambatucodedev.betah.ui.detail.DetailViewModel
 import io.github.ambatucodedev.betah.ui.detail.openRoute
+import io.github.ambatucodedev.betah.ui.format.areaInsteadNote
 import io.github.ambatucodedev.betah.ui.format.simulationSummary
 import io.github.ambatucodedev.betah.ui.review.TulisUlasanEvent
 import io.github.ambatucodedev.betah.ui.review.TulisUlasanScreen
@@ -64,6 +65,7 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
     val viewModel: SearchViewModel = viewModel(factory = SearchViewModel.Factory)
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val areaInsteadNote = areaInsteadNote(state, locationSimulated = simulation.area != null)
 
     LaunchedEffect(viewModel) {
         viewModel.navigateToHasil.collect {
@@ -159,7 +161,8 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                     locationSimulated = simulation.area != null,
                     onOpenSimulasi = {
                         entry.ifResumed { navController.navigate(SimulasiRoute) }
-                    }
+                    },
+                    areaInsteadNote = areaInsteadNote
                 )
             }
             composable<DetailRoute> { entry ->
@@ -204,7 +207,8 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                         }
                     },
                     onDeleteOwnReview = detailViewModel::onDeleteOwnReview,
-                    reviewDeleteFailed = detailViewModel.reviewEvents
+                    reviewDeleteFailed = detailViewModel.reviewEvents,
+                    areaInsteadNote = areaInsteadNote
                 )
             }
             composable<TulisUlasanRoute> { entry ->

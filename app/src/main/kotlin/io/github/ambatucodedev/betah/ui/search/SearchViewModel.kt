@@ -48,7 +48,13 @@ class SearchViewModel(
     private val locationSource: DeviceLocationSource
 ) : ViewModel() {
 
-    private val state = MutableStateFlow(SearchUiState(form = restoreForm()))
+    /**
+     * The form as saved, or an empty one. Until there is a result, Hasil and Detail search with it:
+     * the live form loses [SearchForm.useGps] as soon as the position turns out to be unavailable.
+     */
+    private val restoredForm = restoreForm()
+
+    private val state = MutableStateFlow(SearchUiState(form = restoredForm))
     val uiState: StateFlow<SearchUiState> = state.asStateFlow()
 
     private val navigation = Channel<Unit>(Channel.BUFFERED)
@@ -170,7 +176,9 @@ class SearchViewModel(
     }
 
     private fun searchFromCari(search: Search) {
-        state.update { it.copy(isSearchingFromCari = true, cariError = null) }
+        state.update {
+            it.copy(isSearchingFromCari = true, cariError = null, lostPosition = false)
+        }
         searchJob?.cancel()
         searching = search
         searchJob = viewModelScope.launch {
@@ -190,7 +198,7 @@ class SearchViewModel(
 
     /** Hasil without a result (after process death) searches again from the saved form. */
     fun onHasilShown() {
-        if (state.value.result == ResultState.Idle) searchFromHasil(Search(state.value.form))
+        if (state.value.result == ResultState.Idle) searchFromHasil(shownSearch())
     }
 
     fun onSearchWithoutPrice() {
@@ -227,7 +235,7 @@ class SearchViewModel(
     private fun shownSearch(): Search = when (val result = state.value.result) {
         is ResultState.Done -> Search(result.form, result.position)
         ResultState.Loading -> searching ?: Search(state.value.form)
-        ResultState.Idle -> Search(state.value.form)
+        ResultState.Idle -> Search(restoredForm)
     }
 
     private fun searchFromHasil(search: Search) {
@@ -267,6 +275,7 @@ class SearchViewModel(
         val needsPosition = search.form.useGps && search.position == null
         if (!needsPosition || simulation.state.value.area != null) return search
         val position = gpsPosition()
+        state.update { it.copy(lostPosition = position == null) }
         return if (position == null) {
             Search(search.form.copy(useGps = false))
         } else {
