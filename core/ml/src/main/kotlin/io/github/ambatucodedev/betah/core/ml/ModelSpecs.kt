@@ -21,4 +21,13 @@ object RiskModelSpec {
 
     /** Input is float32 `[1, FEATURE_COUNT]`, output is float32 `[1, 1]`. */
     const val FEATURE_COUNT = 5
+
+    /** Feature order of the input tensor, the same as `FEATURES` in `ml/src/geovibe_ml/risk.py`. */
+    val FEATURES = listOf(
+        "distance_km",
+        "hour",
+        "is_holiday",
+        "rain_mm_per_hour",
+        "temperature_c"
+    )
 }

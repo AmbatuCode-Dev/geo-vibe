@@ -25,8 +25,9 @@ class AppContainer(
     val aspectClassifier: AspectClassifier,
     weatherSource: WeatherSource,
     val userReviews: UserReviews,
-    // Model 2 (MLP) replaces this when core:ml has it; TripRisk falls back to the rules anyway.
-    riskPredictor: RiskPredictor = RuleRiskPredictor()
+    // The app passes Model 2 (the MLP); JVM tests keep the rules. TripRisk falls back to the
+    // rules whenever the model fails.
+    val riskPredictor: RiskPredictor = RuleRiskPredictor()
 ) {
     val catalogRepository = CatalogRepository(bundleReader)
 

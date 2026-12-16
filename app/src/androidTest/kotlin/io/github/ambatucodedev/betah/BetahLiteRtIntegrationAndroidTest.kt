@@ -3,6 +3,7 @@ package io.github.ambatucodedev.betah
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.ambatucodedev.betah.core.ml.LiteRtAspectClassifier
+import io.github.ambatucodedev.betah.core.ml.LiteRtRiskPredictor
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
 import io.github.ambatucodedev.betah.core.model.SearchNotice
 import io.github.ambatucodedev.betah.core.model.SearchOutcome
@@ -24,6 +25,7 @@ class BetahLiteRtIntegrationAndroidTest {
         val app = ApplicationProvider.getApplicationContext<BetahApplication>()
         val container = app.container
         assertTrue(container.aspectClassifier is LiteRtAspectClassifier)
+        assertTrue(container.riskPredictor is LiteRtRiskPredictor)
 
         val tebet = container.areaSource.areas().first { it.id == "tebet" }
         val query = SearchQuery(
