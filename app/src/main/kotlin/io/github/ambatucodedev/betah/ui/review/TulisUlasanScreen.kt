@@ -192,7 +192,7 @@ private fun Form(
     val colors = BetahTheme.colors
     var sheetOpen by rememberSaveable { mutableStateOf(false) }
     var deleteOpen by rememberSaveable { mutableStateOf(false) }
-    // The open label choices, as "sentence index:aspect" so it survives rotation.
+    // The open label choices, as a [labelKey] so they survive rotation and a new AI reading.
     var expanded by rememberSaveable { mutableStateOf<String?>(null) }
     // Corrections of the stored review, matched to the current sentences by text.
     val savedCorrections = carryCorrections(
@@ -214,7 +214,13 @@ private fun Form(
         verticalArrangement = Arrangement.spacedBy(BetahSpacing.lg)
     ) {
         PrivacyNote()
-        ReviewField(text = state.text, tooLong = state.tooLong, onTextChange = onTextChange)
+        ReviewField(
+            text = state.text,
+            tooLong = state.tooLong,
+            reading = state.reading,
+            busy = state.busy,
+            onTextChange = onTextChange
+        )
 
         Column(verticalArrangement = Arrangement.spacedBy(BetahSpacing.sm)) {
             Text(
@@ -229,12 +235,6 @@ private fun Form(
                 style = BetahTheme.typography.body,
                 color = colors.muted
             )
-            Text(
-                text = if (state.reading) "AI lagi baca…" else "",
-                style = BetahTheme.typography.caption,
-                color = colors.muted,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-            )
         }
 
         if (!state.modelAvailable) ModelBanner()
@@ -244,11 +244,10 @@ private fun Form(
                 number = index + 1,
                 sentence = sentence,
                 savedCorrections = savedCorrections.getOrElse(index) { emptyMap() },
-                expandedAspect = expanded
-                    ?.takeIf { it.substringBefore(':') == index.toString() }
-                    ?.let { Aspect.valueOf(it.substringAfter(':')) },
+                expandedAspect = shownAspects(sentence)
+                    .firstOrNull { labelKey(state.sentences, index, it) == expanded },
                 onChipClick = { aspect ->
-                    val key = "$index:${aspect.name}"
+                    val key = labelKey(state.sentences, index, aspect)
                     expanded = if (expanded == key) null else key
                 },
                 onSelect = { aspect, label ->
@@ -327,13 +326,27 @@ private fun PrivacyNote() {
 }
 
 @Composable
-private fun ReviewField(text: String, tooLong: Boolean, onTextChange: (String) -> Unit) {
+private fun ReviewField(
+    text: String,
+    tooLong: Boolean,
+    reading: Boolean,
+    busy: Boolean,
+    onTextChange: (String) -> Unit
+) {
     val colors = BetahTheme.colors
+    // The field keeps its own copy: text that comes back through the view model can arrive a frame
+    // late, and the keyboard then drops or repeats letters. Read again when [busy] changes, because
+    // the view model ignores typing while it saves.
+    var typed by remember(busy) { mutableStateOf(text) }
     Column(verticalArrangement = Arrangement.spacedBy(BetahSpacing.sm)) {
         Text(text = "Ulasanmu", style = BetahTheme.typography.label, color = colors.ink)
         OutlinedTextField(
-            value = text,
-            onValueChange = onTextChange,
+            value = typed,
+            onValueChange = {
+                typed = it
+                onTextChange(it)
+            },
+            readOnly = busy,
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = FieldMinHeight),
@@ -355,16 +368,24 @@ private fun ReviewField(text: String, tooLong: Boolean, onTextChange: (String) -
             )
         )
         Row(horizontalArrangement = Arrangement.spacedBy(BetahSpacing.sm)) {
+            Box(Modifier.weight(1f)) {
+                Text(
+                    text = if (tooLong) "Kepanjangan. Maksimal 1000 karakter." else "",
+                    style = BetahTheme.typography.caption,
+                    color = colors.negative,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                )
+                // Not a live region: it comes and goes on every pause in typing.
+                if (reading) {
+                    Text(
+                        text = "AI lagi baca…",
+                        style = BetahTheme.typography.caption,
+                        color = colors.muted
+                    )
+                }
+            }
             Text(
-                text = if (tooLong) "Kepanjangan. Maksimal 1000 karakter." else "",
-                style = BetahTheme.typography.caption,
-                color = colors.negative,
-                modifier = Modifier
-                    .weight(1f)
-                    .semantics { liveRegion = LiveRegionMode.Polite }
-            )
-            Text(
-                text = counterLabel(text.length),
+                text = counterLabel(typed.length),
                 style = BetahTheme.typography.caption,
                 color = if (tooLong) colors.negative else colors.muted
             )
@@ -418,7 +439,12 @@ private fun SentenceCard(
         if (aspects.isNotEmpty()) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(BetahSpacing.sm)) {
                 aspects.forEach { aspect ->
-                    ReviewLabelChip(aspect, sentence, onClick = { onChipClick(aspect) })
+                    ReviewLabelChip(
+                        aspect = aspect,
+                        sentence = sentence,
+                        onClick = { onChipClick(aspect) },
+                        expanded = aspect == expandedAspect
+                    )
                 }
             }
         }

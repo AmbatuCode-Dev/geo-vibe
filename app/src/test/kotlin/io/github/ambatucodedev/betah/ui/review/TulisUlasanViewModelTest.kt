@@ -11,6 +11,7 @@ import io.github.ambatucodedev.betah.core.testing.FakeAspectClassifier
 import io.github.ambatucodedev.betah.core.testing.FakeUserReviews
 import io.github.ambatucodedev.betah.ui.search.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -45,6 +46,7 @@ class TulisUlasanViewModelTest {
         var failGet = false
         var failSave = false
         var failDelete = false
+        var saveMillis = 0L
 
         override suspend fun analyze(placeId: String, text: String): ReviewDraft {
             analyzed += text
@@ -57,6 +59,7 @@ class TulisUlasanViewModelTest {
         }
 
         override suspend fun save(draft: ReviewDraft): UserReview {
+            delay(saveMillis)
             if (failSave) throw IllegalStateException("db")
             return inner.save(draft)
         }
@@ -242,18 +245,20 @@ class TulisUlasanViewModelTest {
     }
 
     @Test
-    fun saveStoresCorrectionsAndSignalsSaved() = runTest(mainRule.dispatcher) {
+    fun saveStoresCorrectionsAndFinishes() = runTest(mainRule.dispatcher) {
         val vm = viewModel()
         val events = events(vm)
         advanceUntilIdle()
         vm.onTextChange("Wifinya lambat.")
         advanceUntilIdle()
         vm.onCorrect(0, Aspect.WIFI, SentimentLabel.NEGATIVE)
+        assertFalse(vm.finished.value)
         vm.onSave()
         advanceUntilIdle()
         val stored = fake.reviews.getValue(placeId)
         assertEquals(SentimentLabel.NEGATIVE, stored.sentences[0].corrected[Aspect.WIFI])
-        assertEquals(listOf(TulisUlasanEvent.SAVED), events)
+        assertTrue(vm.finished.value)
+        assertTrue(events.isEmpty())
     }
 
     @Test
@@ -270,18 +275,43 @@ class TulisUlasanViewModelTest {
         assertEquals("Wifinya lambat.", vm.editing.text)
         assertFalse(vm.editing.busy)
         assertTrue(vm.editing.canSave)
+        assertFalse(vm.finished.value)
+
+        reviews.failSave = false
+        vm.onSave()
+        advanceUntilIdle()
+        assertTrue(vm.finished.value)
     }
 
     @Test
-    fun deleteRemovesAndSignals() = runTest(mainRule.dispatcher) {
+    fun editsWhileSavingAreIgnored() = runTest(mainRule.dispatcher) {
+        reviews.saveMillis = 1_000
+        reviews.failSave = true
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onTextChange("Wifinya lambat.")
+        advanceUntilIdle()
+        vm.onSave()
+        runCurrent()
+        assertTrue(vm.editing.busy)
+        vm.onTextChange("Wifinya lambat. Sepi.")
+        vm.onCorrect(0, Aspect.WIFI, SentimentLabel.NEGATIVE)
+        advanceUntilIdle()
+        // What was sent to storage is still what the form shows.
+        assertEquals("Wifinya lambat.", vm.editing.text)
+        assertTrue(vm.editing.sentences[0].corrected.isEmpty())
+        assertTrue(vm.editing.canSave)
+    }
+
+    @Test
+    fun deleteRemovesAndFinishes() = runTest(mainRule.dispatcher) {
         storeReview()
         val vm = viewModel()
-        val events = events(vm)
         advanceUntilIdle()
         vm.onDelete()
         advanceUntilIdle()
         assertNull(fake.reviews[placeId])
-        assertEquals(listOf(TulisUlasanEvent.DELETED), events)
+        assertTrue(vm.finished.value)
     }
 
     @Test
@@ -296,6 +326,7 @@ class TulisUlasanViewModelTest {
         assertTrue(fake.reviews.containsKey(placeId))
         assertEquals(listOf(TulisUlasanEvent.DELETE_FAILED), events)
         assertFalse(vm.editing.busy)
+        assertFalse(vm.finished.value)
     }
 
     @Test

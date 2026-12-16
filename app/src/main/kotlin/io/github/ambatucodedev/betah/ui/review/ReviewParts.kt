@@ -28,7 +28,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.unit.dp
 import io.github.ambatucodedev.betah.core.model.Aspect
@@ -50,14 +52,16 @@ import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 /**
  * One aspect label of a sentence: icon, aspect name, a shape marker (filled dot = positive, ring =
  * negative) and the label text, so the label never depends on colour alone. A corrected label gets
- * the soft accent background. Tappable when [onClick] is set; it then keeps a 48dp touch target.
+ * the soft accent background. Tappable when [onClick] is set; it then keeps a 48dp touch target and
+ * tells TalkBack whether its label choices are open ([expanded]).
  */
 @Composable
 internal fun ReviewLabelChip(
     aspect: Aspect,
     sentence: ReviewSentence,
     onClick: (() -> Unit)?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    expanded: Boolean = false
 ) {
     val colors = BetahTheme.colors
     val label = sentence.label(aspect)
@@ -78,7 +82,14 @@ internal fun ReviewLabelChip(
             .then(clickable)
             .clearAndSetSemantics {
                 contentDescription = description
-                if (onClick != null) role = Role.Button
+                if (onClick != null) {
+                    role = Role.Button
+                    val toggle = {
+                        onClick()
+                        true
+                    }
+                    if (expanded) collapse(action = toggle) else expand(action = toggle)
+                }
             }
     ) {
         Row(
