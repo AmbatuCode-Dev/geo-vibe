@@ -59,6 +59,7 @@ class DetailViewModel(
     val reviewEvents: Flow<Unit> = reviewFailures.receiveAsFlow()
 
     private var reviewJob: Job? = null
+    private var deleteJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -79,8 +80,12 @@ class DetailViewModel(
         if (state.value is DetailUiState.Loaded && loadJob?.isActive != true) load(keepShown = true)
     }
 
-    /** Reads the own review again, for example after Tulis Ulasan closes. */
+    /**
+     * Reads the own review again, for example after Tulis Ulasan closes. A running delete is left
+     * alone: it sets the state itself when it is done.
+     */
     fun refreshOwnReview() {
+        if (deleteJob?.isActive == true) return
         reviewJob?.cancel()
         // A shown review stays while it reloads, so the card does not blink.
         if (ownReviewState.value !is OwnReviewState.Present) {
@@ -98,8 +103,9 @@ class DetailViewModel(
     }
 
     fun onDeleteOwnReview() {
+        if (deleteJob?.isActive == true) return
         reviewJob?.cancel()
-        reviewJob = viewModelScope.launch {
+        deleteJob = viewModelScope.launch {
             try {
                 reviews.delete(placeId)
                 ownReviewState.value = OwnReviewState.None

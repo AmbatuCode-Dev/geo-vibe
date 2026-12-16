@@ -233,6 +233,7 @@ class DetailViewModelTest {
         advanceUntilIdle()
 
         assertEquals(rainy(5), vm.loaded().weather)
+        assertEquals(placeId, vm.loaded().detail.place.id)
     }
 
     @Test
@@ -359,6 +360,20 @@ class DetailViewModelTest {
     }
 
     @Test
+    fun refreshDoesNotCancelRunningDelete() = runTest(mainRule.dispatcher) {
+        storeOwnReview()
+        ownReviews.deleteMillis = 1_000
+        val vm = viewModel()
+        advanceUntilIdle()
+        vm.onDeleteOwnReview()
+        runCurrent()
+        vm.refreshOwnReview() // Detail resumes while the delete still runs
+        advanceUntilIdle()
+        assertTrue(fakeReviews.reviews.isEmpty())
+        assertEquals(OwnReviewState.None, vm.ownReview.value)
+    }
+
+    @Test
     fun deleteFailureKeepsReviewAndSignals() = runTest(mainRule.dispatcher) {
         val saved = storeOwnReview()
         ownReviews.failDelete = true
@@ -381,6 +396,7 @@ class DetailViewModelTest {
     private class FlakyUserReviews(private val inner: UserReviews) : UserReviews by inner {
         var failGet = false
         var failDelete = false
+        var deleteMillis = 0L
 
         override suspend fun get(placeId: String): UserReview? {
             if (failGet) throw IllegalStateException("db")
@@ -388,6 +404,7 @@ class DetailViewModelTest {
         }
 
         override suspend fun delete(placeId: String) {
+            delay(deleteMillis)
             if (failDelete) throw IllegalStateException("db")
             inner.delete(placeId)
         }
