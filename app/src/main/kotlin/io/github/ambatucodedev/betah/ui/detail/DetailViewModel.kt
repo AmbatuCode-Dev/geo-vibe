@@ -29,7 +29,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Loads one place for Detail and loads it again whenever the Simulation changes, so the numbers
- * always match the conditions in the ribbon.
+ * always match the conditions in the ribbon, and on [refresh].
  *
  * @param query The search to see the place from, read again on every load.
  * @param weatherSource The same cached source [getPlaceDetail] computes the trip risk with.
@@ -70,6 +70,14 @@ class DetailViewModel(
     }
 
     fun onRetry() = load(keepShown = false)
+
+    /**
+     * Loads a shown place again, for example when the app comes back after hours: the weather, the
+     * trip risk and the open state belong to now. Does nothing while a load is still running.
+     */
+    fun refresh() {
+        if (state.value is DetailUiState.Loaded && loadJob?.isActive != true) load(keepShown = true)
+    }
 
     /** Reads the own review again, for example after Tulis Ulasan closes. */
     fun refreshOwnReview() {

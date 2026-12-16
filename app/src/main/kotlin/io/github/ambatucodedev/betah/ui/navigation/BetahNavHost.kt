@@ -160,8 +160,10 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                     }
                 }
                 val ownReview by detailViewModel.ownReview.collectAsStateWithLifecycle()
-                // Reads the own review again each time Detail comes back, e.g. after Tulis Ulasan.
+                // Each time Detail comes back: the weather may have changed since, and Tulis Ulasan
+                // may have changed the own review.
                 LifecycleResumeEffect(detailViewModel) {
+                    detailViewModel.refresh()
                     detailViewModel.refreshOwnReview()
                     onPauseOrDispose { }
                 }

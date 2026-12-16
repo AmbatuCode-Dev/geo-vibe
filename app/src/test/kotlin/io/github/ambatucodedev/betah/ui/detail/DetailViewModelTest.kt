@@ -235,6 +235,52 @@ class DetailViewModelTest {
         assertEquals(rainy(5), vm.loaded().weather)
     }
 
+    @Test
+    fun refreshPicksUpChangedWeather() = runTest(mainRule.dispatcher) {
+        val vm = viewModel()
+        advanceUntilIdle()
+        weather.weather = rainy(5)
+
+        vm.refresh()
+
+        assertEquals(SUNNY, vm.loaded().weather) // the page stays while it reloads
+        advanceUntilIdle()
+        assertEquals(rainy(5), vm.loaded().weather)
+        assertEquals(2, details.requests.size)
+    }
+
+    @Test
+    fun refreshRecoversMissingWeather() = runTest(mainRule.dispatcher) {
+        val known = details.details
+        details.details = mapOf(
+            placeId to PlaceDetail(
+                SampleData.quietCafe,
+                emptyMap(),
+                null,
+                setOf(SearchNotice.WEATHER_UNAVAILABLE)
+            )
+        )
+        val vm = viewModel()
+        advanceUntilIdle()
+        assertNull(vm.loaded().weather)
+        details.details = known
+
+        vm.refresh()
+        advanceUntilIdle()
+
+        assertTrue(vm.loaded().detail.notices.isEmpty())
+        assertEquals(SUNNY, vm.loaded().weather)
+    }
+
+    @Test
+    fun refreshWhileLoadingDoesNotStartOver() = runTest(mainRule.dispatcher) {
+        val vm = viewModel(weatherSource = SlowWeatherSource(SUNNY))
+        runCurrent() // the first load is still waiting
+        vm.refresh()
+        advanceUntilIdle()
+        assertEquals(1, details.requests.size)
+    }
+
     private class ThrowingWeatherSource : WeatherSource {
         override suspend fun current(location: GeoPoint, allowNetwork: Boolean): Weather? =
             throw IllegalStateException("weather")
