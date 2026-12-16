@@ -31,7 +31,12 @@ val CHIP_ASPECTS: List<RequestedAspect> = listOf(
     RequestedAspect.PRICE
 )
 
-/** Everything the user filled in on Cari. Saved across process death as JSON. */
+/**
+ * Everything the user filled in on Cari. Saved across process death as JSON.
+ *
+ * @property areaId The chosen area. While [useGps] is on, the one to fall back to.
+ * @property useGps Search from the phone's position. Only the choice is saved, never the position.
+ */
 @Serializable
 data class SearchForm(
     val text: String = "",
@@ -39,7 +44,8 @@ data class SearchForm(
     val crowd: Crowd = Crowd.ANY,
     val radiusKm: Double = DEFAULT_RADIUS_KM,
     val areaId: String? = null,
-    val price: PricePreset = PricePreset.ALL
+    val price: PricePreset = PricePreset.ALL,
+    val useGps: Boolean = false
 ) {
     val requestedAspects: Set<RequestedAspect>
         get() = chipAspects + listOfNotNull(crowd.requested)

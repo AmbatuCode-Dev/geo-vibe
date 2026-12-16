@@ -12,10 +12,12 @@ import io.github.ambatucodedev.betah.BetahApplication
 import io.github.ambatucodedev.betah.core.model.Area
 import io.github.ambatucodedev.betah.core.model.AreaSource
 import io.github.ambatucodedev.betah.core.model.DataUnavailableException
+import io.github.ambatucodedev.betah.core.model.GeoPoint
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
 import io.github.ambatucodedev.betah.core.model.SearchOutcome
 import io.github.ambatucodedev.betah.core.model.SearchPlaces
 import io.github.ambatucodedev.betah.core.model.SearchQuery
+import io.github.ambatucodedev.betah.location.DeviceLocationSource
 import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
 import java.time.Clock
 import java.time.LocalDateTime
@@ -30,6 +32,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 
 /** Holds the Cari form and the latest search for both Cari and Hasil. */
@@ -38,7 +41,8 @@ class SearchViewModel(
     private val searchPlaces: SearchPlaces,
     private val areaSource: AreaSource,
     private val clock: Clock,
-    private val simulation: SimulationStore
+    private val simulation: SimulationStore,
+    private val locationSource: DeviceLocationSource
 ) : ViewModel() {
 
     private val state = MutableStateFlow(SearchUiState(form = restoreForm()))
@@ -51,12 +55,15 @@ class SearchViewModel(
 
     private var areasJob: Job? = null
     private var searchJob: Job? = null
+    private var locateJob: Job? = null
 
     /** The form of the search in flight, from Cari or Hasil; `null` when none is running. */
     private var searchingForm: SearchForm? = null
 
     init {
         loadAreas()
+        // After process death only the choice is back; the position is asked for again.
+        if (state.value.form.useGps) onUseLocation()
         // Results on screen, or on their way, were computed for the old conditions: search again.
         viewModelScope.launch {
             simulation.state.drop(1).collect {
@@ -97,7 +104,55 @@ class SearchViewModel(
         updateForm { copy(radiusKm = snapped) }
     }
 
-    fun onAreaSelect(areaId: String) = updateForm { copy(areaId = areaId) }
+    fun onAreaSelect(areaId: String) {
+        locateJob?.cancel()
+        setGps(GpsState.Off) { copy(areaId = areaId) }
+    }
+
+    fun isLocationAllowed(): Boolean = locationSource.isAllowed()
+
+    /** Searches from the phone's position. The permission dialog comes first, from the screen. */
+    fun onUseLocation() {
+        locateJob?.cancel()
+        if (!locationSource.isAllowed()) {
+            setGps(GpsState.Failed(GpsFailure.DENIED))
+            return
+        }
+        val held = (state.value.gps as? GpsState.Found)?.point
+        setGps(GpsState.Locating)
+        locateJob = viewModelScope.launch {
+            val current = currentPosition()
+            val point = current ?: locationSource.lastKnown() ?: held
+            setGps(
+                if (point == null) {
+                    GpsState.Failed(GpsFailure.NOT_FOUND)
+                } else {
+                    GpsState.Found(point, clock.instant(), isLastKnown = current == null)
+                }
+            )
+        }
+    }
+
+    /** @param canAskAgain Whether Android would still show the dialog after a refusal. */
+    fun onPermissionResult(canAskAgain: Boolean) {
+        if (locationSource.isAllowed()) {
+            onUseLocation()
+        } else {
+            locateJob?.cancel()
+            setGps(
+                GpsState.Failed(
+                    if (canAskAgain) GpsFailure.DENIED else GpsFailure.DENIED_FOR_GOOD
+                )
+            )
+        }
+    }
+
+    /** Back from the phone's settings with the permission on: go on with what the user wanted. */
+    fun onCariShown() {
+        val failure = (state.value.gps as? GpsState.Failed)?.reason
+        val wasDenied = failure == GpsFailure.DENIED || failure == GpsFailure.DENIED_FOR_GOOD
+        if (wasDenied && locationSource.isAllowed()) onUseLocation()
+    }
 
     fun onPriceChange(price: PricePreset) = updateForm { copy(price = price) }
 
@@ -224,6 +279,17 @@ class SearchViewModel(
         }
     }
 
+    private suspend fun currentPosition(): GeoPoint? =
+        withTimeoutOrNull(LOCATE_TIMEOUT_MS) { locationSource.current() }
+
+    /** Keeps [SearchForm.useGps] in step: on only while there is, or may soon be, a position. */
+    private fun setGps(gps: GpsState, change: SearchForm.() -> SearchForm = { this }) {
+        state.update { it.copy(gps = gps) }
+        updateForm {
+            change().copy(useGps = gps == GpsState.Locating || gps is GpsState.Found)
+        }
+    }
+
     private fun updateForm(
         clearError: (CariError) -> Boolean = { false },
         change: SearchForm.() -> SearchForm
@@ -241,6 +307,7 @@ class SearchViewModel(
 
     companion object {
         const val FORM_KEY = "form"
+        private const val LOCATE_TIMEOUT_MS = 10_000L
 
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
@@ -250,7 +317,8 @@ class SearchViewModel(
                     searchPlaces = container.searchPlaces,
                     areaSource = container.areaSource,
                     clock = Clock.systemDefaultZone(),
-                    simulation = container.simulationStore
+                    simulation = container.simulationStore,
+                    locationSource = container.locationSource
                 )
             }
         }

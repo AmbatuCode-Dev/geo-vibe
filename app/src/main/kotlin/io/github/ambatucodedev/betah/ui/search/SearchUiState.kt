@@ -33,11 +33,13 @@ data class SearchUiState(
     val areas: AreasState = AreasState.Loading,
     val cariError: CariError? = null,
     val isSearchingFromCari: Boolean = false,
-    val result: ResultState = ResultState.Idle
+    val result: ResultState = ResultState.Idle,
+    val gps: GpsState = GpsState.Off
 ) {
     val selectedArea: Area?
         get() = (areas as? AreasState.Ready)?.areas?.firstOrNull { it.id == form.areaId }
 
     val canSubmit: Boolean
-        get() = form.canSubmit && selectedArea != null && !isSearchingFromCari
+        get() = form.canSubmit && selectedArea != null && !isSearchingFromCari &&
+            gps != GpsState.Locating
 }
