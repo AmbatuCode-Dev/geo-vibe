@@ -346,10 +346,19 @@ private fun LocationCard(
 @Composable
 private fun LocationMessageBox(message: LocationMessage, onAction: () -> Unit) {
     val colors = BetahTheme.colors
+    val shape = MaterialTheme.shapes.medium
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(colors.ink, MaterialTheme.shapes.medium)
+            .background(colors.ink, shape)
+            // In dark mode the box and the card around it are the same color.
+            .then(
+                if (colors.ink == colors.inkRaised) {
+                    Modifier.border(1.dp, colors.outline, shape)
+                } else {
+                    Modifier
+                }
+            )
             .padding(start = 14.dp, top = BetahSpacing.md, end = 14.dp)
     ) {
         Text(

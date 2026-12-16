@@ -146,7 +146,7 @@ private fun SimulasiLinkRow(onClick: () -> Unit) {
             painter = painterResource(R.drawable.ic_science),
             contentDescription = null,
             tint = colors.amberInk,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(24.dp)
         )
         Text(
             text = "Atur Simulasi",
