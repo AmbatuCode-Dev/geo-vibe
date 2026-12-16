@@ -74,7 +74,7 @@ internal fun TravelAdviceCard(place: PlaceResult, weather: Weather?, weatherKnow
                 modifier = Modifier.size(24.dp)
             )
         }
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(text = title, style = BetahTheme.typography.title, color = colors.ink)
             if (weatherText != null) {
                 Text(text = weatherText, style = BetahTheme.typography.body, color = colors.ink)
