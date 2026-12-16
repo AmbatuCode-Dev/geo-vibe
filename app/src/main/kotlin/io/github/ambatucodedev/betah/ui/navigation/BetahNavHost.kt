@@ -142,7 +142,7 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                     form = state.form,
                     result = state.result,
                     areas = state.areas,
-                    selectedAreaId = state.form.areaId,
+                    selectedAreaId = state.form.areaId.takeUnless { state.form.useGps },
                     onBack = { entry.ifResumed { navController.popBackStack() } },
                     onOpenPlace = { placeId ->
                         entry.ifResumed { navController.navigate(DetailRoute(placeId)) }

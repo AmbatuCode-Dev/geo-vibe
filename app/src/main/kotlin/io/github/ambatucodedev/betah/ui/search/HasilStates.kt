@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import io.github.ambatucodedev.betah.R
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
 import io.github.ambatucodedev.betah.core.model.SearchNotice
+import io.github.ambatucodedev.betah.core.model.SearchOutcome
 import io.github.ambatucodedev.betah.ui.component.BetahFontScalePreview
 import io.github.ambatucodedev.betah.ui.component.BetahPreviews
 import io.github.ambatucodedev.betah.ui.component.BetahPrimaryButton
@@ -48,6 +49,7 @@ import io.github.ambatucodedev.betah.ui.component.PreviewSurface
 import io.github.ambatucodedev.betah.ui.component.focusRing
 import io.github.ambatucodedev.betah.ui.component.pressedLayer
 import io.github.ambatucodedev.betah.ui.format.noResultsBody
+import io.github.ambatucodedev.betah.ui.format.nothingNearbyBody
 import io.github.ambatucodedev.betah.ui.format.querySummaryLine
 import io.github.ambatucodedev.betah.ui.format.requestedAspectLabel
 import io.github.ambatucodedev.betah.ui.theme.BetahColors
@@ -278,6 +280,32 @@ internal fun NoResultsState(
     }
 }
 
+/**
+ * Whether the search from the phone's position found no place at all in the radius. A larger radius
+ * or other needs would not help then; an area with data does.
+ */
+internal fun isNothingNearby(result: ResultState.Done, locationSimulated: Boolean): Boolean =
+    result.outcome == SearchOutcome.NoResults(withoutPriceFilter = false) &&
+        result.position != null &&
+        !locationSimulated
+
+/** The user is somewhere Betah has no data for (Figma 265:1579). */
+@Composable
+internal fun NothingNearbyState(
+    areaNames: List<String>,
+    onSwitchArea: () -> Unit,
+    onEdit: () -> Unit
+) {
+    StateMessage(title = "Di sekitarmu belum ada tempat", body = nothingNearbyBody(areaNames)) {
+        BetahPrimaryButton(
+            text = "Pindah ke area pilot",
+            onClick = onSwitchArea,
+            modifier = Modifier.fillMaxWidth()
+        )
+        SecondaryButton(text = "Ubah pencarian", onClick = onEdit)
+    }
+}
+
 /** The bundled data could not be read (Figma 108:605). */
 @Composable
 internal fun DataUnavailableState(onRetry: () -> Unit, onBack: () -> Unit) {
@@ -457,6 +485,7 @@ private fun HasilMessagesPreview() {
     PreviewSurface {
         NoResultsState(previewForm, withoutPriceFilter = true, onSearchWithoutPrice = {
         }, onEdit = {})
+        NothingNearbyState(listOf("Tebet", "Rawamangun"), onSwitchArea = {}, onEdit = {})
         DataUnavailableState(onRetry = {}, onBack = {})
         NoReviewsIntro(onSwitchArea = {})
     }
