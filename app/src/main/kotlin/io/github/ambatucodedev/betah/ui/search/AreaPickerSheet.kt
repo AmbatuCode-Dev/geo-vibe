@@ -1,5 +1,6 @@
 package io.github.ambatucodedev.betah.ui.search
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -18,6 +19,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -45,7 +47,11 @@ import io.github.ambatucodedev.betah.ui.theme.BetahSize
 import io.github.ambatucodedev.betah.ui.theme.BetahSpacing
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 
-/** Lets the user pick a pilot area as the search location (PRD P0-1). */
+/**
+ * Lets the user pick a pilot area as the search location (PRD P0-1), or their own position.
+ *
+ * @param location Adds the "Lokasimu sekarang" row on top (Figma 265:1332).
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AreaPickerSheet(
@@ -53,7 +59,8 @@ fun AreaPickerSheet(
     selectedId: String?,
     onSelect: (String) -> Unit,
     onDismiss: () -> Unit,
-    onOpenSimulasi: (() -> Unit)? = null
+    onOpenSimulasi: (() -> Unit)? = null,
+    location: LocationChoice? = null
 ) {
     BetahSheet(onDismiss = onDismiss) {
         AreaPickerContent(
@@ -68,10 +75,23 @@ fun AreaPickerSheet(
                     onDismiss()
                     open()
                 }
-            }
+            },
+            location = location?.copy(
+                onSelect = {
+                    onDismiss()
+                    location.onSelect()
+                }
+            )
         )
     }
 }
+
+/**
+ * The "Lokasimu sekarang" row.
+ *
+ * @property asksFirst Android will ask for the permission, and the row says so.
+ */
+data class LocationChoice(val selected: Boolean, val asksFirst: Boolean, val onSelect: () -> Unit)
 
 /** @param onOpenSimulasi Adds an "Atur Simulasi" row under the areas (PRD 8: Cari → Simulasi). */
 @Composable
@@ -79,12 +99,26 @@ internal fun AreaPickerContent(
     areas: List<Area>,
     selectedId: String?,
     onSelect: (String) -> Unit,
-    onOpenSimulasi: (() -> Unit)? = null
+    onOpenSimulasi: (() -> Unit)? = null,
+    location: LocationChoice? = null
 ) {
     PickerList(
         title = "Pilih area",
         footer = { if (onOpenSimulasi != null) SimulasiLinkRow(onOpenSimulasi) }
     ) {
+        if (location != null) {
+            PickerRow(
+                label = "Lokasimu sekarang",
+                selected = location.selected,
+                note = if (location.asksFirst) "HP bakal minta izin lokasi dulu" else null,
+                icon = R.drawable.ic_location_on,
+                onClick = location.onSelect
+            )
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = BetahSpacing.pageMargin),
+                color = BetahTheme.colors.divider
+            )
+        }
         areas.forEach { area ->
             PickerRow(label = area.name, selected = area.id == selectedId) { onSelect(area.id) }
         }
@@ -164,7 +198,13 @@ internal fun PickerList(
 
 /** One choice in a picker sheet: 56dp tall, with a check mark (not only colour) when chosen. */
 @Composable
-internal fun PickerRow(label: String, selected: Boolean, onClick: () -> Unit) {
+internal fun PickerRow(
+    label: String,
+    selected: Boolean,
+    note: String? = null,
+    @DrawableRes icon: Int? = null,
+    onClick: () -> Unit
+) {
     val colors = BetahTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
@@ -187,12 +227,23 @@ internal fun PickerRow(label: String, selected: Boolean, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(BetahSpacing.md)
     ) {
-        Text(
-            text = label,
-            style = BetahTheme.typography.bodyLg,
-            color = colors.ink,
-            modifier = Modifier.weight(1f)
-        )
+        if (icon != null) {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = null,
+                tint = colors.amberInk,
+                modifier = Modifier.size(24.dp)
+            )
+        }
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(text = label, style = BetahTheme.typography.bodyLg, color = colors.ink)
+            if (note != null) {
+                Text(text = note, style = BetahTheme.typography.caption, color = colors.muted)
+            }
+        }
         if (selected) {
             Icon(
                 painter = painterResource(R.drawable.ic_check),
@@ -212,8 +263,13 @@ private val PickerRowHeight = BetahSize.minTouchTarget + BetahSpacing.sm
 @Composable
 private fun AreaPickerPreview() {
     PreviewSurface {
-        AreaPickerContent(SampleData.areas, selectedId = "tebet", onSelect = {
-        }, onOpenSimulasi = {})
+        AreaPickerContent(
+            areas = SampleData.areas,
+            selectedId = "tebet",
+            onSelect = {},
+            onOpenSimulasi = {},
+            location = LocationChoice(selected = false, asksFirst = true, onSelect = {})
+        )
     }
 }
 
@@ -221,6 +277,11 @@ private fun AreaPickerPreview() {
 @Composable
 private fun AreaPickerFontScalePreview() {
     PreviewSurface {
-        AreaPickerContent(SampleData.areas, selectedId = "rawamangun", onSelect = {})
+        AreaPickerContent(
+            areas = SampleData.areas,
+            selectedId = null,
+            onSelect = {},
+            location = LocationChoice(selected = true, asksFirst = false, onSelect = {})
+        )
     }
 }

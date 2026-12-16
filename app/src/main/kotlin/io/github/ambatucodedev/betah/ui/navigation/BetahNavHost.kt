@@ -45,6 +45,8 @@ import io.github.ambatucodedev.betah.ui.review.TulisUlasanViewModel
 import io.github.ambatucodedev.betah.ui.search.CariScreen
 import io.github.ambatucodedev.betah.ui.search.HasilScreen
 import io.github.ambatucodedev.betah.ui.search.SearchViewModel
+import io.github.ambatucodedev.betah.ui.search.openAppSettings
+import io.github.ambatucodedev.betah.ui.search.rememberLocationRequest
 import io.github.ambatucodedev.betah.ui.simulation.SimulasiScreen
 import io.github.ambatucodedev.betah.ui.simulation.SimulasiViewModel
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
@@ -102,6 +104,12 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                 )
         ) {
             composable<CariRoute> { entry ->
+                val requestLocation = rememberLocationRequest(viewModel::onPermissionResult)
+                // The permission may have been turned on in the phone's settings.
+                LifecycleResumeEffect(viewModel) {
+                    viewModel.onCariShown()
+                    onPauseOrDispose { }
+                }
                 CariScreen(
                     state = state,
                     onTextChange = viewModel::onTextChange,
@@ -116,7 +124,16 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                     onOpenSimulasi = {
                         entry.ifResumed { navController.navigate(SimulasiRoute) }
                     },
-                    onOpenTentang = { entry.ifResumed { navController.navigate(TentangRoute) } }
+                    onOpenTentang = { entry.ifResumed { navController.navigate(TentangRoute) } },
+                    isLocationAllowed = viewModel::isLocationAllowed,
+                    onUseLocation = {
+                        if (viewModel.isLocationAllowed()) {
+                            viewModel.onUseLocation()
+                        } else {
+                            requestLocation()
+                        }
+                    },
+                    onOpenAppSettings = { openAppSettings(context) }
                 )
             }
             composable<HasilRoute> { entry ->
