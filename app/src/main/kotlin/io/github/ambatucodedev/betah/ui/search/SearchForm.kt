@@ -1,6 +1,6 @@
 package io.github.ambatucodedev.betah.ui.search
 
-import io.github.ambatucodedev.betah.core.model.Area
+import io.github.ambatucodedev.betah.core.model.GeoPoint
 import io.github.ambatucodedev.betah.core.model.PriceRange
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
 import io.github.ambatucodedev.betah.core.model.SearchQuery
@@ -57,8 +57,8 @@ data class SearchForm(
     val canSubmit: Boolean
         get() = (text.isNotBlank() || requestedAspects.isNotEmpty()) && !isTextTooLong
 
-    fun toQuery(area: Area, now: LocalDateTime): SearchQuery = SearchQuery(
-        location = area.center,
+    fun toQuery(from: GeoPoint, now: LocalDateTime): SearchQuery = SearchQuery(
+        location = from,
         radiusKm = radiusKm,
         text = text,
         requestedAspects = requestedAspects,

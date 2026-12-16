@@ -52,7 +52,7 @@ class SearchFormTest {
             crowd = Crowd.QUIET,
             radiusKm = 1.5,
             price = PricePreset.FROM_25K_TO_50K
-        ).toQuery(SampleData.tebet, now)
+        ).toQuery(SampleData.tebet.center, now)
 
         assertEquals(SampleData.tebet.center, query.location)
         assertEquals(1.5, query.radiusKm, 0.0)
@@ -79,7 +79,8 @@ class SearchFormTest {
             crowd = Crowd.LIVELY,
             radiusKm = 3.5,
             areaId = "tebet",
-            price = PricePreset.UNDER_25K
+            price = PricePreset.UNDER_25K,
+            useGps = true
         )
         assertEquals(form, Json.decodeFromString<SearchForm>(Json.encodeToString(form)))
     }

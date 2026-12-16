@@ -20,6 +20,7 @@ import io.github.ambatucodedev.betah.core.model.SearchQuery
 import io.github.ambatucodedev.betah.location.DeviceLocationSource
 import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
 import java.time.Clock
+import java.time.Duration
 import java.time.LocalDateTime
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Job
@@ -32,6 +33,8 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 
@@ -57,8 +60,9 @@ class SearchViewModel(
     private var searchJob: Job? = null
     private var locateJob: Job? = null
 
-    /** The form of the search in flight, from Cari or Hasil; `null` when none is running. */
-    private var searchingForm: SearchForm? = null
+    /** The search in flight, from Cari or Hasil; `null` when none is running. */
+    private var searching: Search? = null
+    private val positionLock = Mutex()
 
     init {
         loadAreas()
@@ -67,13 +71,13 @@ class SearchViewModel(
         // Results on screen, or on their way, were computed for the old conditions: search again.
         viewModelScope.launch {
             simulation.state.drop(1).collect {
-                val inFlight = searchingForm
+                val inFlight = searching
                 val result = state.value.result
                 when {
                     state.value.isSearchingFromCari && inFlight != null -> searchFromCari(inFlight)
 
                     result is ResultState.Done || result == ResultState.Loading ->
-                        searchFromHasil(shownForm())
+                        searchFromHasil(shownSearch())
                 }
             }
         }
@@ -162,27 +166,22 @@ class SearchViewModel(
         val current = state.value
         val area = current.selectedArea
         if (!current.canSubmit || area == null) return
-        searchFromCari(current.form)
+        searchFromCari(Search(current.form))
     }
 
-    private fun searchFromCari(form: SearchForm) {
+    private fun searchFromCari(search: Search) {
         state.update { it.copy(isSearchingFromCari = true, cariError = null) }
         searchJob?.cancel()
-        searchingForm = form
+        searching = search
         searchJob = viewModelScope.launch {
-            val area = awaitArea(form.areaId)
-            val outcome = if (area == null) {
-                SearchOutcome.DataUnavailable
-            } else {
-                searchPlaces(buildQuery(form, area))
-            }
-            searchingForm = null
-            val error = outcome.toCariError()
+            val done = perform(search)
+            searching = null
+            val error = done.outcome.toCariError()
             state.update {
                 if (error != null) {
                     it.copy(isSearchingFromCari = false, cariError = error)
                 } else {
-                    it.copy(isSearchingFromCari = false, result = ResultState.Done(outcome, form))
+                    it.copy(isSearchingFromCari = false, result = done)
                 }
             }
             if (error == null) navigation.send(Unit)
@@ -191,61 +190,106 @@ class SearchViewModel(
 
     /** Hasil without a result (after process death) searches again from the saved form. */
     fun onHasilShown() {
-        if (state.value.result == ResultState.Idle) searchFromHasil(state.value.form)
+        if (state.value.result == ResultState.Idle) searchFromHasil(Search(state.value.form))
     }
 
     fun onSearchWithoutPrice() {
-        val shown = shownForm()
+        val shown = shownSearch()
         updateForm { copy(price = PricePreset.ALL) }
-        searchFromHasil(shown.copy(price = PricePreset.ALL))
+        searchFromHasil(shown.copy(form = shown.form.copy(price = PricePreset.ALL)))
     }
 
-    fun onRetrySearch() = searchFromHasil(shownForm())
+    fun onRetrySearch() = searchFromHasil(shownSearch())
 
     /**
-     * The query for Detail: the form behind the results on screen, under the current Simulation.
-     * Waits for the area list, so it also works right after process death. `null` when that form
-     * cannot be searched or no area is available.
+     * The query for Detail: the search behind the results on screen, under the current Simulation.
+     * Waits for the area list and the position, so it also works right after process death. `null`
+     * when that form cannot be searched or no area is available.
      */
     suspend fun detailQuery(): SearchQuery? {
-        val form = shownForm()
-        if (!form.canSubmit) return null
-        val area = awaitArea(form.areaId) ?: return null
-        return buildQuery(form, area)
+        val search = shownSearch()
+        if (!search.form.canSubmit) return null
+        val area = awaitArea(search.form.areaId) ?: return null
+        return buildQuery(settle(search), area)
     }
 
-    private fun buildQuery(form: SearchForm, area: Area): SearchQuery =
-        simulation.state.value.applyTo(form.toQuery(area, LocalDateTime.now(clock)))
+    private fun buildQuery(search: Search, area: Area): SearchQuery {
+        val from = search.position ?: area.center
+        return simulation.state.value.applyTo(
+            search.form.toQuery(from, LocalDateTime.now(clock))
+        )
+    }
 
     /**
-     * The form behind the results on screen, or the one being searched for them. The live form
-     * may have been edited since.
+     * The search behind the results on screen, or the one running for them. The live form may have
+     * been edited since.
      */
-    private fun shownForm(): SearchForm = when (val result = state.value.result) {
-        is ResultState.Done -> result.form
-        ResultState.Loading -> searchingForm ?: state.value.form
-        ResultState.Idle -> state.value.form
+    private fun shownSearch(): Search = when (val result = state.value.result) {
+        is ResultState.Done -> Search(result.form, result.position)
+        ResultState.Loading -> searching ?: Search(state.value.form)
+        ResultState.Idle -> Search(state.value.form)
     }
 
-    private fun searchFromHasil(form: SearchForm) {
+    private fun searchFromHasil(search: Search) {
         searchJob?.cancel()
         state.update { it.copy(result = ResultState.Loading, isSearchingFromCari = false) }
-        searchingForm = form
+        searching = search
         searchJob = viewModelScope.launch {
-            val outcome = if (!form.canSubmit) {
-                // Only a restored form can get here; SearchQuery would throw on it.
-                SearchOutcome.NoResults(withoutPriceFilter = false)
+            val done = if (search.form.canSubmit) {
+                perform(search)
             } else {
-                val area = awaitArea(form.areaId)
-                if (area == null) {
-                    SearchOutcome.DataUnavailable
-                } else {
-                    searchPlaces(buildQuery(form, area))
-                }
+                // Only a restored form can get here; SearchQuery would throw on it.
+                ResultState.Done(SearchOutcome.NoResults(withoutPriceFilter = false), search.form)
             }
-            searchingForm = null
-            state.update { it.copy(result = ResultState.Done(outcome, form)) }
+            searching = null
+            state.update { it.copy(result = done) }
         }
+    }
+
+    private suspend fun perform(search: Search): ResultState.Done {
+        val area = awaitArea(search.form.areaId)
+            ?: return ResultState.Done(
+                SearchOutcome.DataUnavailable,
+                search.form,
+                search.position
+            )
+        val settled = settle(search)
+        searching = settled
+        val outcome = searchPlaces(buildQuery(settled, area))
+        return ResultState.Done(outcome, settled.form, settled.position)
+    }
+
+    /**
+     * Fills in the phone's position for a search that wants one, or turns it into a search of the
+     * area when there is none. A simulated location wins over GPS, so it needs no position.
+     */
+    private suspend fun settle(search: Search): Search {
+        val needsPosition = search.form.useGps && search.position == null
+        if (!needsPosition || simulation.state.value.area != null) return search
+        val position = gpsPosition()
+        return if (position == null) {
+            Search(search.form.copy(useGps = false))
+        } else {
+            search.copy(position = position)
+        }
+    }
+
+    /**
+     * The position to search from, asked for again when it is old. The old one stays in use when
+     * the phone has no newer one. One caller at a time, so Hasil and Detail get the same answer.
+     */
+    private suspend fun gpsPosition(): GeoPoint? = positionLock.withLock {
+        locateJob?.join()
+        val held = state.value.gps as? GpsState.Found ?: return@withLock null
+        val age = Duration.between(held.at, clock.instant()).abs()
+        if (age <= MAX_POSITION_AGE) return@withLock held.point
+        val current = currentPosition()
+        val point = current ?: held.point
+        // The user may have picked an area or tried again in the meantime.
+        if (state.value.gps == held) {
+            setGps(GpsState.Found(point, clock.instant(), isLastKnown = current == null))
+        }
+        point
     }
 
     /** The form's own area when it is still listed, else the current one. */
@@ -305,9 +349,13 @@ class SearchViewModel(
         runCatching { Json.decodeFromString<SearchForm>(stored) }.getOrNull()
     } ?: SearchForm()
 
+    /** @property position The phone's position to search from, once it is settled. */
+    private data class Search(val form: SearchForm, val position: GeoPoint? = null)
+
     companion object {
         const val FORM_KEY = "form"
         private const val LOCATE_TIMEOUT_MS = 10_000L
+        private val MAX_POSITION_AGE = Duration.ofMinutes(5)
 
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {

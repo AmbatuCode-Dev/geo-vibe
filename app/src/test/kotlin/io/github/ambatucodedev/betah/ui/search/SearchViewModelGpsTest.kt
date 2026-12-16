@@ -2,16 +2,19 @@ package io.github.ambatucodedev.betah.ui.search
 
 import androidx.lifecycle.SavedStateHandle
 import io.github.ambatucodedev.betah.core.model.GeoPoint
+import io.github.ambatucodedev.betah.core.model.SearchOutcome
 import io.github.ambatucodedev.betah.core.testing.FakeAreaSource
 import io.github.ambatucodedev.betah.core.testing.FakeSearchPlaces
 import io.github.ambatucodedev.betah.core.testing.SampleData
 import io.github.ambatucodedev.betah.location.FakeDeviceLocationSource
+import io.github.ambatucodedev.betah.ui.simulation.Simulation
 import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
@@ -19,6 +22,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -224,6 +228,169 @@ class SearchViewModelGpsTest {
         assertFalse(vm.state.form.useGps)
     }
 
+    /** A view model with a text to search for and the position already found. */
+    private fun TestScope.located(): SearchViewModel {
+        val vm = viewModel()
+        vm.onTextChange("sepi")
+        vm.onUseLocation()
+        advanceUntilIdle()
+        return vm
+    }
+
+    private val SearchViewModel.done get() = state.result as ResultState.Done
+
+    @Test
+    fun searchesFromThePosition() = runTest(mainRule.dispatcher) {
+        val vm = located()
+        vm.onSearch()
+        advanceUntilIdle()
+        assertEquals(HERE, searchPlaces.queries.single().location)
+        assertEquals(HERE, vm.done.position)
+        assertTrue(vm.done.form.useGps)
+    }
+
+    @Test
+    fun freshPositionIsNotFetchedAgain() = runTest(mainRule.dispatcher) {
+        val vm = located()
+        clock.advance(Duration.ofMinutes(5))
+        vm.onSearch()
+        advanceUntilIdle()
+        assertEquals(1, phone.calls)
+    }
+
+    @Test
+    fun oldPositionIsFetchedAgain() = runTest(mainRule.dispatcher) {
+        val vm = located()
+        clock.advance(Duration.ofSeconds(301))
+        phone.location = THERE
+        vm.onSearch()
+        advanceUntilIdle()
+        assertEquals(THERE, searchPlaces.queries.single().location)
+        assertEquals(GpsState.Found(THERE, clock.instant()), vm.state.gps)
+    }
+
+    @Test
+    fun oldPositionStaysWhenRefetchFails() = runTest(mainRule.dispatcher) {
+        val vm = located()
+        clock.advance(Duration.ofSeconds(301))
+        phone.location = null
+        vm.onSearch()
+        advanceUntilIdle()
+        assertEquals(HERE, searchPlaces.queries.single().location)
+        assertEquals(GpsState.Found(HERE, clock.instant(), isLastKnown = true), vm.state.gps)
+    }
+
+    @Test
+    fun detailUsesThePositionOfTheResult() = runTest(mainRule.dispatcher) {
+        val vm = located()
+        vm.onSearch()
+        advanceUntilIdle()
+        vm.onAreaSelect("rawamangun")
+        clock.advance(Duration.ofHours(1))
+        assertEquals(HERE, vm.detailQuery()?.location)
+        assertEquals(1, phone.calls)
+    }
+
+    @Test
+    fun retryUsesThePositionOfTheResult() = runTest(mainRule.dispatcher) {
+        val vm = located()
+        searchPlaces.outcome = SearchOutcome.DataUnavailable
+        vm.onSearch()
+        advanceUntilIdle()
+        vm.onAreaSelect("rawamangun")
+        vm.onRetrySearch()
+        advanceUntilIdle()
+        assertEquals(listOf(HERE, HERE), searchPlaces.queries.map { it.location })
+        assertEquals(HERE, vm.done.position)
+    }
+
+    @Test
+    fun simulationWinsAndThenGpsIsBack() = runTest(mainRule.dispatcher) {
+        val vm = located()
+        store.apply(Simulation(area = SampleData.rawamangun))
+        vm.onSearch()
+        advanceUntilIdle()
+        assertEquals(SampleData.rawamangun.center, searchPlaces.queries.last().location)
+
+        store.reset()
+        advanceUntilIdle()
+        assertEquals(HERE, searchPlaces.queries.last().location)
+        assertEquals(HERE, vm.done.position)
+    }
+
+    @Test
+    fun simulatedLocationSkipsTheRefetch() = runTest(mainRule.dispatcher) {
+        val vm = located()
+        store.apply(Simulation(area = SampleData.rawamangun))
+        clock.advance(Duration.ofHours(1))
+        vm.onSearch()
+        advanceUntilIdle()
+        assertEquals(1, phone.calls)
+        assertTrue(vm.done.form.useGps)
+    }
+
+    @Test
+    fun restoredHasilWaitsForThePosition() = runTest(mainRule.dispatcher) {
+        phone.delayMs = 1_000
+        val vm = viewModel(savedWith(SearchForm(text = "sepi", areaId = "tebet", useGps = true)))
+        vm.onHasilShown()
+        advanceUntilIdle()
+        assertEquals(HERE, searchPlaces.queries.single().location)
+        assertEquals(HERE, vm.done.position)
+    }
+
+    @Test
+    fun restoredHasilFallsBackToTheArea() = runTest(mainRule.dispatcher) {
+        phone.location = null
+        val vm = viewModel(savedWith(SearchForm(text = "sepi", areaId = "tebet", useGps = true)))
+        vm.onHasilShown()
+        advanceUntilIdle()
+        assertEquals(SampleData.tebet.center, searchPlaces.queries.single().location)
+        assertFalse(vm.done.form.useGps)
+        assertNull(vm.done.position)
+        assertEquals(1, phone.calls)
+    }
+
+    @Test
+    fun restoredDetailWaitsForThePosition() = runTest(mainRule.dispatcher) {
+        phone.delayMs = 1_000
+        val vm = viewModel(savedWith(SearchForm(text = "sepi", areaId = "tebet", useGps = true)))
+        assertEquals(HERE, vm.detailQuery()?.location)
+    }
+
+    @Test
+    fun detailAndHasilShareOneRefetch() = runTest(mainRule.dispatcher) {
+        val vm = located()
+        store.apply(Simulation(area = SampleData.rawamangun))
+        vm.onSearch()
+        advanceUntilIdle()
+        clock.advance(Duration.ofHours(1))
+        phone.delayMs = 1_000
+        phone.location = THERE
+        store.reset()
+        runCurrent() // Hasil searches again and waits for the new position
+        assertEquals(THERE, vm.detailQuery()?.location)
+        advanceUntilIdle()
+        assertEquals(THERE, vm.done.position)
+        assertEquals(2, phone.calls)
+    }
+
+    @Test
+    fun areaPickedDuringRefetchStays() = runTest(mainRule.dispatcher) {
+        val vm = located()
+        clock.advance(Duration.ofHours(1))
+        phone.delayMs = 1_000
+        phone.location = THERE
+        vm.onSearch()
+        runCurrent()
+        vm.onAreaSelect("rawamangun")
+        advanceUntilIdle()
+        assertEquals(THERE, searchPlaces.queries.single().location)
+        assertEquals(GpsState.Off, vm.state.gps)
+        assertFalse(vm.state.form.useGps)
+        assertEquals("rawamangun", vm.state.form.areaId)
+    }
+
     /** A clock the test moves by hand. */
     private class MovableClock(private var now: Instant) : Clock() {
         fun advance(by: Duration) {
@@ -237,6 +404,7 @@ class SearchViewModelGpsTest {
 
     private companion object {
         val HERE = GeoPoint(-6.2001, 106.8501)
+        val THERE = GeoPoint(-6.2203, 106.8703)
         val LAST = GeoPoint(-6.2102, 106.8602)
     }
 }

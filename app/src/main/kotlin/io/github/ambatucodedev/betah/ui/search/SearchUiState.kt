@@ -1,6 +1,7 @@
 package io.github.ambatucodedev.betah.ui.search
 
 import io.github.ambatucodedev.betah.core.model.Area
+import io.github.ambatucodedev.betah.core.model.GeoPoint
 import io.github.ambatucodedev.betah.core.model.SearchOutcome
 
 sealed interface AreasState {
@@ -24,8 +25,16 @@ sealed interface ResultState {
     /** Hasil is searching by itself: after process death, a retry, or "tanpa filter harga". */
     data object Loading : ResultState
 
-    /** [form] is the form the search used, for the query summary on Hasil. */
-    data class Done(val outcome: SearchOutcome, val form: SearchForm) : ResultState
+    /**
+     * @property form The form the search used, for the query summary on Hasil.
+     * @property position The phone's position the search used; `null` when it used an area. Detail
+     * measures from it too, so both screens show the same distance.
+     */
+    data class Done(
+        val outcome: SearchOutcome,
+        val form: SearchForm,
+        val position: GeoPoint? = null
+    ) : ResultState
 }
 
 data class SearchUiState(
