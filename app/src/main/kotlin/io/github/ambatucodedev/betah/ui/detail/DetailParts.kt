@@ -78,7 +78,7 @@ internal fun PriceCard(range: PriceRange?, checkedAt: LocalDate?) {
     ) {
         Box(
             modifier = Modifier
-                .size(48.dp)
+                .size(40.dp)
                 .background(colors.amberSoft, CircleShape),
             contentAlignment = Alignment.Center
         ) {

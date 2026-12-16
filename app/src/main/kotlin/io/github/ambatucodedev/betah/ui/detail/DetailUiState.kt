@@ -1,12 +1,17 @@
 package io.github.ambatucodedev.betah.ui.detail
 
 import io.github.ambatucodedev.betah.core.model.PlaceDetail
+import io.github.ambatucodedev.betah.core.model.Weather
 
 sealed interface DetailUiState {
     data object Loading : DetailUiState
 
-    /** [offline] comes from the query, so Simulasi's offline mode disables the route button. */
-    data class Loaded(val detail: PlaceDetail, val offline: Boolean) : DetailUiState
+    /**
+     * @property offline Comes from the query, so Simulasi's offline mode disables the route button.
+     * @property weather The weather the trip risk was computed with; `null` hides the weather line.
+     */
+    data class Loaded(val detail: PlaceDetail, val offline: Boolean, val weather: Weather? = null) :
+        DetailUiState
 
     data object NotFound : DetailUiState
 

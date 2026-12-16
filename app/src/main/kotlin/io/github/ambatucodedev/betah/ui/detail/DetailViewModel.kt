@@ -9,8 +9,13 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.ambatucodedev.betah.BetahApplication
 import io.github.ambatucodedev.betah.core.model.DataUnavailableException
 import io.github.ambatucodedev.betah.core.model.GetPlaceDetail
+import io.github.ambatucodedev.betah.core.model.PlaceDetail
+import io.github.ambatucodedev.betah.core.model.SearchNotice
 import io.github.ambatucodedev.betah.core.model.SearchQuery
 import io.github.ambatucodedev.betah.core.model.UserReviews
+import io.github.ambatucodedev.betah.core.model.Weather
+import io.github.ambatucodedev.betah.core.model.WeatherSetting
+import io.github.ambatucodedev.betah.core.model.WeatherSource
 import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -24,16 +29,18 @@ import kotlinx.coroutines.launch
 
 /**
  * Loads one place for Detail and loads it again whenever the Simulation changes, so the numbers
- * always match the conditions in the ribbon.
+ * always match the conditions in the ribbon, and on [refresh].
  *
  * @param query The search to see the place from, read again on every load.
+ * @param weatherSource The same cached source [getPlaceDetail] computes the trip risk with.
  */
 class DetailViewModel(
     private val placeId: String,
     private val getPlaceDetail: GetPlaceDetail,
     private val query: suspend () -> SearchQuery?,
     simulation: SimulationStore,
-    private val reviews: UserReviews
+    private val reviews: UserReviews,
+    private val weatherSource: WeatherSource
 ) : ViewModel() {
 
     private val state = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
@@ -52,6 +59,7 @@ class DetailViewModel(
     val reviewEvents: Flow<Unit> = reviewFailures.receiveAsFlow()
 
     private var reviewJob: Job? = null
+    private var deleteJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -64,8 +72,20 @@ class DetailViewModel(
 
     fun onRetry() = load(keepShown = false)
 
-    /** Reads the own review again, for example after Tulis Ulasan closes. */
+    /**
+     * Loads a shown place again, for example when the app comes back after hours: the weather, the
+     * trip risk and the open state belong to now. Does nothing while a load is still running.
+     */
+    fun refresh() {
+        if (state.value is DetailUiState.Loaded && loadJob?.isActive != true) load(keepShown = true)
+    }
+
+    /**
+     * Reads the own review again, for example after Tulis Ulasan closes. A running delete is left
+     * alone: it sets the state itself when it is done.
+     */
     fun refreshOwnReview() {
+        if (deleteJob?.isActive == true) return
         reviewJob?.cancel()
         // A shown review stays while it reloads, so the card does not blink.
         if (ownReviewState.value !is OwnReviewState.Present) {
@@ -83,8 +103,9 @@ class DetailViewModel(
     }
 
     fun onDeleteOwnReview() {
+        if (deleteJob?.isActive == true) return
         reviewJob?.cancel()
-        reviewJob = viewModelScope.launch {
+        deleteJob = viewModelScope.launch {
             try {
                 reviews.delete(placeId)
                 ownReviewState.value = OwnReviewState.None
@@ -107,11 +128,29 @@ class DetailViewModel(
             } else {
                 try {
                     getPlaceDetail(placeId, q)
-                        ?.let { DetailUiState.Loaded(it, q.offline) }
+                        ?.let { DetailUiState.Loaded(it, q.offline, weatherFor(it, q)) }
                         ?: DetailUiState.NotFound
                 } catch (_: DataUnavailableException) {
                     DetailUiState.Failed
                 }
+            }
+        }
+    }
+
+    /** The weather behind the risk in [detail], or `null` when the risk was computed without it. */
+    private suspend fun weatherFor(detail: PlaceDetail, query: SearchQuery): Weather? {
+        if (SearchNotice.WEATHER_UNAVAILABLE in detail.notices) return null
+        return when (val setting = query.weather) {
+            is WeatherSetting.Fixed -> setting.weather
+
+            WeatherSetting.Unavailable -> null
+
+            WeatherSetting.Live -> try {
+                weatherSource.current(query.location, allowNetwork = !query.offline)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
             }
         }
     }
@@ -126,7 +165,8 @@ class DetailViewModel(
                         getPlaceDetail = container.getPlaceDetail,
                         query = query,
                         simulation = container.simulationStore,
-                        reviews = container.userReviews
+                        reviews = container.userReviews,
+                        weatherSource = container.weatherSource
                     )
                 }
             }

@@ -51,7 +51,7 @@ sealed interface TulisUlasanUiState {
     ) : TulisUlasanUiState
 }
 
-enum class TulisUlasanEvent { SAVED, DELETED, SAVE_FAILED, DELETE_FAILED }
+enum class TulisUlasanEvent { SAVE_FAILED, DELETE_FAILED }
 
 /**
  * Writes or edits the user's review of one place (PRD P1-5). The AI reads the text
@@ -81,6 +81,14 @@ class TulisUlasanViewModel(
     private val eventChannel = Channel<TulisUlasanEvent>(Channel.BUFFERED)
     val events: Flow<TulisUlasanEvent> = eventChannel.receiveAsFlow()
 
+    private val finishedState = MutableStateFlow(false)
+
+    /**
+     * The review was saved or deleted, so the screen should close. State rather than an event: a
+     * rotation, or a snackbar still on screen, cannot lose or delay it.
+     */
+    val finished: StateFlow<Boolean> = finishedState.asStateFlow()
+
     private var form = Form()
     private var initialText = ""
     private var initialCorrections: List<Map<Aspect, SentimentLabel>> = emptyList()
@@ -97,7 +105,8 @@ class TulisUlasanViewModel(
     fun onRetryLoad() = load()
 
     fun onTextChange(text: String) {
-        if (state.value !is TulisUlasanUiState.Editing) return
+        // While a save or delete runs the form is frozen, or the edit would be lost on close.
+        if (state.value !is TulisUlasanUiState.Editing || form.busy) return
         readJob?.cancel()
         form = form.copy(text = text, reading = false)
         savedState[TEXT_KEY] = text
@@ -115,6 +124,7 @@ class TulisUlasanViewModel(
     }
 
     fun onCorrect(sentenceIndex: Int, aspect: Aspect, label: SentimentLabel) {
+        if (form.busy) return
         val sentence = form.sentences.getOrNull(sentenceIndex) ?: return
         val aiLabel = sentence.predicted[aspect]?.label ?: SentimentLabel.NONE
         val updated = if (label == aiLabel) {
@@ -136,7 +146,7 @@ class TulisUlasanViewModel(
         viewModelScope.launch {
             try {
                 reviews.save(ReviewDraft(placeId, form.text, form.sentences, form.modelVersion))
-                eventChannel.send(TulisUlasanEvent.SAVED)
+                finishedState.value = true
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -154,7 +164,7 @@ class TulisUlasanViewModel(
         viewModelScope.launch {
             try {
                 reviews.delete(placeId)
-                eventChannel.send(TulisUlasanEvent.DELETED)
+                finishedState.value = true
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {

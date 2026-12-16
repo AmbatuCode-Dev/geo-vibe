@@ -13,6 +13,7 @@ import io.github.ambatucodedev.betah.core.model.SentimentLabel.POSITIVE
 import java.time.Instant
 import java.time.ZoneId
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -122,5 +123,21 @@ class ReviewCopyTest {
     fun noPickedSentenceWhenItsTextIsGone() {
         assertNull(sentenceIndexOf(listOf(s("Sepi.")), "Wifi lambat."))
         assertNull(sentenceIndexOf(emptyList(), "Sepi."))
+    }
+
+    @Test
+    fun labelKeyFollowsItsSentence() {
+        val before = listOf(s("Sepi."), s("Wifi lambat."))
+        val after = listOf(s("Baru."), s("Sepi. "), s("Wifi lambat."))
+        val key = labelKey(before, 1, WIFI)
+        assertEquals(key, labelKey(after, 2, WIFI))
+        assertNotEquals(key, labelKey(after, 1, WIFI))
+        assertNotEquals(key, labelKey(before, 1, CROWD))
+    }
+
+    @Test
+    fun labelKeyTellsEqualSentencesApart() {
+        val twice = listOf(s("Sepi."), s("Sepi."))
+        assertNotEquals(labelKey(twice, 0, CROWD), labelKey(twice, 1, CROWD))
     }
 }

@@ -160,8 +160,10 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                     }
                 }
                 val ownReview by detailViewModel.ownReview.collectAsStateWithLifecycle()
-                // Reads the own review again each time Detail comes back, e.g. after Tulis Ulasan.
+                // Each time Detail comes back: the weather may have changed since, and Tulis Ulasan
+                // may have changed the own review.
                 LifecycleResumeEffect(detailViewModel) {
+                    detailViewModel.refresh()
                     detailViewModel.refreshOwnReview()
                     onPauseOrDispose { }
                 }
@@ -194,14 +196,18 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                     viewModel(factory = TulisUlasanViewModel.factory(route.placeId))
                 val tulisState by tulisViewModel.uiState.collectAsStateWithLifecycle()
                 val snackbar = remember { SnackbarHostState() }
+                val finished by tulisViewModel.finished.collectAsStateWithLifecycle()
+                if (finished) {
+                    // Waits out a transition; after a rotation the new composition tries again.
+                    LaunchedEffect(entry) {
+                        entry.lifecycle.withStateAtLeast(Lifecycle.State.RESUMED) {
+                            navController.popBackStack()
+                        }
+                    }
+                }
                 LaunchedEffect(tulisViewModel) {
                     tulisViewModel.events.collect { event ->
                         when (event) {
-                            TulisUlasanEvent.SAVED, TulisUlasanEvent.DELETED ->
-                                entry.lifecycle.withStateAtLeast(Lifecycle.State.RESUMED) {
-                                    navController.popBackStack()
-                                }
-
                             TulisUlasanEvent.SAVE_FAILED ->
                                 snackbar.showSnackbar("Ulasan belum tersimpan. Coba lagi.")
 

@@ -23,7 +23,7 @@ import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
 class AppContainer(
     bundleReader: BundleReader,
     val aspectClassifier: AspectClassifier,
-    weatherSource: WeatherSource,
+    val weatherSource: WeatherSource,
     val userReviews: UserReviews,
     // The app passes Model 2 (the MLP); JVM tests keep the rules. TripRisk falls back to the
     // rules whenever the model fails.

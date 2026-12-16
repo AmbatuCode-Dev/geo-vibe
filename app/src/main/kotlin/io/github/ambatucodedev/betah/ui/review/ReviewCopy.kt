@@ -83,6 +83,17 @@ fun counterLabel(length: Int): String = "$length/${ReviewDraft.MAX_TEXT_LENGTH}"
 private fun aiLabel(aspect: Aspect, sentence: ReviewSentence): SentimentLabel =
     sentence.predicted[aspect]?.label ?: SentimentLabel.NONE
 
+/**
+ * Names one label of one sentence by the sentence's text, not its position, so the open label
+ * choices stay with their sentence after the AI reads the text again. Equal sentences are told
+ * apart by their order.
+ */
+fun labelKey(sentences: List<ReviewSentence>, index: Int, aspect: Aspect): String {
+    val text = sentences[index].text.trim()
+    val earlier = sentences.take(index).count { it.text.trim() == text }
+    return "${aspect.name}:$earlier:$text"
+}
+
 /** Index of the first sentence whose trimmed text is [text], or `null` once it is gone. */
 fun sentenceIndexOf(sentences: List<ReviewSentence>, text: String): Int? =
     sentences.indexOfFirst { it.text.trim() == text.trim() }.takeIf { it >= 0 }
