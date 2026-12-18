@@ -79,6 +79,18 @@ class BetahDatabaseTest {
         }
     }
 
+    @Test
+    fun weatherCacheDeletesOnlyRowsOlderThanCutoff() = runTest {
+        val dao = db.weatherCacheDao()
+        dao.upsert(WeatherCacheEntity("-6.20,106.80", 0.0, 29.0, 100L))
+        dao.upsert(WeatherCacheEntity("-6.21,106.81", 0.0, 28.0, 200L))
+
+        dao.deleteOlderThan(200L)
+
+        assertNull(dao.get("-6.20,106.80"))
+        assertEquals(200L, dao.get("-6.21,106.81")?.fetchedAt)
+    }
+
     private companion object {
         const val NAME = "migration-test.db"
     }

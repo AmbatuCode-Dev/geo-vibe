@@ -94,6 +94,24 @@ class OpenMeteoWeatherSourceTest {
         assertEquals(true, System.nanoTime() - started < TimeUnit.SECONDS.toNanos(2))
     }
 
+    @Test
+    fun cachingNewReadingDeletesEntriesOlderThanAnHour() = runBlocking {
+        val freshKey = "-6.20,106.80"
+        val boundaryKey = "-6.21,106.81"
+        val staleKey = "-6.22,106.82"
+        cache.entries[freshKey] =
+            WeatherCacheEntity(freshKey, 0.0, 29.0, now - 59 * 60_000L)
+        cache.entries[boundaryKey] =
+            WeatherCacheEntity(boundaryKey, 0.0, 28.0, now - 60 * 60_000L)
+        cache.entries[staleKey] =
+            WeatherCacheEntity(staleKey, 1.0, 27.0, now - 60 * 60_000L - 1)
+        respond("""{"current":{"interval":900,"precipitation":0.5,"temperature_2m":27.4}}""")
+
+        source().current(location)
+
+        assertEquals(setOf("-6.23,106.86", freshKey, boundaryKey), cache.entries.keys)
+    }
+
     private class MemoryCache : WeatherCache {
         val entries = mutableMapOf<String, WeatherCacheEntity>()
 
@@ -101,6 +119,10 @@ class OpenMeteoWeatherSourceTest {
 
         override suspend fun put(entry: WeatherCacheEntity) {
             entries[entry.locationKey] = entry
+        }
+
+        override suspend fun deleteOlderThan(cutoffMillis: Long) {
+            entries.entries.removeAll { it.value.fetchedAt < cutoffMillis }
         }
     }
 }

@@ -10,12 +10,16 @@ internal interface WeatherCache {
     suspend fun get(locationKey: String): WeatherCacheEntity?
 
     suspend fun put(entry: WeatherCacheEntity)
+
+    suspend fun deleteOlderThan(cutoffMillis: Long)
 }
 
 internal class RoomWeatherCache(private val dao: WeatherCacheDao) : WeatherCache {
     override suspend fun get(locationKey: String) = dao.get(locationKey)
 
     override suspend fun put(entry: WeatherCacheEntity) = dao.upsert(entry)
+
+    override suspend fun deleteOlderThan(cutoffMillis: Long) = dao.deleteOlderThan(cutoffMillis)
 }
 
 /**
