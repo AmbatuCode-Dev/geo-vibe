@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,11 +25,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -42,6 +43,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -49,6 +51,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -62,6 +65,7 @@ import io.github.ambatucodedev.betah.ui.component.BetahFontScalePreview
 import io.github.ambatucodedev.betah.ui.component.BetahPreviews
 import io.github.ambatucodedev.betah.ui.component.BetahPrimaryButton
 import io.github.ambatucodedev.betah.ui.component.BetahSegmented
+import io.github.ambatucodedev.betah.ui.component.CupIllustration
 import io.github.ambatucodedev.betah.ui.component.focusRing
 import io.github.ambatucodedev.betah.ui.component.iconRes
 import io.github.ambatucodedev.betah.ui.component.pressedLayer
@@ -196,18 +200,28 @@ private fun TentangLink(onClick: () -> Unit) {
 
 @Composable
 private fun Greeting() {
-    Column(verticalArrangement = Arrangement.spacedBy(BetahSpacing.xs)) {
-        Text(
-            text = "Halo, mau kerja atau nongkrong?",
-            style = BetahTheme.typography.caption,
-            color = BetahTheme.colors.muted
-        )
-        Text(
-            text = "Mau betah di mana hari ini?",
-            style = BetahTheme.typography.headline,
-            color = BetahTheme.colors.ink,
-            modifier = Modifier.semantics { heading() }
-        )
+    // The cup sits beside the greeting (Figma 98:131), so the heading wraps to two lines.
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(BetahSpacing.md)
+    ) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(BetahSpacing.xs)
+        ) {
+            Text(
+                text = "Halo, mau kerja atau nongkrong?",
+                style = BetahTheme.typography.caption,
+                color = BetahTheme.colors.muted
+            )
+            Text(
+                text = "Mau betah di mana hari ini?",
+                style = BetahTheme.typography.headline,
+                color = BetahTheme.colors.ink,
+                modifier = Modifier.semantics { heading() }
+            )
+        }
+        CupIllustration()
     }
 }
 
@@ -452,55 +466,85 @@ private fun NeedsField(form: SearchForm, error: CariError?, onTextChange: (Strin
     }
     val isError = (message != null && error != CariError.CLASSIFIER_UNAVAILABLE) ||
         form.isTextTooLong
+    val fieldColors = OutlinedTextFieldDefaults.colors(
+        focusedContainerColor = colors.card,
+        unfocusedContainerColor = colors.card,
+        errorContainerColor = colors.card,
+        focusedBorderColor = colors.amber,
+        unfocusedBorderColor = colors.outline,
+        errorBorderColor = colors.negative,
+        focusedTextColor = colors.ink,
+        unfocusedTextColor = colors.ink,
+        errorTextColor = colors.ink,
+        focusedPlaceholderColor = colors.muted,
+        unfocusedPlaceholderColor = colors.muted,
+        cursorColor = colors.amber
+    )
+    val interactionSource = remember { MutableInteractionSource() }
     Section(title = "Ceritain kebutuhanmu") {
-        OutlinedTextField(
-            value = form.text,
-            onValueChange = onTextChange,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = InputMinHeight),
-            textStyle = BetahTheme.typography.body,
-            placeholder = {
-                Text(
-                    text = "Contoh: tempat tenang buat kerja 3 jam, butuh colokan",
-                    style = BetahTheme.typography.body
-                )
-            },
-            isError = isError,
-            shape = MaterialTheme.shapes.medium,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = colors.card,
-                unfocusedContainerColor = colors.card,
-                errorContainerColor = colors.card,
-                focusedBorderColor = colors.amber,
-                unfocusedBorderColor = colors.outline,
-                errorBorderColor = colors.negative,
-                focusedTextColor = colors.ink,
-                unfocusedTextColor = colors.ink,
-                errorTextColor = colors.ink,
-                focusedPlaceholderColor = colors.muted,
-                unfocusedPlaceholderColor = colors.muted,
-                cursorColor = colors.amber
-            )
-        )
-        // Outside the text field, so the 112dp minimum applies to the box alone (Figma 98:156).
-        Row(
-            modifier = Modifier.padding(horizontal = BetahSpacing.lg),
-            horizontalArrangement = Arrangement.spacedBy(BetahSpacing.sm)
-        ) {
-            Text(
-                text = message.orEmpty(),
-                style = BetahTheme.typography.caption,
-                color = if (isError) colors.negative else colors.muted,
+        // The counter sits inside the box, bottom right (Figma 98:156). The text keeps clear of it.
+        Box(Modifier.fillMaxWidth()) {
+            BasicTextField(
+                value = form.text,
+                onValueChange = onTextChange,
                 modifier = Modifier
-                    .weight(1f)
-                    .semantics { liveRegion = LiveRegionMode.Polite }
+                    .fillMaxWidth()
+                    .heightIn(min = InputMinHeight),
+                textStyle = BetahTheme.typography.body.copy(color = colors.ink),
+                cursorBrush = SolidColor(colors.amber),
+                interactionSource = interactionSource,
+                decorationBox = { innerTextField ->
+                    OutlinedTextFieldDefaults.DecorationBox(
+                        value = form.text,
+                        innerTextField = innerTextField,
+                        enabled = true,
+                        singleLine = false,
+                        visualTransformation = VisualTransformation.None,
+                        interactionSource = interactionSource,
+                        isError = isError,
+                        placeholder = {
+                            Text(
+                                text = "Contoh: tempat tenang buat kerja 3 jam, butuh colokan",
+                                style = BetahTheme.typography.body
+                            )
+                        },
+                        colors = fieldColors,
+                        contentPadding = PaddingValues(
+                            start = BetahSpacing.lg,
+                            top = BetahSpacing.lg,
+                            end = BetahSpacing.lg,
+                            bottom = CounterClearance
+                        ),
+                        container = {
+                            OutlinedTextFieldDefaults.Container(
+                                enabled = true,
+                                isError = isError,
+                                interactionSource = interactionSource,
+                                colors = fieldColors,
+                                shape = MaterialTheme.shapes.medium
+                            )
+                        }
+                    )
+                }
             )
             Text(
                 text = "${form.text.length}/${SearchQuery.MAX_TEXT_LENGTH}",
                 style = BetahTheme.typography.caption,
                 color = if (form.isTextTooLong) colors.negative else colors.muted,
-                textAlign = TextAlign.End
+                textAlign = TextAlign.End,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = BetahSpacing.lg, bottom = BetahSpacing.lg)
+            )
+        }
+        if (message != null) {
+            Text(
+                text = message,
+                style = BetahTheme.typography.caption,
+                color = if (isError) colors.negative else colors.muted,
+                modifier = Modifier
+                    .padding(horizontal = BetahSpacing.lg)
+                    .semantics { liveRegion = LiveRegionMode.Polite }
             )
         }
     }
@@ -584,6 +628,9 @@ internal fun Section(
 private val SectionGap = 20.dp
 private val ChipSectionGap = 10.dp
 private val InputMinHeight = 112.dp
+
+/** Room below the text for the counter: its line plus the gap above and below it. */
+private val CounterClearance = 48.dp
 private val SliderThumbSize = 24.dp
 private val SliderTrackHeight = 4.dp
 
