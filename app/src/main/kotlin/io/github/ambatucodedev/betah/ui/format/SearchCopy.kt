@@ -52,6 +52,11 @@ fun priceFieldLabel(price: PricePreset): String = when (price) {
     PricePreset.ABOVE_100K -> "Di atas Rp100.000"
 }
 
+/** Helper under the Budget field (Figma 98:176): budget is a price, the chip is what reviews say. */
+fun budgetHelperText(): String =
+    "Terpisah dari chip \"${chipLabel(RequestedAspect.PRICE)}\": budget = angka harga, " +
+        "chip = apa kata ulasan."
+
 /** The price part of the query summary, or `null` when there is no price filter. */
 fun priceShortLabel(price: PricePreset): String? = when (price) {
     PricePreset.ALL -> null

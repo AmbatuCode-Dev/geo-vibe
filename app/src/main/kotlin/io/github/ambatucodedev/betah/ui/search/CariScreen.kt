@@ -70,6 +70,7 @@ import io.github.ambatucodedev.betah.ui.component.focusRing
 import io.github.ambatucodedev.betah.ui.component.iconRes
 import io.github.ambatucodedev.betah.ui.component.pressedLayer
 import io.github.ambatucodedev.betah.ui.format.LocationMessage
+import io.github.ambatucodedev.betah.ui.format.budgetHelperText
 import io.github.ambatucodedev.betah.ui.format.cariLocationTitle
 import io.github.ambatucodedev.betah.ui.format.chipLabel
 import io.github.ambatucodedev.betah.ui.format.crowdLabel
@@ -139,6 +140,11 @@ fun CariScreen(
         }
         Section(title = "Budget per orang") {
             BudgetField(price = form.price, onClick = { showPrices = true })
+            Text(
+                text = budgetHelperText(),
+                style = BetahTheme.typography.caption,
+                color = BetahTheme.colors.muted
+            )
         }
         Column(
             verticalArrangement = Arrangement.spacedBy(BetahSpacing.md),

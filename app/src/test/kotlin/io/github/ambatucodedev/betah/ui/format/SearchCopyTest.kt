@@ -31,6 +31,15 @@ class SearchCopyTest {
     }
 
     @Test
+    fun budgetHelperNamesThePriceChip() {
+        assertEquals(
+            "Terpisah dari chip \"Murah menurut ulasan\": budget = angka harga, " +
+                "chip = apa kata ulasan.",
+            budgetHelperText()
+        )
+    }
+
+    @Test
     fun aspectLabels() {
         assertEquals(
             listOf("Colokan", "Wifi", "Sepi", "Rame", "Parkir", "Harga"),
