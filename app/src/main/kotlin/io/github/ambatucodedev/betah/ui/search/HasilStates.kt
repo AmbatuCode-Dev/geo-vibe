@@ -29,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -38,6 +39,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.ambatucodedev.betah.R
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
@@ -64,34 +66,50 @@ import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 @Composable
 internal fun QuerySummaryCard(form: SearchForm, aspects: Set<RequestedAspect>, onEdit: () -> Unit) {
     val colors = BetahTheme.colors
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(colors.card, MaterialTheme.shapes.large)
-            .padding(start = BetahSpacing.lg, top = BetahSpacing.md, bottom = BetahSpacing.md),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = BetahSpacing.lg, vertical = BetahSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(BetahSpacing.xs)
-        ) {
-            if (form.text.isNotBlank()) {
-                Text(
-                    text = "“${form.text.trim()}”",
-                    style = BetahTheme.typography.body,
-                    color = colors.ink,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
+        if (form.text.isNotBlank()) {
+            Text(
+                text = "“${form.text.trim()}”",
+                style = BetahTheme.typography.body,
+                color = colors.ink,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        // "Ubah" on the summary line (Figma 98:195), its label flush with the card's padding.
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = querySummaryLine(aspects, form.radiusKm, form.price),
                 style = BetahTheme.typography.caption,
-                color = colors.muted
+                color = colors.muted,
+                modifier = Modifier.weight(1f)
             )
+            Box(Modifier.overhang(horizontal = BetahSpacing.md, vertical = OverhangVertical)) {
+                HasilTextButton(text = "Ubah", onClick = onEdit)
+            }
         }
-        HasilTextButton(text = "Ubah", onClick = onEdit)
     }
+}
+
+private val OverhangVertical = 14.dp
+
+/**
+ * Lets the content stick out by [horizontal] at the end and [vertical] at the top and bottom
+ * without taking that room in the layout. Keeps a 48dp tap area from pushing a short line apart.
+ */
+private fun Modifier.overhang(horizontal: Dp, vertical: Dp): Modifier = layout { m, c ->
+    val p = m.measure(c.copy(minWidth = 0, minHeight = 0))
+    val dx = horizontal.roundToPx()
+    val dy = vertical.roundToPx()
+    val width = (p.width - dx).coerceAtLeast(0)
+    val height = (p.height - 2 * dy).coerceAtLeast(0)
+    layout(width, height) { p.place(0, -dy) }
 }
 
 /** Container and content colors of an [AspectPill]. */
