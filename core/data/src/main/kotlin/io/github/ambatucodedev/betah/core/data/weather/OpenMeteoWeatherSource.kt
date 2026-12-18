@@ -44,9 +44,11 @@ class OpenMeteoWeatherSource internal constructor(
         } ?: return null
 
         val weather = Weather(current.rainMmPerHour, current.temperatureC)
+        val now = clock()
         cache.put(
-            WeatherCacheEntity(rounded.key, weather.rainMmPerHour, weather.temperatureC, clock())
+            WeatherCacheEntity(rounded.key, weather.rainMmPerHour, weather.temperatureC, now)
         )
+        cache.deleteOlderThan(now - MAX_AGE_MILLIS)
         return weather
     }
 

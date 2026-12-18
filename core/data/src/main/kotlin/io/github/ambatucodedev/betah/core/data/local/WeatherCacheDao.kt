@@ -11,4 +11,7 @@ interface WeatherCacheDao {
 
     @Query("SELECT * FROM weather_cache WHERE location_key = :locationKey")
     suspend fun get(locationKey: String): WeatherCacheEntity?
+
+    @Query("DELETE FROM weather_cache WHERE fetched_at < :cutoffMillis")
+    suspend fun deleteOlderThan(cutoffMillis: Long)
 }
