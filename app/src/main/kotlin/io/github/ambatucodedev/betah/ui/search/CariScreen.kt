@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -64,14 +65,18 @@ import io.github.ambatucodedev.betah.ui.component.BetahSegmented
 import io.github.ambatucodedev.betah.ui.component.focusRing
 import io.github.ambatucodedev.betah.ui.component.iconRes
 import io.github.ambatucodedev.betah.ui.component.pressedLayer
+import io.github.ambatucodedev.betah.ui.format.LocationMessage
 import io.github.ambatucodedev.betah.ui.format.cariLocationTitle
 import io.github.ambatucodedev.betah.ui.format.chipLabel
 import io.github.ambatucodedev.betah.ui.format.crowdLabel
 import io.github.ambatucodedev.betah.ui.format.formatRadius
+import io.github.ambatucodedev.betah.ui.format.locationMessage
+import io.github.ambatucodedev.betah.ui.format.locationName
 import io.github.ambatucodedev.betah.ui.format.priceFieldLabel
 import io.github.ambatucodedev.betah.ui.theme.BetahSize
 import io.github.ambatucodedev.betah.ui.theme.BetahSpacing
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
+import java.time.Instant
 
 /** The search screen (Figma 98:128). Stateless: the state and the actions come from the NavHost. */
 @Composable
@@ -88,7 +93,10 @@ fun CariScreen(
     modifier: Modifier = Modifier,
     simulatedArea: Area? = null,
     onOpenSimulasi: () -> Unit = {},
-    onOpenTentang: () -> Unit = {}
+    onOpenTentang: () -> Unit = {},
+    isLocationAllowed: () -> Boolean = { true },
+    onUseLocation: () -> Unit = {},
+    onOpenAppSettings: () -> Unit = {}
 ) {
     var showAreas by rememberSaveable { mutableStateOf(false) }
     var showPrices by rememberSaveable { mutableStateOf(false) }
@@ -110,7 +118,9 @@ fun CariScreen(
             // While Simulasi picks the location, the area list would only be overridden.
             onChangeArea = { if (simulatedArea != null) onOpenSimulasi() else showAreas = true },
             onRetryAreas = onRetryAreas,
-            onRadiusChange = onRadiusChange
+            onRadiusChange = onRadiusChange,
+            onUseLocation = onUseLocation,
+            onOpenAppSettings = onOpenAppSettings
         )
         if (state.cariError == CariError.CLASSIFIER_UNAVAILABLE) ClassifierWarning()
         NeedsField(form = form, error = state.cariError, onTextChange = onTextChange)
@@ -144,10 +154,15 @@ fun CariScreen(
     if (showAreas && areas is AreasState.Ready) {
         AreaPickerSheet(
             areas = areas.areas,
-            selectedId = form.areaId,
+            selectedId = form.areaId.takeUnless { form.useGps },
             onSelect = onAreaSelect,
             onDismiss = { showAreas = false },
-            onOpenSimulasi = onOpenSimulasi
+            onOpenSimulasi = onOpenSimulasi,
+            location = LocationChoice(
+                selected = form.useGps,
+                asksFirst = !isLocationAllowed(),
+                onSelect = onUseLocation
+            )
         )
     }
     if (showPrices) {
@@ -203,7 +218,9 @@ private fun LocationCard(
     simulatedArea: Area?,
     onChangeArea: () -> Unit,
     onRetryAreas: () -> Unit,
-    onRadiusChange: (Double) -> Unit
+    onRadiusChange: (Double) -> Unit,
+    onUseLocation: () -> Unit,
+    onOpenAppSettings: () -> Unit
 ) {
     val colors = BetahTheme.colors
     val typography = BetahTheme.typography
@@ -243,7 +260,7 @@ private fun LocationCard(
                     simulatedArea != null -> simulatedArea.name
                     state.areas is AreasState.Loading -> "Memuat area…"
                     state.areas is AreasState.Failed -> "Daftar area gagal dimuat."
-                    else -> state.selectedArea?.name ?: "Belum ada area"
+                    else -> locationName(state.gps, state.selectedArea?.name) ?: "Belum ada area"
                 }
                 Text(text = areaText, style = typography.label, color = colors.card)
             }
@@ -252,6 +269,14 @@ private fun LocationCard(
                 state.areas is AreasState.Failed -> DarkTextButton("Coba lagi", onRetryAreas)
                 state.areas is AreasState.Ready -> DarkTextButton("Ubah", onChangeArea)
             }
+        }
+        val message = state.selectedArea?.let { locationMessage(state.gps, it.name) }
+        // A simulated location wins over GPS, so what happened to GPS does not matter then.
+        if (message != null && simulatedArea == null) {
+            LocationMessageBox(
+                message = message,
+                onAction = if (message.opensSettings) onOpenAppSettings else onUseLocation
+            )
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -317,16 +342,50 @@ private fun LocationCard(
     }
 }
 
+/** Why the phone's position is not used, with the way out (Figma 265:1429). */
+@Composable
+private fun LocationMessageBox(message: LocationMessage, onAction: () -> Unit) {
+    val colors = BetahTheme.colors
+    val shape = MaterialTheme.shapes.medium
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.ink, shape)
+            // In dark mode the box and the card around it are the same color.
+            .then(
+                if (colors.ink == colors.inkRaised) {
+                    Modifier.border(1.dp, colors.outline, shape)
+                } else {
+                    Modifier
+                }
+            )
+            .padding(start = 14.dp, top = BetahSpacing.md, end = 14.dp)
+    ) {
+        Text(
+            text = message.text,
+            style = BetahTheme.typography.body,
+            color = colors.card,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+        )
+        DarkTextButton(
+            text = if (message.opensSettings) "Buka pengaturan" else "Coba lagi",
+            onClick = onAction,
+            // Lines up the label, not the edge of its tap area, with the text above.
+            modifier = Modifier.offset(x = -BetahSpacing.sm)
+        )
+    }
+}
+
 /** A text button on the dark location card, with a 48dp tap area. */
 @Composable
-private fun DarkTextButton(text: String, onClick: () -> Unit) {
+private fun DarkTextButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = BetahTheme.colors
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val focused by interactionSource.collectIsFocusedAsState()
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier
+        modifier = modifier
             .minimumInteractiveComponentSize()
             .widthIn(min = BetahSize.minTouchTarget)
             .clickableNoRipple(interactionSource, Role.Button, onClick)
@@ -631,6 +690,32 @@ private fun CariSearchingPreview() {
     CariPreview(
         readyState.copy(form = readyState.form.copy(text = "sepi"), isSearchingFromCari = true)
     )
+}
+
+private val previewPosition = GpsState.Found(SampleData.tebet.center, Instant.EPOCH)
+
+@BetahPreviews
+@Composable
+private fun CariLocatingPreview() {
+    CariPreview(readyState.copy(gps = GpsState.Locating))
+}
+
+@BetahPreviews
+@Composable
+private fun CariLastKnownLocationPreview() {
+    CariPreview(readyState.copy(gps = previewPosition.copy(isLastKnown = true)))
+}
+
+@BetahPreviews
+@Composable
+private fun CariLocationDeniedPreview() {
+    CariPreview(readyState.copy(gps = GpsState.Failed(GpsFailure.DENIED_FOR_GOOD)))
+}
+
+@BetahFontScalePreview
+@Composable
+private fun CariLocationNotFoundFontScalePreview() {
+    CariPreview(readyState.copy(gps = GpsState.Failed(GpsFailure.NOT_FOUND)))
 }
 
 @BetahFontScalePreview

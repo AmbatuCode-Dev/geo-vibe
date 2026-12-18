@@ -38,6 +38,7 @@ import io.github.ambatucodedev.betah.ui.detail.DetailScreen
 import io.github.ambatucodedev.betah.ui.detail.DetailUiState
 import io.github.ambatucodedev.betah.ui.detail.DetailViewModel
 import io.github.ambatucodedev.betah.ui.detail.openRoute
+import io.github.ambatucodedev.betah.ui.format.areaInsteadNote
 import io.github.ambatucodedev.betah.ui.format.simulationSummary
 import io.github.ambatucodedev.betah.ui.review.TulisUlasanEvent
 import io.github.ambatucodedev.betah.ui.review.TulisUlasanScreen
@@ -45,6 +46,8 @@ import io.github.ambatucodedev.betah.ui.review.TulisUlasanViewModel
 import io.github.ambatucodedev.betah.ui.search.CariScreen
 import io.github.ambatucodedev.betah.ui.search.HasilScreen
 import io.github.ambatucodedev.betah.ui.search.SearchViewModel
+import io.github.ambatucodedev.betah.ui.search.openAppSettings
+import io.github.ambatucodedev.betah.ui.search.rememberLocationRequest
 import io.github.ambatucodedev.betah.ui.simulation.SimulasiScreen
 import io.github.ambatucodedev.betah.ui.simulation.SimulasiViewModel
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
@@ -62,6 +65,7 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
     val viewModel: SearchViewModel = viewModel(factory = SearchViewModel.Factory)
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val areaInsteadNote = areaInsteadNote(state, locationSimulated = simulation.area != null)
 
     LaunchedEffect(viewModel) {
         viewModel.navigateToHasil.collect {
@@ -102,6 +106,12 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                 )
         ) {
             composable<CariRoute> { entry ->
+                val requestLocation = rememberLocationRequest(viewModel::onPermissionResult)
+                // The permission may have been turned on in the phone's settings.
+                LifecycleResumeEffect(viewModel) {
+                    viewModel.onCariShown()
+                    onPauseOrDispose { }
+                }
                 CariScreen(
                     state = state,
                     onTextChange = viewModel::onTextChange,
@@ -116,7 +126,16 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                     onOpenSimulasi = {
                         entry.ifResumed { navController.navigate(SimulasiRoute) }
                     },
-                    onOpenTentang = { entry.ifResumed { navController.navigate(TentangRoute) } }
+                    onOpenTentang = { entry.ifResumed { navController.navigate(TentangRoute) } },
+                    isLocationAllowed = viewModel::isLocationAllowed,
+                    onUseLocation = {
+                        if (viewModel.isLocationAllowed()) {
+                            viewModel.onUseLocation()
+                        } else {
+                            requestLocation()
+                        }
+                    },
+                    onOpenAppSettings = { openAppSettings(context) }
                 )
             }
             composable<HasilRoute> { entry ->
@@ -125,7 +144,7 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                     form = state.form,
                     result = state.result,
                     areas = state.areas,
-                    selectedAreaId = state.form.areaId,
+                    selectedAreaId = state.form.areaId.takeUnless { state.form.useGps },
                     onBack = { entry.ifResumed { navController.popBackStack() } },
                     onOpenPlace = { placeId ->
                         entry.ifResumed { navController.navigate(DetailRoute(placeId)) }
@@ -142,7 +161,8 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                     locationSimulated = simulation.area != null,
                     onOpenSimulasi = {
                         entry.ifResumed { navController.navigate(SimulasiRoute) }
-                    }
+                    },
+                    areaInsteadNote = areaInsteadNote
                 )
             }
             composable<DetailRoute> { entry ->
@@ -187,7 +207,8 @@ fun BetahNavHost(modifier: Modifier = Modifier) {
                         }
                     },
                     onDeleteOwnReview = detailViewModel::onDeleteOwnReview,
-                    reviewDeleteFailed = detailViewModel.reviewEvents
+                    reviewDeleteFailed = detailViewModel.reviewEvents,
+                    areaInsteadNote = areaInsteadNote
                 )
             }
             composable<TulisUlasanRoute> { entry ->

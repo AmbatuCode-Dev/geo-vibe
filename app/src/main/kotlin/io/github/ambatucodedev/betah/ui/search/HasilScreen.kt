@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.ambatucodedev.betah.R
+import io.github.ambatucodedev.betah.core.model.GeoPoint
 import io.github.ambatucodedev.betah.core.model.PlaceResult
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
 import io.github.ambatucodedev.betah.core.model.SearchNotice
@@ -68,9 +69,13 @@ fun HasilScreen(
     modifier: Modifier = Modifier,
     offline: Boolean = false,
     locationSimulated: Boolean = false,
-    onOpenSimulasi: () -> Unit = {}
+    onOpenSimulasi: () -> Unit = {},
+    areaInsteadNote: String? = null
 ) {
     var showAreas by rememberSaveable { mutableStateOf(false) }
+    // While Simulasi picks the location, an area pick would only be overridden.
+    val changeArea = { if (locationSimulated) onOpenSimulasi() else showAreas = true }
+    val areaNames = (areas as? AreasState.Ready)?.areas.orEmpty().map { it.name }
 
     Column(
         modifier = modifier
@@ -90,6 +95,7 @@ fun HasilScreen(
             verticalArrangement = Arrangement.spacedBy(BetahSpacing.md)
         ) {
             if (offline) item { OfflineBanner() }
+            if (areaInsteadNote != null) item { AreaInsteadBanner(areaInsteadNote) }
             when (result) {
                 ResultState.Idle, ResultState.Loading -> loadingContent(form, onBack)
 
@@ -99,18 +105,23 @@ fun HasilScreen(
                         form = result.form,
                         onEdit = onBack,
                         onOpenPlace = onOpenPlace,
-                        // While Simulasi picks the location, an area pick would only be overridden.
-                        onSwitchArea = {
-                            if (locationSimulated) onOpenSimulasi() else showAreas = true
-                        }
+                        onSwitchArea = changeArea
                     )
 
-                    is SearchOutcome.NoResults -> noResultsContent(
-                        form = result.form,
-                        withoutPriceFilter = outcome.withoutPriceFilter,
-                        onSearchWithoutPrice = onSearchWithoutPrice,
-                        onEdit = onBack
-                    )
+                    is SearchOutcome.NoResults ->
+                        if (isNothingNearby(result, locationSimulated) && areaNames.isNotEmpty()) {
+                            item {
+                                QuerySummaryCard(result.form, result.form.requestedAspects, onBack)
+                            }
+                            item { NothingNearbyState(areaNames, changeArea, onBack) }
+                        } else {
+                            noResultsContent(
+                                form = result.form,
+                                withoutPriceFilter = outcome.withoutPriceFilter,
+                                onSearchWithoutPrice = onSearchWithoutPrice,
+                                onEdit = onBack
+                            )
+                        }
 
                     SearchOutcome.DataUnavailable -> item {
                         DataUnavailableState(onRetry = onRetrySearch, onBack = onBack)
@@ -347,6 +358,18 @@ private fun HasilNoResultsPreview() {
         ResultState.Done(
             SearchOutcome.NoResults(withoutPriceFilter = false),
             previewForm.copy(price = PricePreset.ALL)
+        )
+    )
+}
+
+@BetahPreviews
+@Composable
+private fun HasilNothingNearbyPreview() {
+    HasilPreview(
+        ResultState.Done(
+            SearchOutcome.NoResults(withoutPriceFilter = false),
+            previewForm.copy(price = PricePreset.ALL, useGps = true),
+            position = GeoPoint(lat = -7.8, lon = 110.4)
         )
     )
 }

@@ -7,6 +7,7 @@ import io.github.ambatucodedev.betah.core.model.Weather
 import io.github.ambatucodedev.betah.core.testing.FakeUserReviews
 import io.github.ambatucodedev.betah.core.testing.FakeWeatherSource
 import io.github.ambatucodedev.betah.core.testing.KeywordAspectClassifier
+import io.github.ambatucodedev.betah.location.FakeDeviceLocationSource
 import java.io.File
 import java.time.LocalDateTime
 import kotlinx.coroutines.test.runTest
@@ -23,7 +24,8 @@ class AppContainerTest {
         bundleReader = { File("../core/data/src/main/assets/bundle/bundle.json").readText() },
         aspectClassifier = classifier,
         weatherSource = weather,
-        userReviews = reviews
+        userReviews = reviews,
+        locationSource = FakeDeviceLocationSource()
     )
 
     @Test

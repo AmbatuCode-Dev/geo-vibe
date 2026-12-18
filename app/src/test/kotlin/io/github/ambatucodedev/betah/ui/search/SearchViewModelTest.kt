@@ -8,6 +8,7 @@ import io.github.ambatucodedev.betah.core.model.SearchQuery
 import io.github.ambatucodedev.betah.core.testing.FakeAreaSource
 import io.github.ambatucodedev.betah.core.testing.FakeSearchPlaces
 import io.github.ambatucodedev.betah.core.testing.SampleData
+import io.github.ambatucodedev.betah.location.FakeDeviceLocationSource
 import io.github.ambatucodedev.betah.ui.simulation.Simulation
 import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
 import java.time.Clock
@@ -47,9 +48,10 @@ class SearchViewModelTest {
         SavedStateHandle(mapOf(SearchViewModel.FORM_KEY to Json.encodeToString(form)))
 
     private val store = SimulationStore()
+    private val phone = FakeDeviceLocationSource()
 
     private fun viewModel(saved: SavedStateHandle = SavedStateHandle()) =
-        SearchViewModel(saved, searchPlaces, areaSource, clock, store)
+        SearchViewModel(saved, searchPlaces, areaSource, clock, store, phone)
 
     /** Collects navigation events for the rest of the test. */
     private fun TestScope.events(vm: SearchViewModel): List<Unit> {
@@ -346,7 +348,14 @@ class SearchViewModelTest {
         val slow = SearchOutcome.NoResults(withoutPriceFilter = false)
         val delayed = DelayedSearchPlaces(listOf(1_000L to slow, 100L to SampleData.results))
         val vm =
-            SearchViewModel(savedWith(SearchForm(text = "sepi")), delayed, areaSource, clock, store)
+            SearchViewModel(
+                savedWith(SearchForm(text = "sepi")),
+                delayed,
+                areaSource,
+                clock,
+                store,
+                phone
+            )
         advanceUntilIdle()
 
         vm.onHasilShown()
@@ -432,7 +441,7 @@ class SearchViewModelTest {
     fun simulationChangeDuringCariSearchRedoesItAndOpensHasil() = runTest(mainRule.dispatcher) {
         val delayed =
             DelayedSearchPlaces(listOf(1_000L to SampleData.results, 100L to SampleData.results))
-        val vm = SearchViewModel(SavedStateHandle(), delayed, areaSource, clock, store)
+        val vm = SearchViewModel(SavedStateHandle(), delayed, areaSource, clock, store, phone)
         val events = events(vm)
         advanceUntilIdle()
         vm.onTextChange("sepi")
@@ -458,7 +467,7 @@ class SearchViewModelTest {
                 100L to SampleData.results
             )
         )
-        val vm = SearchViewModel(SavedStateHandle(), delayed, areaSource, clock, store)
+        val vm = SearchViewModel(SavedStateHandle(), delayed, areaSource, clock, store, phone)
         val events = events(vm)
         advanceUntilIdle()
         vm.onTextChange("sepi")
@@ -482,7 +491,14 @@ class SearchViewModelTest {
         val delayed =
             DelayedSearchPlaces(listOf(1_000L to SampleData.results, 100L to SampleData.results))
         val vm =
-            SearchViewModel(savedWith(SearchForm(text = "sepi")), delayed, areaSource, clock, store)
+            SearchViewModel(
+                savedWith(SearchForm(text = "sepi")),
+                delayed,
+                areaSource,
+                clock,
+                store,
+                phone
+            )
         advanceUntilIdle()
         vm.onHasilShown()
         runCurrent() // the Hasil search is waiting on its answer

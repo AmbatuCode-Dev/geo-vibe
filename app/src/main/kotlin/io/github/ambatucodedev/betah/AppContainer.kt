@@ -13,6 +13,7 @@ import io.github.ambatucodedev.betah.core.model.RiskPredictor
 import io.github.ambatucodedev.betah.core.model.SearchPlaces
 import io.github.ambatucodedev.betah.core.model.UserReviews
 import io.github.ambatucodedev.betah.core.model.WeatherSource
+import io.github.ambatucodedev.betah.location.DeviceLocationSource
 import io.github.ambatucodedev.betah.ui.simulation.SimulationStore
 
 /**
@@ -25,6 +26,7 @@ class AppContainer(
     val aspectClassifier: AspectClassifier,
     val weatherSource: WeatherSource,
     val userReviews: UserReviews,
+    val locationSource: DeviceLocationSource,
     // The app passes Model 2 (the MLP); JVM tests keep the rules. TripRisk falls back to the
     // rules whenever the model fails.
     val riskPredictor: RiskPredictor = RuleRiskPredictor()

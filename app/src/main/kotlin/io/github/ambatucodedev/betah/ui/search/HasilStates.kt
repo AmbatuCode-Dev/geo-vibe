@@ -1,5 +1,6 @@
 package io.github.ambatucodedev.betah.ui.search
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import io.github.ambatucodedev.betah.R
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
 import io.github.ambatucodedev.betah.core.model.SearchNotice
+import io.github.ambatucodedev.betah.core.model.SearchOutcome
 import io.github.ambatucodedev.betah.ui.component.BetahFontScalePreview
 import io.github.ambatucodedev.betah.ui.component.BetahPreviews
 import io.github.ambatucodedev.betah.ui.component.BetahPrimaryButton
@@ -48,6 +50,7 @@ import io.github.ambatucodedev.betah.ui.component.PreviewSurface
 import io.github.ambatucodedev.betah.ui.component.focusRing
 import io.github.ambatucodedev.betah.ui.component.pressedLayer
 import io.github.ambatucodedev.betah.ui.format.noResultsBody
+import io.github.ambatucodedev.betah.ui.format.nothingNearbyBody
 import io.github.ambatucodedev.betah.ui.format.querySummaryLine
 import io.github.ambatucodedev.betah.ui.format.requestedAspectLabel
 import io.github.ambatucodedev.betah.ui.theme.BetahColors
@@ -155,6 +158,20 @@ internal fun NoticeBanner(notice: SearchNotice) {
 
         SearchNotice.NO_REVIEWS_NEARBY -> return
     }
+    val icon = if (notice == SearchNotice.WEATHER_UNAVAILABLE) {
+        R.drawable.ic_cloud_off
+    } else {
+        R.drawable.ic_tune
+    }
+    NoteBanner(icon, text)
+}
+
+/** The search used the area because the phone's position was not available. */
+@Composable
+internal fun AreaInsteadBanner(text: String) = NoteBanner(R.drawable.ic_location_on, text)
+
+@Composable
+private fun NoteBanner(@DrawableRes icon: Int, text: String) {
     val colors = BetahTheme.colors
     Row(
         modifier = Modifier
@@ -164,15 +181,7 @@ internal fun NoticeBanner(notice: SearchNotice) {
         horizontalArrangement = Arrangement.spacedBy(BetahSpacing.md)
     ) {
         Icon(
-            painter = painterResource(
-                if (notice ==
-                    SearchNotice.WEATHER_UNAVAILABLE
-                ) {
-                    R.drawable.ic_cloud_off
-                } else {
-                    R.drawable.ic_tune
-                }
-            ),
+            painter = painterResource(icon),
             contentDescription = null,
             tint = colors.ink,
             modifier = Modifier.size(20.dp)
@@ -274,6 +283,32 @@ internal fun NoResultsState(
                 modifier = Modifier.fillMaxWidth()
             )
         }
+        SecondaryButton(text = "Ubah pencarian", onClick = onEdit)
+    }
+}
+
+/**
+ * Whether the search from the phone's position found no place at all in the radius. A larger radius
+ * or other needs would not help then; an area with data does.
+ */
+internal fun isNothingNearby(result: ResultState.Done, locationSimulated: Boolean): Boolean =
+    result.outcome == SearchOutcome.NoResults(withoutPriceFilter = false) &&
+        result.position != null &&
+        !locationSimulated
+
+/** The user is somewhere Betah has no data for (Figma 265:1579). */
+@Composable
+internal fun NothingNearbyState(
+    areaNames: List<String>,
+    onSwitchArea: () -> Unit,
+    onEdit: () -> Unit
+) {
+    StateMessage(title = "Di sekitarmu belum ada tempat", body = nothingNearbyBody(areaNames)) {
+        BetahPrimaryButton(
+            text = "Pindah ke area pilot",
+            onClick = onSwitchArea,
+            modifier = Modifier.fillMaxWidth()
+        )
         SecondaryButton(text = "Ubah pencarian", onClick = onEdit)
     }
 }
@@ -457,6 +492,7 @@ private fun HasilMessagesPreview() {
     PreviewSurface {
         NoResultsState(previewForm, withoutPriceFilter = true, onSearchWithoutPrice = {
         }, onEdit = {})
+        NothingNearbyState(listOf("Tebet", "Rawamangun"), onSwitchArea = {}, onEdit = {})
         DataUnavailableState(onRetry = {}, onBack = {})
         NoReviewsIntro(onSwitchArea = {})
     }

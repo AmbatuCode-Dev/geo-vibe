@@ -1,6 +1,6 @@
 package io.github.ambatucodedev.betah.ui.search
 
-import io.github.ambatucodedev.betah.core.model.Area
+import io.github.ambatucodedev.betah.core.model.GeoPoint
 import io.github.ambatucodedev.betah.core.model.PriceRange
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
 import io.github.ambatucodedev.betah.core.model.SearchQuery
@@ -31,7 +31,12 @@ val CHIP_ASPECTS: List<RequestedAspect> = listOf(
     RequestedAspect.PRICE
 )
 
-/** Everything the user filled in on Cari. Saved across process death as JSON. */
+/**
+ * Everything the user filled in on Cari. Saved across process death as JSON.
+ *
+ * @property areaId The chosen area. While [useGps] is on, the one to fall back to.
+ * @property useGps Search from the phone's position. Only the choice is saved, never the position.
+ */
 @Serializable
 data class SearchForm(
     val text: String = "",
@@ -39,7 +44,8 @@ data class SearchForm(
     val crowd: Crowd = Crowd.ANY,
     val radiusKm: Double = DEFAULT_RADIUS_KM,
     val areaId: String? = null,
-    val price: PricePreset = PricePreset.ALL
+    val price: PricePreset = PricePreset.ALL,
+    val useGps: Boolean = false
 ) {
     val requestedAspects: Set<RequestedAspect>
         get() = chipAspects + listOfNotNull(crowd.requested)
@@ -51,8 +57,8 @@ data class SearchForm(
     val canSubmit: Boolean
         get() = (text.isNotBlank() || requestedAspects.isNotEmpty()) && !isTextTooLong
 
-    fun toQuery(area: Area, now: LocalDateTime): SearchQuery = SearchQuery(
-        location = area.center,
+    fun toQuery(from: GeoPoint, now: LocalDateTime): SearchQuery = SearchQuery(
+        location = from,
         radiusKm = radiusKm,
         text = text,
         requestedAspects = requestedAspects,
