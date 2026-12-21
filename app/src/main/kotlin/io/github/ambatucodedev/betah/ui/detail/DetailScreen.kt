@@ -244,4 +244,3 @@ private fun LoadedContent(
 }
 
 private const val SKELETON_COUNT = 3
-

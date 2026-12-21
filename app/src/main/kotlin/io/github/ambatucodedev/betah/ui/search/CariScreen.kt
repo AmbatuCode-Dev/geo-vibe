@@ -637,4 +637,3 @@ private val SliderTrackHeight = 4.dp
 
 /** 0,5 to 5 km in 0,5 km steps: 10 values, so 8 steps between the ends. */
 private const val RADIUS_STEPS = 8
-

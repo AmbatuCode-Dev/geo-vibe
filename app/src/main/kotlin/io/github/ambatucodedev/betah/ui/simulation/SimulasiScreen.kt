@@ -408,4 +408,3 @@ private fun weatherLabel(choice: WeatherChoice): String = when (choice) {
     WeatherChoice.RAIN -> "Hujan"
     WeatherChoice.UNAVAILABLE -> "Tak ada"
 }
-

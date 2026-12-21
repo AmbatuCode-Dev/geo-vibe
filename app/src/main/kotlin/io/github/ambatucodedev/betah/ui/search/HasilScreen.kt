@@ -273,4 +273,3 @@ internal fun BackButton(onBack: () -> Unit) {
 }
 
 private const val SKELETON_COUNT = 3
-

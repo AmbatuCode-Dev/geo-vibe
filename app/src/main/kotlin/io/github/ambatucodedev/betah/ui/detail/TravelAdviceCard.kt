@@ -89,4 +89,3 @@ internal fun TravelAdvice.icon(): Int = when (this) {
     TravelAdvice.PUBLIC_TRANSPORT -> R.drawable.ic_directions_bus
     TravelAdvice.POSTPONE -> R.drawable.ic_schedule
 }
-
