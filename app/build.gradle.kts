@@ -88,8 +88,8 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.core.ml)
     implementation(projects.core.model)
-    // SampleData for Compose previews. The fakes are no longer wired into AppContainer; see docs/adr/0001.
-    implementation(projects.core.testing)
+    // SampleData for Compose previews in src/debug. The fakes are no longer wired into AppContainer; see docs/adr/0001.
+    debugImplementation(projects.core.testing)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
