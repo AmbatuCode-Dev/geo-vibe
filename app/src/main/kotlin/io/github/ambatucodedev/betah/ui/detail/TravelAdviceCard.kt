@@ -25,15 +25,9 @@ import io.github.ambatucodedev.betah.core.model.PlaceResult
 import io.github.ambatucodedev.betah.core.model.SearchNotice
 import io.github.ambatucodedev.betah.core.model.TravelAdvice
 import io.github.ambatucodedev.betah.core.model.Weather
-import io.github.ambatucodedev.betah.core.testing.SampleData
-import io.github.ambatucodedev.betah.ui.component.BetahFontScalePreview
-import io.github.ambatucodedev.betah.ui.component.BetahPreviews
-import io.github.ambatucodedev.betah.ui.component.PreviewSurface
 import io.github.ambatucodedev.betah.ui.format.riskLine
 import io.github.ambatucodedev.betah.ui.format.travelAdviceTitle
 import io.github.ambatucodedev.betah.ui.format.weatherLine
-import io.github.ambatucodedev.betah.ui.simulation.SUNNY
-import io.github.ambatucodedev.betah.ui.simulation.rainy
 import io.github.ambatucodedev.betah.ui.theme.BetahSpacing
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 
@@ -96,24 +90,3 @@ internal fun TravelAdvice.icon(): Int = when (this) {
     TravelAdvice.POSTPONE -> R.drawable.ic_schedule
 }
 
-// Previews
-
-private fun previewPlace(advice: TravelAdvice, risk: Float, km: Double) =
-    SampleData.quietCafe.copy(travelAdvice = advice, risk = risk, distanceKm = km)
-
-@BetahPreviews
-@Composable
-private fun TravelAdviceCardPreview() = PreviewSurface {
-    TravelAdviceCard(previewPlace(TravelAdvice.WALK, 0.2f, 0.6), SUNNY, true)
-    TravelAdviceCard(previewPlace(TravelAdvice.MOTORBIKE, 0.2f, 2.1), SUNNY, true)
-    TravelAdviceCard(previewPlace(TravelAdvice.PUBLIC_TRANSPORT, 0.4f, 4.2), SUNNY, true)
-    TravelAdviceCard(previewPlace(TravelAdvice.PUBLIC_TRANSPORT, 0.5f, 2.1), rainy(5), true)
-    TravelAdviceCard(previewPlace(TravelAdvice.POSTPONE, 0.8f, 4.2), rainy(5), true)
-    TravelAdviceCard(previewPlace(TravelAdvice.MOTORBIKE, 0.5f, 2.1), null, false)
-}
-
-@BetahFontScalePreview
-@Composable
-private fun TravelAdviceCardFontScalePreview() = PreviewSurface {
-    TravelAdviceCard(previewPlace(TravelAdvice.POSTPONE, 0.8f, 4.2), rainy(5), true)
-}

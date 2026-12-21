@@ -37,10 +37,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.ambatucodedev.betah.R
 import io.github.ambatucodedev.betah.core.model.Area
-import io.github.ambatucodedev.betah.core.testing.SampleData
-import io.github.ambatucodedev.betah.ui.component.BetahFontScalePreview
-import io.github.ambatucodedev.betah.ui.component.BetahPreviews
-import io.github.ambatucodedev.betah.ui.component.PreviewSurface
 import io.github.ambatucodedev.betah.ui.component.focusRing
 import io.github.ambatucodedev.betah.ui.component.pressedLayer
 import io.github.ambatucodedev.betah.ui.theme.BetahSize
@@ -259,29 +255,3 @@ internal fun PickerRow(
 
 private val PickerRowHeight = BetahSize.minTouchTarget + BetahSpacing.sm
 
-@BetahPreviews
-@Composable
-private fun AreaPickerPreview() {
-    PreviewSurface {
-        AreaPickerContent(
-            areas = SampleData.areas,
-            selectedId = "tebet",
-            onSelect = {},
-            onOpenSimulasi = {},
-            location = LocationChoice(selected = false, asksFirst = true, onSelect = {})
-        )
-    }
-}
-
-@BetahFontScalePreview
-@Composable
-private fun AreaPickerFontScalePreview() {
-    PreviewSurface {
-        AreaPickerContent(
-            areas = SampleData.areas,
-            selectedId = null,
-            onSelect = {},
-            location = LocationChoice(selected = true, asksFirst = false, onSelect = {})
-        )
-    }
-}
