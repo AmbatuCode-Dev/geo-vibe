@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -47,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import io.github.ambatucodedev.betah.R
 import io.github.ambatucodedev.betah.core.model.Aspect
 import io.github.ambatucodedev.betah.core.model.AspectCount
+import io.github.ambatucodedev.betah.core.model.OpenState
 import io.github.ambatucodedev.betah.core.model.PlaceResult
 import io.github.ambatucodedev.betah.core.model.PriceRange
 import io.github.ambatucodedev.betah.core.model.RequestedAspect
@@ -57,6 +59,7 @@ import io.github.ambatucodedev.betah.ui.format.detailAspectSentence
 import io.github.ambatucodedev.betah.ui.format.detailAspectTitle
 import io.github.ambatucodedev.betah.ui.format.formatPriceLong
 import io.github.ambatucodedev.betah.ui.format.littleDataNote
+import io.github.ambatucodedev.betah.ui.format.openStateLabel
 import io.github.ambatucodedev.betah.ui.format.priceCheckedLine
 import io.github.ambatucodedev.betah.ui.format.segmentFill
 import io.github.ambatucodedev.betah.ui.theme.BetahSize
@@ -83,7 +86,7 @@ internal fun PriceCard(range: PriceRange?, checkedAt: LocalDate?) {
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_payments),
+                painter = painterResource(R.drawable.ic_wallet),
                 contentDescription = null,
                 tint = colors.amberInk,
                 modifier = Modifier.size(24.dp)
@@ -208,6 +211,24 @@ private fun SegmentBar(segments: List<Boolean>) {
     }
 }
 
+/** Whether the place is open now: a clock and the text, green only while open (Figma 98:288). */
+@Composable
+internal fun OpenStatus(state: OpenState) {
+    val color = if (state == OpenState.OPEN) BetahTheme.colors.positive else BetahTheme.colors.muted
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(BetahSpacing.xs),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_schedule),
+            contentDescription = null,
+            tint = color,
+            modifier = Modifier.size(16.dp)
+        )
+        Text(text = openStateLabel(state), style = BetahTheme.typography.caption, color = color)
+    }
+}
+
 /** The big quote from a real review (PRD P0-6: never invented). */
 @Composable
 internal fun BigQuote(text: String, isSample: Boolean) {
@@ -217,10 +238,10 @@ internal fun BigQuote(text: String, isSample: Boolean) {
             Modifier
                 .width(4.dp)
                 .fillMaxHeight()
-                .background(colors.ink)
+                .background(colors.amber, RoundedCornerShape(2.dp))
         )
         Column(
-            modifier = Modifier.padding(start = BetahSpacing.lg),
+            modifier = Modifier.padding(start = 14.dp),
             verticalArrangement = Arrangement.spacedBy(BetahSpacing.sm)
         ) {
             Icon(
@@ -328,7 +349,7 @@ internal fun OutlineIconButton(
             painter = painterResource(icon),
             contentDescription = null,
             tint = colors.ink,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(24.dp)
         )
         Text(
             text = text,

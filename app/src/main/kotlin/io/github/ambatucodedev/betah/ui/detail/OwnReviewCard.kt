@@ -19,13 +19,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import io.github.ambatucodedev.betah.R
 import io.github.ambatucodedev.betah.core.model.UserReview
 import io.github.ambatucodedev.betah.ui.review.DeleteReviewDialog
 import io.github.ambatucodedev.betah.ui.review.ReviewLabelChip
 import io.github.ambatucodedev.betah.ui.review.TextAction
 import io.github.ambatucodedev.betah.ui.review.cardAspects
 import io.github.ambatucodedev.betah.ui.review.savedOnLabel
-import io.github.ambatucodedev.betah.ui.search.SecondaryButton
 import io.github.ambatucodedev.betah.ui.theme.BetahSpacing
 import io.github.ambatucodedev.betah.ui.theme.BetahTheme
 import java.time.ZoneId
@@ -42,7 +42,13 @@ internal fun OwnReviewSection(
 ) {
     when (state) {
         OwnReviewState.Loading, OwnReviewState.Failed -> Unit
-        OwnReviewState.None -> SecondaryButton(text = "Tulis ulasan", onClick = onWriteReview)
+
+        OwnReviewState.None -> OutlineIconButton(
+            text = "Tulis ulasan",
+            icon = R.drawable.ic_format_quote,
+            onClick = onWriteReview
+        )
+
         is OwnReviewState.Present -> OwnReviewCard(state.review, onEdit = onWriteReview, onDelete)
     }
 }

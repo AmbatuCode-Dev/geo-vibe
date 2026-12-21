@@ -28,7 +28,6 @@ import io.github.ambatucodedev.betah.R
 import io.github.ambatucodedev.betah.core.model.Aspect
 import io.github.ambatucodedev.betah.core.model.AspectCount
 import io.github.ambatucodedev.betah.core.model.AspectPrediction
-import io.github.ambatucodedev.betah.core.model.OpenState
 import io.github.ambatucodedev.betah.core.model.PlaceDetail
 import io.github.ambatucodedev.betah.core.model.PlaceResult
 import io.github.ambatucodedev.betah.core.model.ReviewSentence
@@ -43,7 +42,6 @@ import io.github.ambatucodedev.betah.ui.component.BetahPrimaryButton
 import io.github.ambatucodedev.betah.ui.component.SampleTag
 import io.github.ambatucodedev.betah.ui.format.DETAIL_ASPECTS
 import io.github.ambatucodedev.betah.ui.format.distanceFromYou
-import io.github.ambatucodedev.betah.ui.format.openStateLabel
 import io.github.ambatucodedev.betah.ui.search.AreaInsteadBanner
 import io.github.ambatucodedev.betah.ui.search.BackButton
 import io.github.ambatucodedev.betah.ui.search.NoticeBanner
@@ -176,11 +174,7 @@ private fun LoadedContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (place.isSample) SampleTag()
-            Text(
-                text = openStateLabel(place.openState),
-                style = BetahTheme.typography.caption,
-                color = if (place.openState == OpenState.OPEN) colors.positive else colors.muted
-            )
+            OpenStatus(place.openState)
         }
         Text(
             text = place.name,
