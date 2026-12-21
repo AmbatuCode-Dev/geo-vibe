@@ -75,7 +75,7 @@ internal fun PriceCard(range: PriceRange?, checkedAt: LocalDate?) {
         modifier = Modifier
             .fillMaxWidth()
             .background(colors.card, MaterialTheme.shapes.large)
-            .padding(BetahSpacing.lg),
+            .padding(horizontal = BetahSpacing.lg, vertical = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(BetahSpacing.md),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -133,7 +133,7 @@ internal fun AspectCard(aspect: Aspect, count: AspectCount) {
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(BetahSpacing.sm)
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Icon(
                         painter = painterResource(aspect.detailIcon()),
@@ -143,14 +143,14 @@ internal fun AspectCard(aspect: Aspect, count: AspectCount) {
                     )
                     Text(text = title, style = BetahTheme.typography.label, color = colors.ink)
                 }
-                Text(text = sentence, style = BetahTheme.typography.body, color = colors.muted)
+                Text(text = sentence, style = BetahTheme.typography.caption, color = colors.muted)
             }
             if (count.hasLittleData) {
-                Box(
-                    Modifier
-                        .padding(start = BetahSpacing.md)
-                        .size(width = 32.dp, height = 4.dp)
-                        .background(colors.muted, CircleShape)
+                Text(
+                    text = "—",
+                    style = BetahTheme.typography.numberXl,
+                    color = colors.outline,
+                    modifier = Modifier.padding(start = BetahSpacing.md)
                 )
             } else {
                 Row(
@@ -177,11 +177,11 @@ internal fun AspectCard(aspect: Aspect, count: AspectCount) {
             Text(
                 text = note,
                 style = BetahTheme.typography.caption,
-                color = colors.ink,
+                color = colors.muted,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(colors.amberSoft, MaterialTheme.shapes.small)
-                    .padding(horizontal = BetahSpacing.md, vertical = BetahSpacing.sm)
+                    .background(colors.paper, MaterialTheme.shapes.small)
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
             )
         }
     }
@@ -193,10 +193,10 @@ private fun SegmentBar(segments: List<Boolean>) {
     val colors = BetahTheme.colors
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(BetahSpacing.xs)
+        horizontalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         segments.forEach { positive ->
-            val shape = CircleShape
+            val shape = RoundedCornerShape(3.dp)
             val base = Modifier
                 .weight(1f)
                 .height(10.dp)
@@ -271,8 +271,8 @@ internal fun SampleRouteNote() {
         modifier = Modifier
             .fillMaxWidth()
             .dashedBorder(colors.outline, dash)
-            .padding(BetahSpacing.lg),
-        horizontalArrangement = Arrangement.spacedBy(BetahSpacing.md)
+            .padding(horizontal = 14.dp, vertical = BetahSpacing.md),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Icon(
             painter = painterResource(R.drawable.ic_directions),
@@ -283,7 +283,7 @@ internal fun SampleRouteNote() {
         Text(
             text = "Tombol rute dimatikan karena ini tempat Contoh, biar nggak ada yang " +
                 "berangkat ke alamat fiktif.",
-            style = BetahTheme.typography.body,
+            style = BetahTheme.typography.caption,
             color = colors.muted
         )
     }
@@ -294,7 +294,7 @@ private fun Modifier.dashedBorder(color: Color, dash: PathEffect): Modifier = dr
     drawRoundRect(
         color = color,
         cornerRadius = CornerRadius(radius, radius),
-        style = Stroke(width = 1.5.dp.toPx(), pathEffect = dash)
+        style = Stroke(width = 1.dp.toPx(), pathEffect = dash)
     )
 }
 

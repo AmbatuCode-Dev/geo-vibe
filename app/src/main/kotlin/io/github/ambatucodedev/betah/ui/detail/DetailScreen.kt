@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import io.github.ambatucodedev.betah.R
 import io.github.ambatucodedev.betah.core.model.Aspect
 import io.github.ambatucodedev.betah.core.model.AspectCount
@@ -168,9 +169,9 @@ private fun LoadedContent(
 ) {
     val place = detail.place
     val colors = BetahTheme.colors
-    Column(verticalArrangement = Arrangement.spacedBy(BetahSpacing.xs)) {
+    Column(verticalArrangement = Arrangement.spacedBy(BetahSpacing.sm)) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(BetahSpacing.sm),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (place.isSample) SampleTag()
@@ -198,10 +199,7 @@ private fun LoadedContent(
     )
     detailBanners(detail.notices).forEach { NoticeBanner(it) }
 
-    Column(
-        modifier = Modifier.padding(top = BetahSpacing.sm),
-        verticalArrangement = Arrangement.spacedBy(BetahSpacing.xs)
-    ) {
+    Column(verticalArrangement = Arrangement.spacedBy(BetahSpacing.xs)) {
         Text(
             text = "Kata ulasan",
             style = BetahTheme.typography.headline,
