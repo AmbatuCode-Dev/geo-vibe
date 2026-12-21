@@ -49,10 +49,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import io.github.ambatucodedev.betah.R
-import io.github.ambatucodedev.betah.core.testing.SampleData
 import io.github.ambatucodedev.betah.ui.component.BetahChip
-import io.github.ambatucodedev.betah.ui.component.BetahFontScalePreview
-import io.github.ambatucodedev.betah.ui.component.BetahPreviews
 import io.github.ambatucodedev.betah.ui.component.BetahPrimaryButton
 import io.github.ambatucodedev.betah.ui.component.BetahSegmented
 import io.github.ambatucodedev.betah.ui.format.dayLong
@@ -411,44 +408,3 @@ private fun weatherLabel(choice: WeatherChoice): String = when (choice) {
     WeatherChoice.RAIN -> "Hujan"
     WeatherChoice.UNAVAILABLE -> "Tak ada"
 }
-
-// Previews
-
-@Composable
-private fun SimulasiPreview(state: SimulasiUiState) {
-    BetahTheme {
-        SimulasiScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {})
-    }
-}
-
-private val filled = SimulasiUiState(
-    draft = SimulasiDraft(
-        areaId = "tebet",
-        time = LocalDateTime.of(LocalDate.of(2026, 12, 12), LocalTime.of(14, 0)),
-        weather = WeatherChoice.RAIN,
-        offline = true
-    ),
-    areas = AreasState.Ready(SampleData.areas)
-)
-
-@BetahPreviews
-@Composable
-private fun SimulasiDefaultPreview() =
-    SimulasiPreview(SimulasiUiState(SimulasiDraft(), AreasState.Ready(SampleData.areas)))
-
-@BetahPreviews
-@Composable
-private fun SimulasiFilledPreview() = SimulasiPreview(filled)
-
-@BetahPreviews
-@Composable
-private fun SimulasiAreasLoadingPreview() = SimulasiPreview(SimulasiUiState(SimulasiDraft()))
-
-@BetahPreviews
-@Composable
-private fun SimulasiAreasFailedPreview() =
-    SimulasiPreview(SimulasiUiState(SimulasiDraft(), AreasState.Failed))
-
-@BetahFontScalePreview
-@Composable
-private fun SimulasiFontScalePreview() = SimulasiPreview(filled)

@@ -48,3 +48,4 @@ graphify-out/
 
 # Notebook export copy; the shipped assets live in core/ml/src/main/assets
 ml/reports/export/
+keystore.properties

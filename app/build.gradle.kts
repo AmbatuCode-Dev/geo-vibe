@@ -1,7 +1,20 @@
+import java.io.StringReader
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+}
+
+val keystoreProperties = Properties()
+val keystorePropertiesText = providers
+    .fileContents(rootProject.layout.projectDirectory.file("keystore.properties"))
+    .asText
+    .orNull
+val hasKeystoreProperties = keystorePropertiesText != null
+if (keystorePropertiesText != null) {
+    keystoreProperties.load(StringReader(keystorePropertiesText))
 }
 
 android {
@@ -30,14 +43,53 @@ android {
         checkDependencies = true
         abortOnError = true
     }
+
+    signingConfigs {
+        if (hasKeystoreProperties) {
+            create("release") {
+                val storeFilePath = keystoreProperties.getProperty("storeFile")
+                val storePasswordValue = keystoreProperties.getProperty("storePassword")
+                val keyAliasValue = keystoreProperties.getProperty("keyAlias")
+                val keyPasswordValue = keystoreProperties.getProperty("keyPassword")
+
+                require(
+                    !storeFilePath.isNullOrBlank() &&
+                        !storePasswordValue.isNullOrEmpty() &&
+                        !keyAliasValue.isNullOrBlank() &&
+                        !keyPasswordValue.isNullOrEmpty()
+                ) {
+                    "keystore.properties belum lengkap. Pastikan storeFile, storePassword, keyAlias, dan keyPassword terisi."
+                }
+
+                storeFile = rootProject.file(storeFilePath.trim())
+                storePassword = storePasswordValue
+                keyAlias = keyAliasValue.trim()
+                keyPassword = keyPasswordValue
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            if (hasKeystoreProperties) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
+    }
 }
 
 dependencies {
     implementation(projects.core.data)
     implementation(projects.core.ml)
     implementation(projects.core.model)
-    // SampleData for Compose previews. The fakes are no longer wired into AppContainer; see docs/adr/0001.
-    implementation(projects.core.testing)
+    // SampleData for Compose previews in src/debug. The fakes are no longer wired into AppContainer; see docs/adr/0001.
+    debugImplementation(projects.core.testing)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
